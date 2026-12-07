@@ -1,0 +1,105 @@
+name: One-time - Orange External category on outside email
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write      # GitHub OIDC -> Entra, used only to set the category colour
+  contents: read
+
+jobs:
+  category:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Header rule, inbox rules, orange category
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module ExchangeOnlineManagement -Scope CurrentUser -Force
+          Import-Module ExchangeOnlineManagement
+          Write-Host ">>> Sign in with the device code below (as abhilash@avaibe.com)"
+          Connect-ExchangeOnline -Device -ShowBanner:$false
+
+          $appId  = '55833e79-a769-4d81-897d-93824a9402f0'
+          $objId  = '79a9b78f-187b-42f9-8e91-bc6353b7d55e'
+          $tenant = '41385911-2567-4873-bcf2-e28193046199'
+          $hName  = 'X-Avaibe-Origin'
+          $hValue = 'External'
+          $cat    = 'External'
+
+          # 1. Mail-flow rule: stamp a header on every email from outside Avaibe
+          $rule = 'Avaibe - Mark external email'
+          $p = @{
+            FromScope      = 'NotInOrganization'
+            SentToScope    = 'InOrganization'
+            SetHeaderName  = $hName
+            SetHeaderValue = $hValue
+            Mode           = 'Enforce'
+            Comments       = 'Marks outside email so Outlook can colour it with the orange External category. Created by Claude for Abhilash, 2026-12-07.'
+          }
+          if (Get-TransportRule -Identity $rule -ErrorAction SilentlyContinue) { Set-TransportRule -Identity $rule @p; Write-Host 'Updated header rule' }
+          else { New-TransportRule -Name $rule @p | Out-Null; Write-Host 'Created header rule' }
+
+          # 2. Inbox rule in every staff mailbox: header present -> category External
+          $boxes = Get-Mailbox -RecipientTypeDetails UserMailbox -ResultSize Unlimited
+          Write-Host ("Staff mailboxes: {0}" -f $boxes.Count)
+          foreach ($b in $boxes) {
+            $upn = $b.PrimarySmtpAddress.ToString()
+            Get-InboxRule -Mailbox $upn -ErrorAction SilentlyContinue | Where-Object Name -eq 'Avaibe - External colour' | ForEach-Object { Remove-InboxRule -Mailbox $upn -Identity $_.Identity -Confirm:$false }
+            New-InboxRule -Mailbox $upn -Name 'Avaibe - External colour' -HeaderContainsWords "$hName`: $hValue" -ApplyCategory $cat -Force -Confirm:$false | Out-Null
+            Write-Host "  inbox rule set: $upn"
+          }
+
+          # 3. Temporary permission so the app can set the category colour (removed at the end)
+          $scope = 'Avaibe staff mailboxes (temp)'
+          if (-not (Get-ManagementScope -Identity $scope -ErrorAction SilentlyContinue)) {
+            New-ManagementScope -Name $scope -RecipientRestrictionFilter "RecipientTypeDetails -eq 'UserMailbox'" | Out-Null
+          }
+          if (-not (Get-ManagementRoleAssignment -RoleAssignee $objId -Role 'Application MailboxSettings.ReadWrite' -ErrorAction SilentlyContinue)) {
+            New-ManagementRoleAssignment -App $appId -Role 'Application MailboxSettings.ReadWrite' -CustomResourceScope $scope | Out-Null
+          }
+          Write-Host 'Temporary MailboxSettings.ReadWrite granted (staff mailboxes only)'
+
+          function Get-GraphToken {
+            $oidc = Invoke-RestMethod -Headers @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" } -Uri "$($env:ACTIONS_ID_TOKEN_REQUEST_URL)&audience=api://AzureADTokenExchange"
+            $body = @{ client_id = $appId; grant_type = 'client_credentials'; scope = 'https://graph.microsoft.com/.default'
+                       client_assertion_type = 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'; client_assertion = $oidc.value }
+            (Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$tenant/oauth2/v2.0/token" -Body $body).access_token
+          }
+
+          # 4. Set "External" = Orange (preset1) in each mailbox; wait for the permission to take effect
+          $pending  = [System.Collections.ArrayList]@($boxes | ForEach-Object { $_.PrimarySmtpAddress.ToString() })
+          $deadline = (Get-Date).AddMinutes(120)
+          while ($pending.Count -gt 0 -and (Get-Date) -lt $deadline) {
+            $h = @{ Authorization = "Bearer $(Get-GraphToken)"; 'Content-Type' = 'application/json' }
+            foreach ($u in @($pending)) {
+              try {
+                $base = "https://graph.microsoft.com/v1.0/users/$u/outlook/masterCategories"
+                $ex = (Invoke-RestMethod -Headers $h -Uri $base).value | Where-Object displayName -eq $cat
+                if ($ex) { Invoke-RestMethod -Method Patch -Headers $h -Uri "$base/$($ex.id)" -Body '{"color":"preset1"}' | Out-Null }
+                else     { Invoke-RestMethod -Method Post  -Headers $h -Uri $base -Body (@{ displayName = $cat; color = 'preset1' } | ConvertTo-Json) | Out-Null }
+                Write-Host "  orange category set: $u"
+                $pending.Remove($u)
+              } catch { $last = ($_.Exception.Message -split "`n")[0] }
+            }
+            if ($pending.Count -gt 0) {
+              Write-Host ("{0:HH:mm:ss} {1} left, permission still propagating ({2}); retry in 3 min" -f (Get-Date), $pending.Count, $last)
+              Start-Sleep -Seconds 180
+            }
+          }
+
+          # 5. Remove the temporary permission
+          try { Get-OrganizationConfig | Out-Null } catch {
+            Write-Host '>>> Session expired - sign in again with the new device code below'
+            Connect-ExchangeOnline -Device -ShowBanner:$false
+          }
+          Get-ManagementRoleAssignment -RoleAssignee $objId -Role 'Application MailboxSettings.ReadWrite' -ErrorAction SilentlyContinue | Remove-ManagementRoleAssignment -Confirm:$false
+          Remove-ManagementScope -Identity $scope -Confirm:$false -ErrorAction SilentlyContinue
+          Write-Host 'Temporary permission removed'
+          Get-ManagementRoleAssignment -RoleAssignee $objId | Format-Table Role,CustomResourceScope -AutoSize | Out-String | Write-Host
+
+          Get-TransportRule | Format-Table Name,State,Priority -AutoSize | Out-String | Write-Host
+          if ($pending.Count -gt 0) { Write-Host "NOT coloured (rule still works, category shows uncoloured): $($pending -join ', ')"; exit 1 }
+          Write-Host 'DONE: all staff mailboxes have the orange External category'
+          Disconnect-ExchangeOnline -Confirm:$false
