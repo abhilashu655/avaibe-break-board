@@ -1,0 +1,78 @@
+name: One-time - Stop warnings on genuine Microsoft notifications
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Exempt DMARC-verified Microsoft notification senders
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module ExchangeOnlineManagement -Scope CurrentUser -Force
+          Import-Module ExchangeOnlineManagement
+          Write-Host ">>> Sign in with the device code below (as abhilash@avaibe.com)"
+          Connect-ExchangeOnline -Device -ShowBanner:$false
+
+          # Microsoft notification domains that only carry Avaibe's own tenant activity.
+          # Deliberately NOT trusted: sharepointonline.com, forms.office.com, office.com, onmicrosoft.com
+          # (any outside tenant can make those send to staff - a common phishing route).
+          $trustedDomains = @('email.teams.microsoft.com','teams.mail.microsoft','planner.office365.com','microsoft.com','microsoftonline.com')
+          $patterns = @()
+          foreach ($d in $trustedDomains) { $e = $d -replace '\.','\.'; $patterns += "@$e`$"; $patterns += "\.$e`$" }
+
+          # 1. Message trace: which Microsoft senders actually reached Avaibe (last 10 days). Client senders are not printed.
+          try { $trace = Get-MessageTraceV2 -StartDate (Get-Date).AddDays(-10) -EndDate (Get-Date) -ResultSize 5000 }
+          catch { $trace = Get-MessageTrace -StartDate (Get-Date).AddDays(-10) -EndDate (Get-Date) -PageSize 5000 }
+          $msLike = $trace | Where-Object { $_.SenderAddress -match '(microsoft|office365|office\.com|sharepointonline|microsoftonline)' }
+          $seen = $msLike | Group-Object { $_.SenderAddress.ToLower() } | Sort-Object Count -Descending
+          Write-Host '--- Microsoft senders seen (count, address, trusted?)'
+          $trustedSenders = @()
+          foreach ($g in $seen) {
+            $ok = $false; foreach ($p in $patterns) { if ($g.Name -match $p) { $ok = $true } }
+            if ($ok) { $trustedSenders += $g.Name }
+            Write-Host ("{0,5}  {1}  {2}" -f $g.Count, $g.Name, $(if ($ok) {'TRUSTED'} else {'kept as external'}))
+          }
+
+          # 2. Strip any outside copy of our marker header, then set it only for DMARC-passing Microsoft senders
+          $hdr = 'X-Avaibe-Trusted'
+          $strip = 'Avaibe - Strip trust header'
+          $sp = @{ FromScope='NotInOrganization'; RemoveHeader=$hdr; Mode='Enforce'; Comments='Removes any outside-supplied trust header. Created by Claude for Abhilash, 2026-12-07.' }
+          if (Get-TransportRule -Identity $strip -ErrorAction SilentlyContinue) { Set-TransportRule -Identity $strip @sp } else { New-TransportRule -Name $strip @sp | Out-Null }
+          Set-TransportRule -Identity $strip -Priority 0
+
+          $trust = 'Avaibe - Trust Microsoft notifications'
+          $tp = @{
+            FromScope                    = 'NotInOrganization'
+            FromAddressMatchesPatterns   = $patterns
+            HeaderMatchesMessageHeader   = 'Authentication-Results'
+            HeaderMatchesPatterns        = 'dmarc=pass'
+            SetHeaderName                = $hdr
+            SetHeaderValue               = 'Microsoft'
+            Mode                         = 'Enforce'
+            Comments                     = 'Genuine (DMARC pass) Microsoft notifications skip the link banner and orange External category. Created by Claude for Abhilash, 2026-12-07.'
+          }
+          if (Get-TransportRule -Identity $trust -ErrorAction SilentlyContinue) { Set-TransportRule -Identity $trust @tp } else { New-TransportRule -Name $trust @tp | Out-Null }
+          Set-TransportRule -Identity $trust -Priority 1
+
+          # 3. Banner and orange-category rules skip messages carrying the trust header
+          foreach ($r in 'Avaibe - External email link warning','Avaibe - Mark external email') {
+            Set-TransportRule -Identity $r -ExceptIfHeaderContainsMessageHeader $hdr -ExceptIfHeaderContainsWords 'Microsoft'
+            Write-Host "Exception added: $r"
+          }
+
+          # 4. Built-in External tag: allow-list the trusted Microsoft domains and observed sender addresses
+          $allow = @($trustedDomains + $trustedSenders | Sort-Object -Unique)
+          Set-ExternalInOutlook -AllowList @{ Add = $allow }
+          Write-Host '--- External tag allow list'
+          (Get-ExternalInOutlook).AllowList | ForEach-Object { Write-Host "  $_" }
+
+          Write-Host '--- Rules in order'
+          Get-TransportRule | Sort-Object Priority | Format-Table Priority,Name,State -AutoSize | Out-String | Write-Host
+          Disconnect-ExchangeOnline -Confirm:$false
