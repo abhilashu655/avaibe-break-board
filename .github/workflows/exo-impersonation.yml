@@ -1,0 +1,75 @@
+name: One-time - Impersonation warning rules
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  impersonation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Red banner + subject tag when outsiders use Avaibe or staff names
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module ExchangeOnlineManagement -Scope CurrentUser -Force
+          Import-Module ExchangeOnlineManagement
+          Write-Host ">>> Sign in with the device code below (as abhilash@avaibe.com)"
+          Connect-ExchangeOnline -Device -ShowBanner:$false
+
+          function Banner($title, $text) {
+            return @"
+          <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 12px 0;">
+          <tr><td style="background:#FDE7E9;border-left:5px solid #C50F1F;padding:10px 12px;font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#5C0A12;">
+          <b>&#9940; $title</b> $text
+          </td></tr></table>
+          "@
+          }
+
+          $common = @{
+            FromScope                           = 'NotInOrganization'
+            ExceptIfHeaderContainsMessageHeader = 'X-Avaibe-Trusted'
+            ExceptIfHeaderContainsWords         = 'Microsoft'
+            ApplyHtmlDisclaimerLocation         = 'Prepend'
+            ApplyHtmlDisclaimerFallbackAction   = 'Wrap'
+            Mode                                = 'Enforce'
+          }
+
+          $rules = @(
+            @{ Name = 'Avaibe - Outsider using Avaibe name'
+               Patterns = @('avaibe')
+               Prefix = '[FAKE AVAIBE?] '
+               Html = (Banner 'Pretending to be Avaibe?' 'This email uses the name "Avaibe" but was sent from OUTSIDE Avaibe. Real Avaibe emails come from @avaibe.com. Do not click, reply or pay - check with the person on Teams first.') },
+            @{ Name = 'Avaibe - Outsider using staff name'
+               Patterns = @('anoop','abhilash','athithya','sujit')
+               Prefix = '[CHECK SENDER] '
+               Html = (Banner 'Name of an Avaibe colleague, sent from outside.' 'The sender name matches someone at Avaibe, but the email did not come from an @avaibe.com account. Treat any request for payment, bank details, gift cards or passwords as fraud until you confirm on Teams or by phone.') }
+          )
+
+          $prio = 3
+          foreach ($r in $rules) {
+            $p = $common.Clone()
+            $p.HeaderMatchesMessageHeader = 'From'
+            $p.HeaderMatchesPatterns      = $r.Patterns
+            $p.PrependSubject             = $r.Prefix
+            $p.ApplyHtmlDisclaimerText    = $r.Html
+            $p.Comments                   = 'Display-name impersonation warning. Created by Claude for Abhilash, 2026-12-08.'
+            if (Get-TransportRule -Identity $r.Name -ErrorAction SilentlyContinue) { Set-TransportRule -Identity $r.Name @p } else { New-TransportRule -Name $r.Name @p | Out-Null }
+            Set-TransportRule -Identity $r.Name -Priority $prio
+            Write-Host "Rule ready: $($r.Name)"
+            $prio++
+          }
+
+          # Outside senders in the last 10 days whose ADDRESS mentions avaibe (possible false positives to review)
+          try { $trace = Get-MessageTraceV2 -StartDate (Get-Date).AddDays(-10) -EndDate (Get-Date) -ResultSize 5000 }
+          catch { $trace = Get-MessageTrace -StartDate (Get-Date).AddDays(-10) -EndDate (Get-Date) -PageSize 5000 }
+          Write-Host '--- Outside senders with "avaibe" in their address (last 10 days)'
+          $trace | Where-Object { $_.SenderAddress -match 'avaibe' -and $_.SenderAddress -notmatch '@avaibe\.com$' } |
+            Group-Object { $_.SenderAddress.ToLower() } | ForEach-Object { Write-Host ("{0,4}  {1}" -f $_.Count, $_.Name) }
+
+          Write-Host '--- Rules in order'
+          Get-TransportRule | Sort-Object Priority | Format-Table Priority,Name,State -AutoSize | Out-String | Write-Host
+          Disconnect-ExchangeOnline -Confirm:$false
