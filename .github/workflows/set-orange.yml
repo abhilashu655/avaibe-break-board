@@ -1,0 +1,53 @@
+name: One-time - Set External category to orange
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write      # GitHub OIDC -> Entra, no stored secret
+  contents: read
+
+jobs:
+  orange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Colour External category orange in every licensed mailbox
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $appId  = '55833e79-a769-4d81-897d-93824a9402f0'
+          $tenant = '41385911-2567-4873-bcf2-e28193046199'
+          function Get-GraphToken {
+            $oidc = Invoke-RestMethod -Headers @{ Authorization = "Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN" } -Uri "$($env:ACTIONS_ID_TOKEN_REQUEST_URL)&audience=api://AzureADTokenExchange"
+            $body = @{ client_id = $appId; grant_type = 'client_credentials'; scope = 'https://graph.microsoft.com/.default'
+                       client_assertion_type = 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'; client_assertion = $oidc.value }
+            (Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$tenant/oauth2/v2.0/token" -Body $body).access_token
+          }
+          $tok = Get-GraphToken
+          $roles = (([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($tok.Split('.')[1].Replace('-','+').Replace('_','/')).PadRight([math]::Ceiling($tok.Split('.')[1].Length/4)*4,'=')))) | ConvertFrom-Json).roles
+          Write-Host ("Token roles: {0}" -f ($roles -join ', '))
+
+          $h = @{ Authorization = "Bearer $tok"; 'Content-Type' = 'application/json' }
+          $users = (Invoke-RestMethod -Headers $h -Uri 'https://graph.microsoft.com/v1.0/users?$select=userPrincipalName,assignedLicenses,accountEnabled&$top=999').value |
+                   Where-Object { $_.accountEnabled -and $_.assignedLicenses.Count -gt 0 -and $_.userPrincipalName -notlike '*#EXT#*' }
+          Write-Host ("Licensed mailboxes: {0}" -f $users.Count)
+
+          $pending  = [System.Collections.ArrayList]@($users.userPrincipalName)
+          $deadline = (Get-Date).AddMinutes(20)
+          while ($pending.Count -gt 0 -and (Get-Date) -lt $deadline) {
+            $h = @{ Authorization = "Bearer $(Get-GraphToken)"; 'Content-Type' = 'application/json' }
+            foreach ($u in @($pending)) {
+              try {
+                $base = "https://graph.microsoft.com/v1.0/users/$u/outlook/masterCategories"
+                $ex = (Invoke-RestMethod -Headers $h -Uri $base).value | Where-Object displayName -eq 'External'
+                if ($ex) { Invoke-RestMethod -Method Patch -Headers $h -Uri "$base/$($ex.id)" -Body '{"color":"preset1"}' | Out-Null }
+                else     { Invoke-RestMethod -Method Post  -Headers $h -Uri $base -Body '{"displayName":"External","color":"preset1"}' | Out-Null }
+                Write-Host ("  orange set: {0}" -f $u.Split('@')[0])
+                $pending.Remove($u)
+              } catch { $last = ($_.Exception.Message -split "`n")[0] }
+            }
+            if ($pending.Count -gt 0) { Write-Host ("{0:HH:mm:ss} {1} left ({2}); retry in 60s" -f (Get-Date), $pending.Count, $last); Start-Sleep -Seconds 60 }
+          }
+          if ($pending.Count -gt 0) { Write-Host "NOT coloured: $($pending.Count)"; exit 1 }
+          Write-Host 'DONE: External is orange in every licensed mailbox. Remove MailboxSettings.ReadWrite now.'
