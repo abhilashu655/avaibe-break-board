@@ -1,0 +1,48 @@
+name: One-time - Jira exemption and block fake Avaibe sender
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Exempt Jira from impersonation rules, block fake sender, trace recipients
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module ExchangeOnlineManagement -Scope CurrentUser -Force
+          Import-Module ExchangeOnlineManagement
+          Write-Host ">>> Sign in with the device code below (as abhilash@avaibe.com)"
+          Connect-ExchangeOnline -Device -ShowBanner:$false
+
+          # 1. Exempt Avaibe's own Jira from both impersonation rules
+          $jira = '^jira@avaibe-team-hqmc81gv\.atlassian\.net$'
+          foreach ($r in 'Avaibe - Outsider using Avaibe name','Avaibe - Outsider using staff name') {
+            Set-TransportRule -Identity $r -ExceptIfFromAddressMatchesPatterns $jira
+            Write-Host "Jira exempted: $r"
+          }
+
+          # 2. Block the fake "AVAIBE LinkedIn Intelligence" sender (that Brevo account only, not all of Brevo)
+          $fakeDomain = '12965327.brevosend.com'
+          $existing = Get-TenantAllowBlockListItems -ListType Sender -Block | Where-Object Value -eq $fakeDomain
+          if (-not $existing) {
+            New-TenantAllowBlockListItems -ListType Sender -Block -Entries $fakeDomain -NoExpiration -Notes 'Fake AVAIBE LinkedIn Intelligence invite, 8 Dec 2026' | Out-Null
+            Write-Host "Blocked sender domain: $fakeDomain"
+          } else { Write-Host "Already blocked: $fakeDomain" }
+
+          # 3. Who else received mail from it (last 10 days)
+          try { $all = Get-MessageTraceV2 -StartDate (Get-Date).AddDays(-10) -EndDate (Get-Date) -ResultSize 5000 }
+          catch { $all = Get-MessageTrace -StartDate (Get-Date).AddDays(-10) -EndDate (Get-Date) -PageSize 5000 }
+          $trace = $all | Where-Object { $_.SenderAddress -like "*@$fakeDomain" -or $_.SenderAddress -like '*brevosend.com' }
+          Write-Host "--- Emails from $fakeDomain (received time UTC, recipient, subject, status)"
+          $trace | Sort-Object Received | ForEach-Object { Write-Host ("{0:yyyy-MM-dd HH:mm}  {1}  {2}  {3}" -f $_.Received, $_.RecipientAddress.Split('@')[0], $_.Subject, $_.Status) }
+          Write-Host ("Total: {0}" -f @($trace).Count)
+
+          Write-Host '--- Block list (senders)'
+          Get-TenantAllowBlockListItems -ListType Sender -Block | Format-Table Value,Action,ExpirationDate -AutoSize | Out-String | Write-Host
+          Disconnect-ExchangeOnline -Confirm:$false
