@@ -117,7 +117,7 @@
   <section class="tiles" id="threatTiles">
     <div class="tile t-bad"><div class="l">Phishing caught</div><div class="n" id="e-phish">—</div><div class="d muted">incl. impersonation</div></div>
     <div class="tile t-bad"><div class="l">Malware caught</div><div class="n" id="e-malware">—</div></div>
-    <div class="tile t-warn"><div class="l">Fake Avaibe / staff-name senders</div><div class="n" id="e-imp">—</div><div class="d muted">our red-banner rules</div></div>
+    <div class="tile t-warn"><div class="l">Fake Avaibe / staff-name senders</div><div class="n" id="e-imp">—</div><div class="d muted">outside senders using "Avaibe" or a staff name</div></div>
     <div class="tile"><div class="l">Spam filtered</div><div class="n" id="e-spam">—</div></div>
     <div class="tile"><div class="l">Quarantined</div><div class="n" id="e-quar">—</div><div class="d muted" id="e-total"></div></div>
     <div class="tile t-bad"><div class="l">Dangerous links clicked</div><div class="n" id="e-clicks">—</div><div class="d muted" id="e-clicks-d"></div></div>
@@ -288,12 +288,22 @@ async function loadThreats(token) {
   $("threatMsg").innerHTML = "";
   const flaggedWhere = `(isnotempty(ThreatTypes) or DeliveryLocation has "Quarantine" or OrgLevelPolicy has "Outsider" or OrgLevelAction has "Block" or DeliveryAction == "Blocked")`;
   const qList = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | where ${flaggedWhere}
-    | project Timestamp, SenderFromAddress, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
+    | project NetworkMessageId, Timestamp, SenderFromAddress, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
+  // Same conditions as the two red-banner mail rules (outsider using "Avaibe" or a staff name), minus trusted Microsoft senders and the Jira exemption
+  const qImp = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" and SenderFromDomain !~ "avaibe.com"
+    | where SenderFromAddress !~ "jira@avaibe-team-hqmc81gv.atlassian.net" and not(SenderFromDomain has_any ("teams.mail.microsoft","email.teams.microsoft.com","microsoft.com","microsoftonline.com","planner.office365.com","sharepointonline.com"))
+    | where SenderDisplayName has "avaibe" or SenderFromAddress has "avaibe" or SenderDisplayName has_any ("anoop","abhilash","athithya","sujit")
+    | project NetworkMessageId, Timestamp, SenderFromAddress, SenderDisplayName, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
   const qTotal = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | count`;
   const qClicks = `UrlClickEvents | where Timestamp > ago(${RANGE}d) | summarize blocked=countif(ActionType == "ClickBlocked"), through=countif(IsClickedThrough == true)`;
   try {
-    const [list, total, clicks] = await Promise.all([hunt(qList, token), hunt(qTotal, token), hunt(qClicks, token).catch(() => [])]);
-    FLAGGED = list.map((r) => ({ ...r, kind: KIND_OF(r) }));
+    const [list, total, clicks, imp] = await Promise.all([hunt(qList, token), hunt(qTotal, token), hunt(qClicks, token).catch(() => []), hunt(qImp, token).catch(() => [])]);
+    const key = (r) => r.NetworkMessageId + "|" + r.RecipientEmailAddress;
+    const impKeys = new Set(imp.map(key));
+    const merged = new Map();
+    for (const r of list) merged.set(key(r), { ...r, kind: KIND_OF(r) });
+    for (const r of imp) { const k = key(r); const ex = merged.get(k); if (!ex || ex.kind === "Spam" || ex.kind === "Other") merged.set(k, { ...r, kind: "Fake sender", fromName: r.SenderDisplayName }); }
+    FLAGGED = [...merged.values()].sort((a, b) => a.Timestamp < b.Timestamp ? 1 : -1);
     const c = (k) => FLAGGED.filter((r) => r.kind === k).length;
     $("e-phish").textContent = c("Phishing");
     $("e-malware").textContent = c("Malware");
@@ -336,7 +346,7 @@ function drawFlagged() {
   const cls = { Phishing: "p-open", Malware: "p-open", "Fake sender": "p-part", Blocked: "p-risk", Spam: "p-risk", Other: "p-risk" };
   $("flagged").querySelector("tbody").innerHTML = rows.slice(0, 200).map((r) => `<tr>
     <td class="num">${new Date(r.Timestamp).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
-    <td class="wrap">${esc(r.SenderFromAddress)}</td>
+    <td class="wrap">${r.fromName ? `<b>${esc(r.fromName)}</b><br>` : ""}${esc(r.SenderFromAddress)}</td>
     <td class="wrap">${esc(r.RecipientEmailAddress)}</td>
     <td class="wrap">${esc(r.Subject)}</td>
     <td><span class="pill ${cls[r.kind]}">${esc(r.kind)}</span></td>
