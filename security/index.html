@@ -189,7 +189,7 @@ async function graphAll(path, token, max = 2000) {
 }
 function msg(html, cls = "err") { $("msgs").insertAdjacentHTML("beforeend", `<div class="${cls}">${html}</div>`); }
 
-let ACTIONS = [], sortKey = "rank", sortDir = 1, chart;
+let ACTIONS = [], sortKey = "gain", sortDir = -1, chart;
 
 function showSignIn() { $("signin").hidden = false; $("app").hidden = true; $("refreshBtn").hidden = true; $("signOutBtn").hidden = true; }
 
