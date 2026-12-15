@@ -292,6 +292,7 @@ async function loadThreats(token) {
   // Same conditions as the two red-banner mail rules (outsider using "Avaibe" or a staff name), minus trusted Microsoft senders and the Jira exemption
   const qImp = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" and SenderFromDomain !~ "avaibe.com"
     | where SenderFromAddress !~ "jira@avaibe-team-hqmc81gv.atlassian.net" and not(SenderFromDomain has_any ("teams.mail.microsoft","email.teams.microsoft.com","microsoft.com","microsoftonline.com","planner.office365.com","sharepointonline.com"))
+    | where not(SenderFromAddress in~ ("notifications@github.com","newsletters-noreply@linkedin.com","abhilashu655@gmail.com") and AuthenticationDetails has '"DMARC":"pass"')
     | where SenderDisplayName has "avaibe" or SenderFromAddress has "avaibe" or SenderDisplayName has_any ("anoop","abhilash","athithya","sujit")
     | project NetworkMessageId, Timestamp, SenderFromAddress, SenderDisplayName, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
   const qTotal = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | count`;
