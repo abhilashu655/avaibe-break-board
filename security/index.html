@@ -58,6 +58,12 @@
   .muted{color:var(--muted)}
   .small{font-size:12px}
   .links a{margin-right:14px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{border:none;border-radius:0;padding:6px 12px}
+  .seg button.on{background:var(--accent);color:#fff}
+  .sev-high{color:var(--red);background:var(--red-bg)} .sev-medium{color:var(--amber);background:var(--amber-bg)} .sev-low,.sev-informational{color:var(--blue);background:var(--blue-bg)}
+  td.wrap{white-space:normal;max-width:360px;word-break:break-word}
+  .t-bad .n{color:var(--red)} .t-warn .n{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -104,6 +110,41 @@
   </section>
 
   <div class="toolbar">
+    <h2>Email threats</h2>
+    <div class="seg" id="range"><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button></div>
+  </div>
+  <div id="threatMsg"></div>
+  <section class="tiles" id="threatTiles">
+    <div class="tile t-bad"><div class="l">Phishing caught</div><div class="n" id="e-phish">—</div><div class="d muted">incl. impersonation</div></div>
+    <div class="tile t-bad"><div class="l">Malware caught</div><div class="n" id="e-malware">—</div></div>
+    <div class="tile t-warn"><div class="l">Fake Avaibe / staff-name senders</div><div class="n" id="e-imp">—</div><div class="d muted">our red-banner rules</div></div>
+    <div class="tile"><div class="l">Spam filtered</div><div class="n" id="e-spam">—</div></div>
+    <div class="tile"><div class="l">Quarantined</div><div class="n" id="e-quar">—</div><div class="d muted" id="e-total"></div></div>
+    <div class="tile t-bad"><div class="l">Dangerous links clicked</div><div class="n" id="e-clicks">—</div><div class="d muted" id="e-clicks-d"></div></div>
+  </section>
+  <section class="grid2">
+    <div class="card">
+      <h2>Flagged emails per day</h2>
+      <div class="chartbox"><canvas id="threatChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Security alerts</h2>
+      <div id="alerts" class="small"><span class="muted">—</span></div>
+    </div>
+  </section>
+  <div class="toolbar">
+    <h2>Recent flagged emails</h2>
+    <select id="fKind"><option value="">All types</option><option>Phishing</option><option>Malware</option><option>Fake sender</option><option>Spam</option><option>Blocked</option></select>
+  </div>
+  <div class="tablewrap">
+    <table id="flagged">
+      <thead><tr><th>When</th><th>From</th><th>To</th><th>Subject</th><th>Type</th><th>What happened</th></tr></thead>
+      <tbody><tr><td colspan="6" class="muted">—</td></tr></tbody>
+    </table>
+  </div>
+  <p class="small muted">From Microsoft Defender's email records (inbound mail). Shows only flagged mail; nothing is stored by this page.</p>
+
+  <div class="toolbar">
     <h2>Recommended actions</h2>
     <div class="right">
       <select id="fStatus">
@@ -144,7 +185,7 @@ const CONFIG = {
   trialEnds: "2027-03-14",
   historyDays: 90
 };
-const SCOPES = ["SecurityEvents.Read.All"];
+const SCOPES = ["SecurityEvents.Read.All", "SecurityAlert.Read.All", "ThreatHunting.Read.All"];
 const GRAPH = "https://graph.microsoft.com/v1.0";
 const inIframe = window.self !== window.top;
 const $ = (id) => document.getElementById(id);
@@ -205,6 +246,7 @@ async function load() {
   $("stamp").textContent = "Loading…";
   let token;
   try { token = await getToken(); } catch (e) { if (e.message === "not-signed-in") return showSignIn(); msg(esc(e.message)); return; }
+  loadThreats(token);
   try {
     const [scores, profiles] = await Promise.all([
       graph(`/security/secureScores?$top=${CONFIG.historyDays}`, token),
@@ -218,6 +260,93 @@ async function load() {
     else msg("Couldn't load Secure Score: " + esc(e.message));
   }
 }
+
+
+/* ===== EMAIL THREATS ===== */
+let RANGE = 30, FLAGGED = [], tchart;
+const KIND_OF = (r) => {
+  const t = (r.ThreatTypes || "") + " " + (r.DetectionMethods || "");
+  if (/Malware/i.test(t)) return "Malware";
+  if (/Phish|Impersonation/i.test(t)) return "Phishing";
+  if (/Outsider/i.test(r.OrgLevelPolicy || "")) return "Fake sender";
+  if (/Block/i.test((r.OrgLevelPolicy || "") + (r.OrgLevelAction || "") + (r.DeliveryAction || ""))) return "Blocked";
+  if (/Spam/i.test(t)) return "Spam";
+  return "Other";
+};
+async function hunt(q, token) {
+  const res = await fetch(GRAPH + "/security/runHuntingQuery", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ Query: q }) });
+  if (!res.ok) { let m = res.status + ""; try { const j = await res.json(); m += " – " + (j.error?.message || ""); } catch {} const e = new Error(m); e.status = res.status; throw e; }
+  return (await res.json()).results || [];
+}
+function threatNote(e) {
+  const box = $("threatMsg");
+  if (/not provisioned|provision/i.test(e.message)) box.innerHTML = '<div class="info">Microsoft Defender is still setting up its data store for Avaibe (started 15 Dec 2026). Email threat data appears here within a few hours.</div>';
+  else if (e.status === 403) box.innerHTML = '<div class="info">Your account can\'t read Defender email data. Security Readers, Security Admins and Global Admins can.</div>';
+  else box.innerHTML = '<div class="err">Couldn\'t load email threats: ' + esc(e.message) + '</div>';
+}
+async function loadThreats(token) {
+  $("threatMsg").innerHTML = "";
+  const flaggedWhere = `(isnotempty(ThreatTypes) or DeliveryLocation has "Quarantine" or OrgLevelPolicy has "Outsider" or OrgLevelAction has "Block" or DeliveryAction == "Blocked")`;
+  const qList = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | where ${flaggedWhere}
+    | project Timestamp, SenderFromAddress, RecipientEmailAddress, Subject, ThreatTypes, DetectionMethods, DeliveryAction, DeliveryLocation, OrgLevelPolicy, OrgLevelAction | top 300 by Timestamp desc`;
+  const qTotal = `EmailEvents | where Timestamp > ago(${RANGE}d) and EmailDirection == "Inbound" | count`;
+  const qClicks = `UrlClickEvents | where Timestamp > ago(${RANGE}d) | summarize blocked=countif(ActionType == "ClickBlocked"), through=countif(IsClickedThrough == true)`;
+  try {
+    const [list, total, clicks] = await Promise.all([hunt(qList, token), hunt(qTotal, token), hunt(qClicks, token).catch(() => [])]);
+    FLAGGED = list.map((r) => ({ ...r, kind: KIND_OF(r) }));
+    const c = (k) => FLAGGED.filter((r) => r.kind === k).length;
+    $("e-phish").textContent = c("Phishing");
+    $("e-malware").textContent = c("Malware");
+    $("e-imp").textContent = c("Fake sender");
+    $("e-spam").textContent = c("Spam");
+    $("e-quar").textContent = FLAGGED.filter((r) => /Quarantine/i.test(r.DeliveryLocation || "")).length;
+    const tot = total[0]?.Count ?? total[0]?.count;
+    $("e-total").textContent = tot != null ? `of ${tot} inbound emails` : "";
+    const ck = clicks[0] || {};
+    $("e-clicks").textContent = ck.through ?? 0;
+    $("e-clicks-d").textContent = (ck.blocked ?? 0) + " clicks blocked by Safe Links";
+    if (list.length >= 300) $("e-total").textContent += " · showing latest 300";
+    drawThreatChart(); drawFlagged();
+  } catch (e) { threatNote(e); FLAGGED = []; drawFlagged(); }
+  try {
+    const since = new Date(Date.now() - RANGE * 86400000).toISOString();
+    const a = await graph(`/security/alerts_v2?$filter=createdDateTime ge ${since}&$top=50`, token);
+    const rows = (a.value || []).sort((x, y) => x.createdDateTime < y.createdDateTime ? 1 : -1);
+    $("alerts").innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>Alert</th><th>Severity</th><th>Status</th></tr></thead><tbody>${rows.slice(0, 15).map((r) => `<tr>
+      <td class="num">${new Date(r.createdDateTime).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+      <td class="wrap">${/^https:\/\//.test(r.alertWebUrl || "") ? `<a href="${esc(r.alertWebUrl)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</td>
+      <td><span class="pill sev-${esc(String(r.severity).toLowerCase())}">${esc(r.severity)}</span></td>
+      <td>${esc(r.status)}</td></tr>`).join("")}</tbody></table>` : '<span class="muted">No alerts in this period.</span>';
+  } catch (e) {
+    $("alerts").innerHTML = /provision/i.test(e.message) ? '<span class="muted">Defender is still setting up. Alerts appear within a few hours.</span>' : `<span class="muted">Couldn't load alerts: ${esc(e.message)}</span>`;
+  }
+}
+function drawThreatChart() {
+  const days = [];
+  for (let i = RANGE - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); days.push(d.toISOString().slice(0, 10)); }
+  const kinds = [["Phishing", "#dc2626"], ["Malware", "#7c3aed"], ["Fake sender", "#d97706"], ["Blocked", "#6b7280"], ["Spam", "#93c5fd"]];
+  const datasets = kinds.map(([k, col]) => ({ label: k, backgroundColor: col, data: days.map((d) => FLAGGED.filter((r) => r.kind === k && String(r.Timestamp).slice(0, 10) === d).length) }));
+  if (tchart) tchart.destroy();
+  tchart = new Chart($("threatChart"), { type: "bar", data: { labels: days.map((d) => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" })), datasets },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10 } } }, scales: { x: { stacked: true, ticks: { maxTicksLimit: 8 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
+}
+function drawFlagged() {
+  const k = $("fKind").value;
+  const rows = FLAGGED.filter((r) => !k || r.kind === k);
+  const cls = { Phishing: "p-open", Malware: "p-open", "Fake sender": "p-part", Blocked: "p-risk", Spam: "p-risk", Other: "p-risk" };
+  $("flagged").querySelector("tbody").innerHTML = rows.slice(0, 200).map((r) => `<tr>
+    <td class="num">${new Date(r.Timestamp).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+    <td class="wrap">${esc(r.SenderFromAddress)}</td>
+    <td class="wrap">${esc(r.RecipientEmailAddress)}</td>
+    <td class="wrap">${esc(r.Subject)}</td>
+    <td><span class="pill ${cls[r.kind]}">${esc(r.kind)}</span></td>
+    <td class="wrap">${esc([r.DeliveryAction, r.DeliveryLocation].filter(Boolean).join(" → "))}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">${$("threatMsg").innerHTML ? "—" : "No flagged emails in this period."}</td></tr>`;
+}
+$("fKind").onchange = drawFlagged;
+document.querySelectorAll("#range button").forEach((b) => b.onclick = async () => {
+  document.querySelectorAll("#range button").forEach((x) => x.classList.toggle("on", x === b));
+  RANGE = +b.dataset.d; try { await loadThreats(await getToken()); } catch (e) { threatNote(e); }
+});
 
 function fmt(n, d = 2) { return (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(undefined, { maximumFractionDigits: d }); }
 
