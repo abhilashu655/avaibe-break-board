@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avaibe – Security Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#6b7280; --line:#e5e7eb;
+    --green:#16a34a; --green-bg:#dcfce7; --amber:#d97706; --amber-bg:#fef3c7;
+    --red:#dc2626; --red-bg:#fee2e2; --grey:#6b7280; --grey-bg:#f3f4f6; --blue:#2563eb; --blue-bg:#dbeafe; --accent:#4f46e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;flex-wrap:wrap}
+  h1{font-size:18px;margin:0}
+  h2{font-size:15px;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:12px}
+  .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button,select{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  a{color:var(--accent)}
+  main{padding:20px 24px;max-width:1200px;margin:0 auto}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .tile .n{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+  .tile .l{color:var(--muted);font-size:12px}
+  .tile .d{font-size:12px;margin-top:2px}
+  .up{color:var(--green)} .down{color:var(--red)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+  .chartbox{position:relative;height:240px}
+  .bar{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;margin:8px 0}
+  .bar .track{background:var(--grey-bg);border-radius:6px;height:14px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;background:var(--accent)}
+  .bar .v{text-align:right;font-variant-numeric:tabular-nums}
+  .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;background:#fafafa;cursor:pointer;user-select:none;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .p-done{color:var(--green);background:var(--green-bg)}
+  .p-part{color:var(--amber);background:var(--amber-bg)}
+  .p-open{color:var(--red);background:var(--red-bg)}
+  .p-risk{color:var(--grey);background:var(--grey-bg)}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+  .toolbar h2{margin:0}
+  .err{background:var(--red-bg);color:var(--red);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+  .info{background:var(--blue-bg);color:var(--blue);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+  #signin{max-width:440px;margin:80px auto;text-align:center}
+  #signin .card{padding:28px}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+  .links a{margin-right:14px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Avaibe – Security Portal</h1>
+    <div class="sub" id="who">Live from Microsoft Secure Score</div>
+  </div>
+  <div class="right">
+    <span class="sub" id="stamp"></span>
+    <button id="refreshBtn" hidden>Refresh</button>
+    <button id="signOutBtn" hidden>Sign out</button>
+  </div>
+</header>
+
+<div id="signin" hidden>
+  <div class="card">
+    <h2>Sign in with your Avaibe Microsoft account</h2>
+    <p class="muted">Only Avaibe admins and security readers can see this data.</p>
+    <button class="primary" id="signInBtn">Sign in</button>
+  </div>
+</div>
+
+<main id="app" hidden>
+  <div id="msgs"></div>
+  <section class="tiles">
+    <div class="tile"><div class="l">Secure Score</div><div class="n" id="t-score">—</div><div class="d" id="t-score-d"></div></div>
+    <div class="tile"><div class="l">Points</div><div class="n" id="t-points">—</div><div class="d muted" id="t-points-d"></div></div>
+    <div class="tile"><div class="l">Open actions</div><div class="n" id="t-open">—</div><div class="d muted" id="t-open-d"></div></div>
+    <div class="tile"><div class="l">Completed actions</div><div class="n" id="t-done">—</div><div class="d muted" id="t-done-d"></div></div>
+    <div class="tile"><div class="l">Defender trial</div><div class="n" id="t-trial">—</div><div class="d muted">days left (ends 14 Mar 2027)</div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Secure Score – last 90 days</h2>
+      <div class="chartbox"><canvas id="trend"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Score by category</h2>
+      <div id="cats"></div>
+      <p class="small muted" id="compare"></p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <h2>Recommended actions</h2>
+    <div class="right">
+      <select id="fStatus">
+        <option value="open">Open only</option>
+        <option value="all">All</option>
+        <option value="done">Completed only</option>
+      </select>
+      <select id="fCat"><option value="">All categories</option></select>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table id="actions">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="title">Action</th><th data-k="cat">Category</th>
+        <th data-k="gain">Points to gain</th><th data-k="pct">Progress</th><th data-k="state">Status</th><th data-k="cost">Effort</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted">Microsoft rescans about once a day, so changes made today usually show tomorrow. Click a column to sort; click an action to open it in Defender.</p>
+
+  <div class="toolbar"><h2>Quick links</h2></div>
+  <div class="card links small">
+    <a href="https://security.microsoft.com/securescore" target="_blank" rel="noopener">Secure Score (Defender)</a>
+    <a href="https://security.microsoft.com/presetSecurityPolicies" target="_blank" rel="noopener">Preset security policies</a>
+    <a href="https://security.microsoft.com/quarantine" target="_blank" rel="noopener">Quarantine</a>
+    <a href="https://admin.exchange.microsoft.com/#/transportrules" target="_blank" rel="noopener">Mail flow rules</a>
+    <a href="https://entra.microsoft.com/#view/Microsoft_AAD_IAM/EnterpriseApplicationListBlade" target="_blank" rel="noopener">Enterprise apps</a>
+    <a href="https://claude.ai/artifact/B3crMdHNSQpcQCCRx2hzYp" target="_blank" rel="noopener">Security checklist (controls in place)</a>
+    <a href="../" rel="noopener">Attendance board</a>
+  </div>
+</main>
+
+<script>
+const CONFIG = {
+  clientId: "55833e79-a769-4d81-897d-93824a9402f0",
+  tenantId: "41385911-2567-4873-bcf2-e28193046199",
+  trialEnds: "2027-03-14",
+  historyDays: 90
+};
+const SCOPES = ["SecurityEvents.Read.All"];
+const GRAPH = "https://graph.microsoft.com/v1.0";
+const inIframe = window.self !== window.top;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const msalLib = window.msal;
+const pca = new msalLib.PublicClientApplication({
+  auth: { clientId: CONFIG.clientId, authority: `https://login.microsoftonline.com/${CONFIG.tenantId}`, redirectUri: window.location.origin + window.location.pathname },
+  cache: { cacheLocation: "localStorage" }
+});
+
+async function getToken() {
+  const account = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (!account) throw new Error("not-signed-in");
+  pca.setActiveAccount(account);
+  try { return (await pca.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; }
+  catch (e) {
+    if (e instanceof msalLib.InteractionRequiredAuthError) {
+      try { return (await pca.acquireTokenPopup({ scopes: SCOPES, account })).accessToken; }
+      catch (e2) { if (!inIframe) await pca.acquireTokenRedirect({ scopes: SCOPES, account }); throw e2; }
+    }
+    throw e;
+  }
+}
+async function signIn() {
+  if (inIframe) { const r = await pca.loginPopup({ scopes: SCOPES }); pca.setActiveAccount(r.account); start(); }
+  else await pca.loginRedirect({ scopes: SCOPES });
+}
+async function graph(path, token) {
+  const res = await fetch(path.startsWith("http") ? path : GRAPH + path, { headers: { Authorization: "Bearer " + token } });
+  if (!res.ok) {
+    let msg = res.status + " " + res.statusText;
+    try { const j = await res.json(); msg += " – " + (j.error?.message || ""); } catch {}
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  return res.json();
+}
+async function graphAll(path, token, max = 2000) {
+  let out = [], url = path;
+  while (url && out.length < max) { const j = await graph(url, token); out = out.concat(j.value || []); url = j["@odata.nextLink"]; }
+  return out;
+}
+function msg(html, cls = "err") { $("msgs").insertAdjacentHTML("beforeend", `<div class="${cls}">${html}</div>`); }
+
+let ACTIONS = [], sortKey = "rank", sortDir = 1, chart;
+
+function showSignIn() { $("signin").hidden = false; $("app").hidden = true; $("refreshBtn").hidden = true; $("signOutBtn").hidden = true; }
+
+async function start() {
+  $("signin").hidden = true; $("app").hidden = false; $("refreshBtn").hidden = false; $("signOutBtn").hidden = false;
+  const acct = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (acct) $("who").textContent = "Signed in as " + acct.username + " · live from Microsoft Secure Score";
+  await load();
+}
+
+async function load() {
+  $("msgs").innerHTML = "";
+  $("stamp").textContent = "Loading…";
+  let token;
+  try { token = await getToken(); } catch (e) { if (e.message === "not-signed-in") return showSignIn(); msg(esc(e.message)); return; }
+  try {
+    const [scores, profiles] = await Promise.all([
+      graph(`/security/secureScores?$top=${CONFIG.historyDays}`, token),
+      graphAll(`/security/secureScoreControlProfiles?$top=200`, token)
+    ]);
+    render((scores.value || []).sort((a, b) => a.createdDateTime < b.createdDateTime ? -1 : 1), profiles);
+    $("stamp").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    $("stamp").textContent = "";
+    if (e.status === 403 || e.status === 401) msg("Your account can't read Secure Score. Only Global Administrators, Security Administrators and Security Readers can see this page.");
+    else msg("Couldn't load Secure Score: " + esc(e.message));
+  }
+}
+
+function fmt(n, d = 2) { return (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(undefined, { maximumFractionDigits: d }); }
+
+function render(scores, profiles) {
+  if (!scores.length) { msg("Microsoft returned no Secure Score history yet.", "info"); return; }
+  const latest = scores[scores.length - 1];
+  const pct = (s) => s.maxScore ? (s.currentScore / s.maxScore) * 100 : 0;
+  const nowPct = pct(latest);
+  $("t-score").textContent = fmt(nowPct) + "%";
+  const ago = (days) => { const t = Date.parse(latest.createdDateTime) - days * 86400000; return [...scores].reverse().find((s) => Date.parse(s.createdDateTime) <= t); };
+  const wk = ago(7);
+  if (wk) { const d = nowPct - pct(wk); $("t-score-d").innerHTML = `<span class="${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${fmt(Math.abs(d))} pts</span> <span class="muted">vs 7 days ago</span>`; }
+  $("t-points").textContent = fmt(latest.currentScore, 0) + " / " + fmt(latest.maxScore, 0);
+  $("t-points-d").textContent = "Scanned " + new Date(latest.createdDateTime).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const days = Math.max(0, Math.ceil((Date.parse(CONFIG.trialEnds + "T00:00:00Z") - Date.now()) / 86400000));
+  $("t-trial").textContent = days;
+
+  // controls: latest per-control scores joined with profiles
+  const byId = new Map(profiles.filter((p) => !p.deprecated).map((p) => [p.id, p]));
+  ACTIONS = [];
+  for (const c of latest.controlScores || []) {
+    const p = byId.get(c.controlName); if (!p) continue;
+    const max = p.maxScore || 0; if (!max) continue;
+    const score = c.score || 0;
+    const st = (p.controlStateUpdates || []).slice(-1)[0]?.state || "Default";
+    ACTIONS.push({ id: p.id, rank: p.rank || 999, title: p.title, cat: p.controlCategory || c.controlCategory, max, score,
+      gain: Math.max(0, max - score), pct: max ? Math.min(100, (score / max) * 100) : 0, state: st, cost: p.implementationCost || "",
+      url: p.actionUrl || "https://security.microsoft.com/securescore?viewid=actions" });
+  }
+  const open = ACTIONS.filter((a) => a.gain > 0.001 && a.state !== "Ignored" && a.state !== "ThirdParty");
+  $("t-open").textContent = open.length;
+  $("t-open-d").textContent = fmt(d3sum(open, (a) => a.gain), 0) + " points available";
+  const done = ACTIONS.filter((a) => a.gain <= 0.001);
+  $("t-done").textContent = done.length;
+  $("t-done-d").textContent = "of " + ACTIONS.length + " tracked";
+
+  // categories
+  const cats = {};
+  for (const a of ACTIONS) { cats[a.cat] = cats[a.cat] || { s: 0, m: 0 }; cats[a.cat].s += a.score; cats[a.cat].m += a.max; }
+  $("cats").innerHTML = Object.entries(cats).sort((a, b) => b[1].m - a[1].m).map(([k, v]) => {
+    const p = v.m ? (v.s / v.m) * 100 : 0;
+    return `<div class="bar"><div>${esc(k)}</div><div class="track"><div class="fill" style="width:${p}%;background:${p >= 80 ? "var(--green)" : p >= 40 ? "var(--amber)" : "var(--red)"}"></div></div><div class="v">${fmt(p, 1)}%</div></div>`;
+  }).join("");
+  const comp = (latest.averageComparativeScores || []).find((x) => x.basis === "TotalSeats");
+  $("compare").textContent = comp ? `Organisations of a similar size average ${fmt((comp.averageScore / latest.maxScore) * 100, 1)}%.` : "";
+
+  const sel = $("fCat"), cur = sel.value;
+  sel.innerHTML = '<option value="">All categories</option>' + Object.keys(cats).sort().map((c) => `<option>${esc(c)}</option>`).join("");
+  sel.value = cur;
+
+  // trend
+  const labels = scores.map((s) => new Date(s.createdDateTime).toLocaleDateString(undefined, { day: "numeric", month: "short" }));
+  const data = scores.map((s) => Math.round(pct(s) * 100) / 100);
+  if (chart) chart.destroy();
+  chart = new Chart($("trend"), {
+    type: "line",
+    data: { labels, datasets: [{ label: "Secure Score %", data, borderColor: "#4f46e5", backgroundColor: "rgba(79,70,229,.08)", fill: true, tension: 0, pointRadius: 0, pointHoverRadius: 4 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => c.parsed.y + "%" } } },
+      scales: { y: { min: 0, max: 100, ticks: { callback: (v) => v + "%" } }, x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+  drawTable();
+}
+function d3sum(arr, f) { return arr.reduce((t, x) => t + f(x), 0); }
+
+function status(a) {
+  if (a.state === "Ignored" || a.state === "ThirdParty") return ['<span class="pill p-risk">Risk accepted</span>', 3];
+  if (a.gain <= 0.001) return ['<span class="pill p-done">Completed</span>', 2];
+  if (a.score > 0) return ['<span class="pill p-part">Partly done</span>', 1];
+  return ['<span class="pill p-open">To address</span>', 0];
+}
+function drawTable() {
+  const fs = $("fStatus").value, fc = $("fCat").value;
+  let rows = ACTIONS.filter((a) => (!fc || a.cat === fc) && (fs === "all" || (fs === "open" ? a.gain > 0.001 && a.state !== "Ignored" && a.state !== "ThirdParty" : a.gain <= 0.001)));
+  rows.sort((a, b) => {
+    const va = sortKey === "state" ? status(a)[1] : a[sortKey], vb = sortKey === "state" ? status(b)[1] : b[sortKey];
+    return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
+  });
+  $("actions").querySelector("tbody").innerHTML = rows.map((a) => `<tr>
+    <td class="num">${a.rank}</td>
+    <td><a href="${/^https:\/\//.test(a.url) ? esc(a.url) : "https://security.microsoft.com/securescore?viewid=actions"}" target="_blank" rel="noopener">${esc(a.title)}</a></td>
+    <td>${esc(a.cat)}</td>
+    <td class="num">${a.gain > 0.001 ? "+" + fmt(a.gain, 1) : "—"}</td>
+    <td class="num">${fmt(a.score, 1)} / ${fmt(a.max, 0)}</td>
+    <td>${status(a)[0]}</td>
+    <td>${esc(a.cost)}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">Nothing to show.</td></tr>`;
+}
+document.querySelectorAll("#actions th").forEach((th) => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "gain" ? -1 : 1); sortKey = k; drawTable(); });
+$("fStatus").onchange = drawTable; $("fCat").onchange = drawTable;
+$("signInBtn").onclick = () => signIn().catch((e) => msg(esc(e.message)));
+$("refreshBtn").onclick = load;
+$("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirect();
+
+(async () => {
+  try {
+    await pca.initialize();
+    const r = await pca.handleRedirectPromise();
+    if (r?.account) pca.setActiveAccount(r.account);
+    if (pca.getAllAccounts().length) start(); else showSignIn();
+  } catch (e) { showSignIn(); msg(esc(e.message)); }
+})();
+</script>
+</body>
+</html>
