@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avaibe – Security Training</title>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#6b7280;--line:#e5e7eb;--accent:#f28c28;--navy:#0d1c38;
+    --green:#16a34a;--green-bg:#dcfce7;--amber:#d97706;--amber-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2;--grey-bg:#f3f4f6}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:3;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0} header .sub{color:#b8c3d6;font-size:12px}
+  header .brand{color:var(--accent);font-weight:700;letter-spacing:.5px;margin-right:8px}
+  button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  header button{background:transparent;color:#fff;border-color:#3b4a66}
+  main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .bar{height:10px;background:var(--grey-bg);border-radius:6px;overflow:hidden}
+  .bar > div{height:100%;background:var(--green)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+  .mod:hover{border-color:var(--accent)}
+  .mod .n{font-size:12px;color:var(--muted)} .mod .t{font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;width:max-content}
+  .p-done{color:var(--green);background:var(--green-bg)} .p-half{color:var(--amber);background:var(--amber-bg)}
+  .p-todo{color:var(--muted);background:var(--grey-bg)} .p-lock{color:var(--muted);background:var(--grey-bg)}
+  video{width:100%;border-radius:10px;background:#000;max-height:70vh}
+  .q{border-top:1px solid var(--line);padding:14px 0}
+  .q:first-child{border-top:none}
+  .q label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;cursor:pointer}
+  .q label:hover{background:var(--grey-bg)}
+  .q.right label.ans{background:var(--green-bg)} .q label.wrong{background:var(--red-bg)}
+  .why{font-size:13px;color:var(--muted);margin:6px 10px 0}
+  .summary li{margin:4px 0}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .err{background:var(--red-bg);color:var(--red);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+  .info{background:#dbeafe;color:#1e40af;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+  .ok{background:var(--green-bg);color:var(--green);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;background:var(--card)}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+  th{font-size:12px;color:var(--muted);background:#fafafa}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  #signin{max-width:440px;margin:80px auto;text-align:center}
+  .back{margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div><h1><span class="brand">AVAIBE</span>Security Training</h1><div class="sub" id="who">Cyber security course for all staff</div></div>
+  <div><button id="signOutBtn" hidden>Sign out</button></div>
+</header>
+
+<div id="signin" hidden>
+  <div class="card">
+    <h2>Sign in with your Avaibe Microsoft account</h2>
+    <p class="muted">Watch each short video, then pass its quiz. Your progress is saved automatically.</p>
+    <button class="primary" id="signInBtn">Sign in</button>
+  </div>
+</div>
+
+<main id="app" hidden>
+  <div id="msgs"></div>
+  <div class="tabs" id="tabs" hidden>
+    <button data-v="course" class="on">My course</button>
+    <button data-v="progress">Team progress</button>
+  </div>
+  <section id="v-course"></section>
+  <section id="v-module" hidden></section>
+  <section id="v-progress" hidden></section>
+</main>
+
+<script>
+const CONFIG = {
+  clientId: "55833e79-a769-4d81-897d-93824a9402f0",
+  tenantId: "41385911-2567-4873-bcf2-e28193046199",
+  site: "avaibe1.sharepoint.com:/sites/SecurityTraining",
+  library: "Course",
+  list: "Training results",
+  admins: ["abhilash@avaibe.com", "director@avaibe.com", "sujit@avaibe.com"],
+  notStaff: ["hr@avaibe.com"],          // mailboxes that are not people
+  watchedShare: 0.95                    // share of a video that must be watched
+};
+const SCOPES = ["Sites.ReadWrite.All", "User.Read", "User.ReadBasic.All"];
+const GRAPH = "https://graph.microsoft.com/v1.0";
+const inIframe = window.self !== window.top;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const msalLib = window.msal;
+const pca = new msalLib.PublicClientApplication({
+  auth: { clientId: CONFIG.clientId, authority: `https://login.microsoftonline.com/${CONFIG.tenantId}`, redirectUri: window.location.origin + window.location.pathname },
+  cache: { cacheLocation: "localStorage" }
+});
+async function getToken() {
+  const account = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (!account) throw new Error("not-signed-in");
+  pca.setActiveAccount(account);
+  try { return (await pca.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; }
+  catch (e) {
+    if (e instanceof msalLib.InteractionRequiredAuthError) {
+      try { return (await pca.acquireTokenPopup({ scopes: SCOPES, account })).accessToken; }
+      catch (e2) { if (!inIframe) await pca.acquireTokenRedirect({ scopes: SCOPES, account }); throw e2; }
+    }
+    throw e;
+  }
+}
+async function signIn() {
+  if (inIframe) { const r = await pca.loginPopup({ scopes: SCOPES }); pca.setActiveAccount(r.account); start(); }
+  else await pca.loginRedirect({ scopes: SCOPES });
+}
+async function api(path, opts = {}) {
+  const token = await getToken();
+  const res = await fetch(path.startsWith("http") ? path : GRAPH + path, { ...opts, headers: { Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) } });
+  if (!res.ok) { let m = res.status + ""; try { const j = await res.json(); m += " – " + (j.error?.message || ""); } catch {} const e = new Error(m); e.status = res.status; throw e; }
+  return res.status === 204 ? null : (opts.raw ? res : res.json());
+}
+function msg(html, cls = "err") { $("msgs").innerHTML = `<div class="${cls}">${html}</div>`; }
+function clearMsg() { $("msgs").innerHTML = ""; }
+
+/* ===== STATE ===== */
+const S = { me: null, isAdmin: false, siteId: null, driveId: null, listId: null, course: null, items: [], videos: {} };
+
+function shuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function mine() { return S.items.filter((i) => (i.Email || "").toLowerCase() === S.me.mail); }
+function watched(id, items = mine()) { return items.some((i) => i.Kind === "video" && +i.Module === id); }
+function passed(id, items = mine()) { return items.some((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && (i.Passed === true || i.Passed === "Yes")); }
+function attempts(id, items = mine()) { return items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id).length; }
+function best(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id); return a.length ? Math.max(...a.map((i) => +i.Score || 0)) : null; }
+
+async function start() {
+  $("signin").hidden = true; $("app").hidden = false; $("signOutBtn").hidden = false;
+  msg("Loading your course…", "info");
+  try {
+    const me = await api("/me?$select=displayName,mail,userPrincipalName");
+    S.me = { name: me.displayName, mail: (me.mail || me.userPrincipalName).toLowerCase() };
+    S.isAdmin = CONFIG.admins.includes(S.me.mail);
+    $("who").textContent = "Signed in as " + S.me.name;
+    const site = await api(`/sites/${CONFIG.site}?$select=id`);
+    S.siteId = site.id;
+    const [drives, lists] = await Promise.all([
+      api(`/sites/${S.siteId}/drives?$select=id,name`),
+      api(`/sites/${S.siteId}/lists?$select=id,displayName`)
+    ]);
+    S.driveId = drives.value.find((d) => d.name === CONFIG.library)?.id;
+    S.listId = lists.value.find((l) => l.displayName === CONFIG.list)?.id;
+    if (!S.driveId || !S.listId) throw new Error("Course library or results list not found.");
+    const res = await api(`/drives/${S.driveId}/root:/course.json:/content`, { raw: true });
+    S.course = await res.json();
+    const vids = await api(`/drives/${S.driveId}/root:/videos:/children?$select=name`).catch(() => ({ value: [] }));
+    for (const v of vids.value) S.videos[v.name] = true;
+    await loadItems();
+    clearMsg();
+    $("tabs").hidden = !S.isAdmin;
+    route();
+  } catch (e) {
+    if (e.status === 403 || e.status === 404) msg("The training isn't open to your account yet. Please ask Abhilash for access.");
+    else msg("Couldn't load the course: " + esc(e.message));
+  }
+}
+async function loadItems() {
+  let url = `/sites/${S.siteId}/lists/${S.listId}/items?$expand=fields&$top=999`, out = [];
+  while (url) { const j = await api(url); out = out.concat(j.value.map((v) => v.fields)); url = j["@odata.nextLink"]; }
+  S.items = out;
+}
+async function save(fields) {
+  const body = { fields: { Title: S.me.mail, Email: S.me.mail, StaffName: S.me.name, ...fields } };
+  const r = await api(`/sites/${S.siteId}/lists/${S.listId}/items`, { method: "POST", body: JSON.stringify(body) });
+  S.items.push(r.fields || body.fields);
+}
+
+/* ===== ROUTING ===== */
+function route() {
+  const h = location.hash.replace("#", "");
+  ["v-course", "v-module", "v-progress"].forEach((id) => $(id).hidden = true);
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === (h === "progress" ? "progress" : "course")));
+  if (h.startsWith("m")) { $("v-module").hidden = false; showModule(+h.slice(1)); }
+  else if (h === "progress" && S.isAdmin) { $("v-progress").hidden = false; showProgress(); }
+  else { $("v-course").hidden = false; showCourse(); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => S.course && route());
+document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => location.hash = b.dataset.v === "progress" ? "progress" : "");
+
+/* ===== COURSE OVERVIEW ===== */
+function showCourse() {
+  const mods = S.course.modules;
+  const done = mods.filter((m) => passed(m.id)).length;
+  const finalDone = passed(13);
+  const pct = Math.round(((done + (finalDone ? 1 : 0)) / (mods.length + 1)) * 100);
+  $("v-course").innerHTML = `
+    <div class="card">
+      <div class="row"><div><b>${finalDone ? "Course complete. Thank you!" : `${done} of ${mods.length} modules passed`}</b>
+      <div class="small muted">Watch each video, then pass its quiz (4 of 5 correct). Retakes are unlimited.</div></div>
+      <div style="min-width:220px"><div class="bar"><div style="width:${pct}%"></div></div><div class="small muted" style="text-align:right">${pct}%</div></div></div>
+    </div>
+    <div class="grid">${mods.map((m) => {
+      const p = passed(m.id), w = watched(m.id), has = S.videos[`module-${String(m.id).padStart(2, "0")}.mp4`];
+      const pill = p ? '<span class="pill p-done">Passed</span>' : w ? '<span class="pill p-half">Quiz to do</span>' : has ? '<span class="pill p-todo">Not started</span>' : '<span class="pill p-lock">Video coming soon</span>';
+      return `<div class="mod" data-m="${m.id}"><div class="n">Module ${m.id} · ${m.minutes} min</div><div class="t">${esc(m.title)}</div>${pill}</div>`;
+    }).join("")}
+      <div class="mod" data-m="13"><div class="n">Final check · 10 questions</div><div class="t">Final check and pledge</div>
+      ${finalDone ? '<span class="pill p-done">Passed</span>' : done === mods.length ? '<span class="pill p-half">Ready</span>' : '<span class="pill p-lock">Unlocks after all 12</span>'}</div>
+    </div>`;
+  document.querySelectorAll(".mod").forEach((el) => el.onclick = () => location.hash = "m" + el.dataset.m);
+}
+
+/* ===== MODULE ===== */
+async function showModule(id) {
+  const v = $("v-module");
+  const isFinal = id === 13;
+  const m = isFinal ? S.course.final : S.course.modules.find((x) => x.id === id);
+  if (!m) { location.hash = ""; return; }
+  if (isFinal && S.course.modules.some((x) => !passed(x.id))) {
+    v.innerHTML = `<button class="back" onclick="location.hash=''">← All modules</button><div class="card">The final check unlocks when all 12 module quizzes are passed.</div>`; return;
+  }
+  const file = `module-${String(id).padStart(2, "0")}`;
+  v.innerHTML = `<button class="back" onclick="location.hash=''">← All modules</button>
+    <div class="card"><div class="small muted">${isFinal ? "Final check" : `Module ${id} of 12`}</div><h2 style="margin:4px 0 12px">${esc(m.title)}</h2>
+    ${isFinal ? "" : `<div id="player"><div class="muted">Loading video…</div></div>`}
+    <ul class="summary small">${(m.summary || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+    <div class="card" id="quiz"></div>`;
+  if (isFinal || watched(id)) drawQuiz(m, id); else $("quiz").innerHTML = `<div class="muted">The quiz opens when you've watched the video.</div>`;
+  if (isFinal) return;
+  if (!S.videos[file + ".mp4"]) { $("player").innerHTML = `<div class="info">This video is being finalised. Please check back soon.</div>`; return; }
+  try {
+    const it = await api(`/drives/${S.driveId}/root:/videos/${file}.mp4?$select=id,@microsoft.graph.downloadUrl`);
+    let track = "";
+    try {
+      const vt = await api(`/drives/${S.driveId}/root:/videos/${file}.vtt:/content`, { raw: true });
+      track = `<track kind="captions" srclang="en" label="English" src="${URL.createObjectURL(new Blob([await vt.text()], { type: "text/vtt" }))}">`;
+    } catch {}
+    $("player").innerHTML = `<video id="vid" controls controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" src="${esc(it["@microsoft.graph.downloadUrl"])}">${track}</video>
+      <div class="small muted" id="watchNote">${watched(id) ? "Watched. You can rewatch any time." : "Watch to the end to unlock the quiz. Skipping ahead isn't available the first time."}</div>`;
+    const vid = $("vid"); let maxT = 0, logged = watched(id);
+    vid.addEventListener("timeupdate", () => { if (!vid.seeking && vid.currentTime > maxT) maxT = vid.currentTime; checkDone(); });
+    vid.addEventListener("seeking", () => { if (!logged && vid.currentTime > maxT + 1.5) vid.currentTime = maxT; });
+    vid.addEventListener("ended", checkDone);
+    async function checkDone() {
+      if (logged) return;
+      if (vid.ended || (vid.duration && maxT / vid.duration >= CONFIG.watchedShare)) {
+        logged = true;
+        try { await save({ Module: id, Kind: "video" }); $("watchNote").textContent = "Watched. The quiz is open below."; drawQuiz(m, id); }
+        catch (e) { logged = false; msg("Couldn't save your progress: " + esc(e.message)); }
+      }
+    }
+  } catch (e) { $("player").innerHTML = `<div class="err">Couldn't load the video: ${esc(e.message)}</div>`; }
+}
+
+function drawQuiz(m, id) {
+  const isFinal = id === 13;
+  const n = isFinal ? m.questions.length : S.course.questionsPerQuiz;
+  const need = Math.ceil(n * S.course.passMark);
+  const qs = shuffle(m.questions).slice(0, n).map((q) => {
+    const order = shuffle(q.options.map((t, i) => ({ t, i })));
+    return { ...q, order };
+  });
+  const prev = passed(id) ? `<div class="ok">You've already passed this quiz (best ${best(id)}/${n}). You can take it again for practice.</div>` : attempts(id) ? `<div class="info">Attempt ${attempts(id) + 1}. Questions are reshuffled each time.</div>` : "";
+  $("quiz").innerHTML = `<h3 style="margin:0 0 4px">${isFinal ? "Final check" : "Quiz"}</h3><div class="small muted">${n} questions · pass mark ${need} of ${n}</div>${prev}
+    <form id="qform">${qs.map((q, k) => `<div class="q" data-k="${k}"><div><b>${k + 1}. ${esc(q.q)}</b></div>
+      ${q.order.map((o) => `<label data-i="${o.i}"><input type="radio" name="q${k}" value="${o.i}" required> <span>${esc(o.t)}</span></label>`).join("")}
+      <div class="why" hidden></div></div>`).join("")}
+    ${isFinal ? `<div class="q"><label><input type="checkbox" id="pledge" required> <span>${esc(S.course.final.pledge)}</span></label></div>` : ""}
+    <div class="row" style="margin-top:12px"><span class="small muted" id="qres"></span><button class="primary" type="submit">Submit answers</button></div></form>`;
+  $("qform").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
+    let score = 0;
+    qs.forEach((q, k) => {
+      const box = ev.target.querySelector(`.q[data-k="${k}"]`);
+      const pick = +ev.target.querySelector(`input[name="q${k}"]:checked`).value;
+      const right = pick === q.answer; if (right) score++;
+      box.classList.toggle("right", right);
+      box.querySelectorAll("label").forEach((l) => { const i = +l.dataset.i; if (i === q.answer) l.classList.add("ans"); if (i === pick && !right) l.classList.add("wrong"); l.querySelector("input").disabled = true; });
+      if (!right) box.querySelector(`label[data-i="${q.answer}"]`).style.background = "var(--green-bg)";
+      const w = box.querySelector(".why"); w.hidden = false; w.textContent = (right ? "Correct. " : "Not quite. ") + q.why;
+    });
+    const ok = score >= need;
+    try {
+      await save({ Module: id, Kind: isFinal ? "final" : "quiz", Score: score, Total: n, Passed: ok, Attempt: attempts(id) + 1 });
+      $("qres").innerHTML = ok ? `<b style="color:var(--green)">Passed: ${score}/${n}.</b> Well done.` : `<b style="color:var(--red)">${score}/${n}.</b> You need ${need}. Review the answers above and try again.`;
+      btn.textContent = ok ? (isFinal ? "Back to course" : "Next module") : "Try again"; btn.disabled = false;
+      btn.type = "button";
+      btn.onclick = () => { if (!ok) drawQuiz(m, id); else location.hash = isFinal || id === 12 ? "" : "m" + (id + 1); };
+    } catch (e) { btn.disabled = false; msg("Couldn't save your result: " + esc(e.message)); }
+  };
+}
+
+/* ===== TEAM PROGRESS (admins) ===== */
+async function showProgress() {
+  const v = $("v-progress");
+  v.innerHTML = `<div class="muted">Loading team progress…</div>`;
+  try {
+    await loadItems();
+    const users = await api(`/users?$select=displayName,mail,userPrincipalName&$top=999`);
+    const staff = users.value.map((u) => ({ name: u.displayName, mail: (u.mail || u.userPrincipalName || "").toLowerCase() }))
+      .filter((u) => u.mail.endsWith("@avaibe.com") && !CONFIG.notStaff.includes(u.mail)).sort((a, b) => a.name.localeCompare(b.name));
+    const N = S.course.modules.length;
+    const rows = staff.map((u) => {
+      const it = S.items.filter((i) => (i.Email || "").toLowerCase() === u.mail);
+      const vids = S.course.modules.filter((m) => watched(m.id, it)).length;
+      const quiz = S.course.modules.filter((m) => passed(m.id, it)).length;
+      const fin = passed(13, it);
+      const last = it.map((i) => i.Created || i.Modified).filter(Boolean).sort().pop();
+      return { ...u, vids, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length };
+    });
+    const complete = rows.filter((r) => r.fin).length;
+    v.innerHTML = `<div class="card row"><div><b>${complete} of ${rows.length} staff have completed the course</b>
+      <div class="small muted">Only Avaibe admins see this page. Scores are visible to admins only.</div></div>
+      <button id="csvBtn">Download CSV</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Name</th><th>Videos watched</th><th>Quizzes passed</th><th>Final</th><th>Quiz attempts</th><th>Last activity</th><th>Status</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td>${esc(r.name)}<div class="small muted">${esc(r.mail)}</div></td><td>${r.vids}/${N}</td><td>${r.quiz}/${N}</td>
+      <td>${r.fin ? "✓" : "—"}</td><td>${r.tries}</td><td>${r.last ? new Date(r.last).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "—"}</td>
+      <td>${r.fin ? '<span class="pill p-done">Complete</span>' : r.vids ? '<span class="pill p-half">In progress</span>' : '<span class="pill p-todo">Not started</span>'}</td></tr>`).join("")}</tbody></table></div>`;
+    $("csvBtn").onclick = () => {
+      const csv = ["Name,Email,Videos,Quizzes,Final,Attempts,LastActivity", ...rows.map((r) => [r.name, r.mail, r.vids, r.quiz, r.fin ? "Yes" : "No", r.tries, r.last || ""].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "avaibe-security-training-progress.csv"; a.click();
+    };
+  } catch (e) { v.innerHTML = `<div class="err">Couldn't load progress: ${esc(e.message)}</div>`; }
+}
+
+$("signInBtn").onclick = () => signIn().catch((e) => msg(esc(e.message)));
+$("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirect();
+(async () => {
+  try {
+    await pca.initialize();
+    const r = await pca.handleRedirectPromise();
+    if (r?.account) pca.setActiveAccount(r.account);
+    if (pca.getAllAccounts().length) start(); else { $("signin").hidden = false; }
+  } catch (e) { $("signin").hidden = false; $("app").hidden = false; msg(esc(e.message)); }
+})();
+</script>
+</body>
+</html>
