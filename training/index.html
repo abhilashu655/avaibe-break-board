@@ -231,7 +231,7 @@ async function showModule(id) {
   if (isFinal) return;
   if (!S.videos[file + ".mp4"]) { $("player").innerHTML = `<div class="info">This video is being finalised. Please check back soon.</div>`; return; }
   try {
-    const it = await api(`/drives/${S.driveId}/root:/videos/${file}.mp4?$select=id,@microsoft.graph.downloadUrl`);
+    const it = await api(`/drives/${S.driveId}/root:/videos/${file}.mp4`);
     let track = "";
     try {
       const vt = await api(`/drives/${S.driveId}/root:/videos/${file}.vtt:/content`, { raw: true });
