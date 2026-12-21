@@ -299,7 +299,7 @@ const CONFIG = {
   secsPerQuestion: 45,
   finalSecsPerQuestion: 60,
   maxFocusLoss: 2,
-  cooldownMin: 5,
+  cooldownSec: 45,
   fastSecs: 6,
   dueDate: "2027-02-08",
   courseName: "Cyber Security Essentials",
@@ -627,10 +627,10 @@ function drawQuiz(m, id) {
   const isFinal = id === FINAL, n = m.questions.length, need = Math.ceil(n * S.course.passMark);
   const per = isFinal ? CONFIG.finalSecsPerQuestion : CONFIG.secsPerQuestion;
   const lf = passed(id) ? null : lastFail(id);
-  const wait = lf ? CONFIG.cooldownMin * 60000 - (Date.now() - lf) : 0;
+  const wait = lf ? CONFIG.cooldownSec * 1000 - (Date.now() - lf) : 0;
   if (wait > 0) {
     $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--amber-bg);color:var(--amber)">${ic("clock")}</div><div style="flex:1"><b>Next attempt opens in <span id="cd"></span></b><div class="small muted">Use the time to rewatch the video and read the key points. Questions are reshuffled on every attempt.</div></div></div>`;
-    const tick = () => { const w = CONFIG.cooldownMin * 60000 - (Date.now() - lf); if (!$("cd")) return; if (w <= 0) return drawQuiz(m, id); $("cd").textContent = mmss(Math.ceil(w / 1000)); setTimeout(tick, 1000); };
+    const tick = () => { const w = CONFIG.cooldownSec * 1000 - (Date.now() - lf); if (!$("cd")) return; if (w <= 0) return drawQuiz(m, id); $("cd").textContent = mmss(Math.ceil(w / 1000)); setTimeout(tick, 1000); };
     return tick();
   }
   $("quiz").innerHTML = `
@@ -752,13 +752,13 @@ function runQuiz(m, id, n, need, per) {
     } catch (e) { msg("Couldn't save your result: " + esc(e.message)); }
     const nextId = id === 12 ? FINAL : id + 1;
     if (voided) {
-      box.innerHTML = `<div class="locked-box"><div class="li" style="background:var(--red-bg);color:var(--red)">${ic("x")}</div><div style="flex:1"><b>Attempt void</b><div class="small muted">${esc(why)} a second time, so this attempt doesn't count and has been recorded. You can try again in ${CONFIG.cooldownMin} minutes.</div></div><button class="btn" onclick="drawQuiz(${isFinal ? "S.course.final" : "mods()[" + (id - 1) + "]"}, ${id})">OK</button></div>`;
+      box.innerHTML = `<div class="locked-box"><div class="li" style="background:var(--red-bg);color:var(--red)">${ic("x")}</div><div style="flex:1"><b>Attempt void</b><div class="small muted">${esc(why)} a second time, so this attempt doesn't count and has been recorded. You can try again in ${CONFIG.cooldownSec} seconds.</div></div><button class="btn" onclick="drawQuiz(${isFinal ? "S.course.final" : "mods()[" + (id - 1) + "]"}, ${id})">OK</button></div>`;
       return;
     }
     if (!ok) {
       box.innerHTML = `<div class="result" style="border:0;background:var(--red-bg);border-radius:var(--r)">
         <div class="big" style="color:var(--red)">${score}/${n}</div>
-        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">Answers are only shown after you pass. Rewatch the video and read the key points, then try again in ${CONFIG.cooldownMin} minutes.</div></div>
+        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">Answers are only shown after you pass. Rewatch the video and read the key points, then try again in ${CONFIG.cooldownSec} seconds.</div></div>
         <button class="btn" id="retry">OK</button></div>`;
       $("retry").onclick = () => drawQuiz(m, id);
       return;
