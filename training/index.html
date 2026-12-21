@@ -294,6 +294,7 @@ label.btn input[type=file]{display:none}
   <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></g></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"/></g></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></g></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol>
@@ -441,8 +442,16 @@ async function fileUrl(C, rel) {
 /* ================= STATE ================= */
 const S = { me: null, isAdmin: false, isSuper: false, siteId: null, driveId: null, L: {}, catalog: null, G: null, courses: {}, items: [], comments: [], feedback: [], thumbs: {} };
 const G = () => S.G;
+const entryOf = (C) => S.catalog.courses.find((x) => x.id === C.id) || {};
+function assignedTo(e, mail) {
+  mail = (mail || "").toLowerCase();
+  if ((e.assignTo || "all") === "all") return !(G().notStaff || []).map((x) => x.toLowerCase()).includes(mail);
+  return (e.assignees || []).some((a) => a.mail === mail);
+}
+function dueFor(e, mail) { const a = (e.assignees || []).find((x) => x.mail === (mail || "").toLowerCase()); return (e.assignTo === "selected" && a?.due) || e.dueDate || ""; }
+function assignSummary(e, staffN) { return (e.assignTo || "all") === "all" ? `Everyone${staffN ? " (" + staffN + ")" : ""}` : `${(e.assignees || []).length} ${(e.assignees || []).length === 1 ? "person" : "people"}`; }
 const vis = () => S.catalog.courses.filter((c) => S.courses[c.id] && (c.published || S.isAdmin));
-const pub = () => S.catalog.courses.filter((c) => c.published && S.courses[c.id]);
+const pub = () => S.catalog.courses.filter((c) => c.published && S.courses[c.id] && assignedTo(c, S.me.mail));
 const ci = (i) => i.Course || S.catalog.defaultCourse;
 const isPassedRow = (i) => i.Passed === true || i.Passed === "Yes";
 function itemsFor(C, all = S.items) { return all.filter((i) => ci(i) === C.id); }
@@ -530,7 +539,7 @@ async function start() {
 }
 async function loadCourses() {
   S.courses = {};
-  await Promise.all(S.catalog.courses.filter((c) => c.published || S.isAdmin).map(async (entry) => {
+  await Promise.all(S.catalog.courses.filter((c) => S.isAdmin || (c.published && assignedTo(c, S.me.mail))).map(async (entry) => {
     try { S.courses[entry.id] = normalizeCourse(entry, await readJson(entry.path + "course.json")); }
     catch (e) { console.warn("course load failed", entry.id, e); }
   }));
@@ -614,7 +623,8 @@ async function showCatalog() {
           <h3 style="font-size:18px;margin-bottom:6px">${esc(C.title)}</h3>
           <p class="small muted" style="margin:0 0 14px;min-height:40px">${esc(C.description || "")}</p>
           <div class="bar"><i style="width:${p}%"></i></div>
-          <div class="small muted" style="display:flex;justify-content:space-between;margin-top:8px"><span>${C.modules.length} modules · ${Math.round(totalSecs(C) / 60)} min</span><span>${e.dueDate ? "Due " + fmtDate(e.dueDate) : ""}</span></div>
+          <div class="small muted" style="display:flex;justify-content:space-between;margin-top:8px"><span>${C.modules.length} modules · ${Math.round(totalSecs(C) / 60)} min</span><span>${dueFor(e, S.me.mail) ? "Due " + fmtDate(dueFor(e, S.me.mail)) : ""}</span></div>
+          ${S.isAdmin && !assignedTo(e, S.me.mail) ? `<div class="small muted" style="margin-top:6px">${ic("eye")} Not assigned to you · admin view</div>` : ""}
         </div></a>`; }).join("")}</div>`
       : `<div class="card pad muted">No courses have been assigned yet.</div>`}`);
   for (const e of list) { const C = S.courses[e.id]; const u = await thumbOf(C, C.modules[0]); const el = $("cov-" + C.id); if (u && el) el.innerHTML = `<img src="${esc(u)}" alt="">`; }
@@ -642,7 +652,7 @@ function numBadge(C, mid, cur) {
 function showCourse(C) {
   const e = S.catalog.courses.find((x) => x.id === C.id) || {};
   const done = C.modules.filter((m) => passed(C, m.id)).length, cur = currentStep(C), p = pct(C), N = C.modules.length;
-  const due = e.dueDate ? new Date(e.dueDate) : null, daysLeft = due ? Math.ceil((due - Date.now()) / 864e5) : null;
+  const due = dueFor(e, S.me.mail) ? new Date(dueFor(e, S.me.mail)) : null, daysLeft = due ? Math.ceil((due - Date.now()) / 864e5) : null;
   const left = C.modules.filter((m) => !passed(C, m.id)).reduce((a, m) => a + (m.seconds || 0), 0);
   const steps = [...C.modules.map((m) => m.id), ...(finalOn(C) ? ["final"] : [])];
   const cta = !N ? "" : !cur ? `<a class="btn primary lg" href="#/c/${C.id}/certificate">${ic("award")} View certificate</a>`
@@ -1074,7 +1084,8 @@ async function showProgress(cid) {
   view(`<div class="card pad"><div class="skel" style="width:30%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div>`);
   try {
     await loadItems();
-    const staff = await staffList(), N = C.modules.length, e = S.catalog.courses.find((x) => x.id === C.id) || {};
+    const e = entryOf(C), allStaff = await staffList(), N = C.modules.length;
+    const staff = allStaff.filter((u) => assignedTo(e, u.mail));
     const rows = staff.map((u) => {
       const it = itemsFor(C).filter((i) => (i.Email || "").toLowerCase() === u.mail);
       const quiz = C.modules.filter((m) => passed(C, m.id, it)).length, fin = courseDone(C, it);
@@ -1089,8 +1100,8 @@ async function showProgress(cid) {
     const nm = Object.fromEntries(staff.map((u) => [u.mail, u.name]));
     const log = itemsFor(C).filter((i) => i.Kind !== "video" && i.Flags).sort((a, b) => new Date(b.Created) - new Date(a.Created));
     view(`
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:26px">Team progress</h1><div class="muted small">${esc(C.title)} · visible to course admins only</div></div>
-        <div style="display:flex;gap:10px;align-items:center">${coursePicker(C.id, "progress")}<button class="btn" id="csvBtn">${ic("dl")} Download CSV</button></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:26px">Team progress</h1><div class="muted small">${esc(C.title)} · assigned to ${esc(assignSummary(e, staff.length))} · visible to course admins only</div></div>
+        <div style="display:flex;gap:10px;align-items:center">${coursePicker(C.id, "progress")}${S.isSuper ? `<a class="btn" href="#/admin/course/${C.id}/assign">${ic("users")} Assign</a>` : ""}<button class="btn" id="csvBtn">${ic("dl")} Download CSV</button></div></div>
       <div class="kpis">
         <div class="card kpi"><span class="muted small">Completed</span><b>${complete}<span class="muted" style="font-size:16px"> / ${rows.length}</span></b></div>
         <div class="card kpi"><span class="muted small">Started</span><b>${started}</b></div>
@@ -1102,7 +1113,7 @@ async function showProgress(cid) {
         <td><div class="mini">${C.modules.map((m, i) => `<i class="${passed(C, m.id, r.it) ? "p" : watched(C, m.id, r.it) ? "w" : ""}" title="Module ${i + 1}"></i>`).join("")}${finalOn(C) ? `<i class="${finalPassed(C, r.it) ? "p" : ""}" title="Final" style="border-radius:50%"></i>` : ""}</div></td>
         <td>${r.quiz}/${N}</td><td>${r.avg ?? "—"}</td><td>${r.tries}</td>
         <td>${r.flagged ? `<span class="chip ${r.voids ? "" : "c-half"}" style="${r.voids ? "background:var(--red-bg);color:var(--red)" : ""}">${ic("warn")} ${r.flagged} flagged</span>` : r.tries ? `<span class="chip c-done">Clean</span>` : "—"}</td>
-        <td>${r.last ? ago(r.last) : "—"}</td>
+        <td>${r.last ? ago(r.last) : "—"}${e.assignTo === "selected" && dueFor(e, r.mail) !== e.dueDate ? `<div class="small muted">due ${fmtDate(dueFor(e, r.mail))}</div>` : ""}</td>
         <td><span class="chip ${r.fin ? "c-done" : r.it.length ? "c-half" : "c-lock"}">${r.state}</span></td></tr>`).join("")}</tbody></table></div>
       <p class="small muted">Squares: dark purple = passed, light = video watched, grey = not started. Round = final check.</p>
       <div class="card" style="margin-top:20px;overflow-x:auto"><div class="sec-h"><h2>Flagged attempts</h2><span class="muted small">Tab switches, copy attempts, timeouts, very fast answers and void attempts</span></div>
@@ -1163,6 +1174,7 @@ function adminRoute(p) {
   if (p[0] === "course" && S.courses[p[1]]) {
     if (p[2] === "m") return adminModule(S.courses[p[1]], p[3] === "new" ? "new" : +p[3]);
     if (p[2] === "final") return adminFinal(S.courses[p[1]]);
+    if (p[2] === "assign") return adminAssign(S.courses[p[1]]);
     return adminCourse(S.courses[p[1]]);
   }
   adminCourses();
@@ -1171,13 +1183,13 @@ function adminCourses() {
   view(`${adminNav("courses")}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px"><div><h1 style="font-size:26px">Courses</h1><div class="muted small">Create, edit and publish courses. Drafts are visible to admins only.</div></div>
       <a class="btn primary" href="#/admin/course/new">${ic("plus")} New course</a></div>
-    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Course</th><th>Modules</th><th>Questions</th><th>Due</th><th>Status</th><th>Completed</th><th></th></tr></thead><tbody>
-    ${S.catalog.courses.map((e) => { const C = S.courses[e.id]; if (!C) return `<tr><td colspan="7" class="muted">${esc(e.title)} (couldn't load course.json)</td></tr>`;
+    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Course</th><th>Modules</th><th>Questions</th><th>Assigned to</th><th>Due</th><th>Status</th><th>Activity</th><th></th></tr></thead><tbody>
+    ${S.catalog.courses.map((e) => { const C = S.courses[e.id]; if (!C) return `<tr><td colspan="8" class="muted">${esc(e.title)} (couldn't load course.json)</td></tr>`;
       const q = C.modules.reduce((a, m) => a + m.questions.length, 0) + (finalOn(C) ? C.final.questions.length : 0);
       const doneN = new Set(itemsFor(C).map((i) => (i.Email || "").toLowerCase())).size;
-      return `<tr><td><b>${esc(C.title)}</b><div class="small muted">${esc(C.id)}${e.id === S.catalog.defaultCourse ? " · default" : ""}</div></td><td>${C.modules.length}</td><td>${q}</td><td>${e.dueDate ? fmtDate(e.dueDate) : "—"}</td>
+      return `<tr><td><b>${esc(C.title)}</b><div class="small muted">${esc(C.id)}${e.id === S.catalog.defaultCourse ? " · default" : ""}</div></td><td>${C.modules.length}</td><td>${q}</td><td><a href="#/admin/course/${C.id}/assign">${esc(assignSummary(e))}</a></td><td>${e.dueDate ? fmtDate(e.dueDate) : "—"}</td>
         <td>${e.published ? `<span class="chip c-done">Published</span>` : `<span class="chip c-lock">Draft</span>`}</td><td class="small">${doneN} started</td>
-        <td style="text-align:right;white-space:nowrap"><a class="btn" href="#/c/${C.id}">${ic("eye")} View</a> <a class="btn primary" href="#/admin/course/${C.id}">${ic("edit")} Edit</a></td></tr>`; }).join("")}
+        <td style="text-align:right;white-space:nowrap"><a class="btn sm" href="#/c/${C.id}">${ic("eye")} View</a> <a class="btn sm" href="#/admin/course/${C.id}/assign">${ic("users")} Assign</a> <a class="btn sm primary" href="#/admin/course/${C.id}">${ic("edit")} Edit</a></td></tr>`; }).join("")}
     </tbody></table></div>`);
 }
 function adminNewCourse() {
@@ -1188,13 +1200,13 @@ function adminNewCourse() {
       <label class="fl">Course title<input class="inp" id="ncTitle" placeholder="e.g. Secure Coding for Developers"></label>
       <label class="fl">Short description<textarea class="inp" id="ncDesc" rows="3" placeholder="One or two sentences shown on the course card and hero."></textarea></label>
       <label class="fl">Due date<input class="inp" type="date" id="ncDue"></label>
-      <p class="small muted">The course is created as a draft. Add modules and questions, then publish it when it's ready.</p>
+      <p class="small muted">The course is created as a draft and assigned to nobody. Add modules and questions, assign people, then publish it.</p>
       <div style="display:flex;gap:10px;justify-content:flex-end"><a class="btn" href="#/admin">Cancel</a><button class="btn primary" id="ncGo">Create course</button></div>
     </div>`);
   $("ncGo").onclick = async () => {
     const title = $("ncTitle").value.trim(); if (!title) return toast("Give the course a title");
     let id = slug(title); while (S.catalog.courses.some((c) => c.id === id)) id += "-" + rand(2);
-    const entry = { id, title, description: $("ncDesc").value.trim(), path: `courses/${id}/`, published: false, dueDate: $("ncDue").value || "" };
+    const entry = { id, title, description: $("ncDesc").value.trim(), path: `courses/${id}/`, published: false, dueDate: $("ncDue").value || "", assignTo: "selected", assignees: [] };
     const C = normalizeCourse(entry, { title, description: entry.description, salt: rand(12), settings: { ...DEF_COURSE_SETTINGS }, modules: [], final: { enabled: false, title: "Final check", questions: [], pledge: "" } });
     $("ncGo").disabled = true;
     try { S.catalog.courses.push(entry); S.courses[id] = C; await saveCourse(C); toast(`${ic("check")} Course created`); location.hash = `#/admin/course/${id}`; }
@@ -1227,6 +1239,11 @@ function adminCourse(C) {
         </div>
       </div>
       <div style="display:grid;gap:20px;align-content:start">
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:6px">Assignment</h2>
+          <p class="small muted" style="margin:0 0 12px">Assigned to <b>${esc(assignSummary(e))}</b>${e.assignTo === "selected" ? "" : ", including new joiners automatically"}.</p>
+          <a class="btn" style="width:100%" href="#/admin/course/${C.id}/assign">${ic("users")} Manage assignment</a>
+        </div>
         <div class="card pad">
           <h2 style="font-size:19px;margin-bottom:6px">Publishing</h2>
           ${tog("cPub", "Published", e.published, "Visible to all staff")}
@@ -1464,6 +1481,85 @@ async function adminFinal(C) {
       await saveCourse(C); toast(`${ic("check")} Final check saved`); location.hash = `#/admin/course/${C.id}`;
     } catch (e) { $("fSave").disabled = false; msg("Couldn't save: " + esc(e.message)); }
   };
+}
+async function adminAssign(C) {
+  const e = entryOf(C);
+  view(`${adminNav("courses")}<div class="card pad"><div class="skel" style="width:30%"></div><div class="skel" style="width:70%;margin-top:14px"></div></div>`);
+  let staff;
+  try { staff = await staffList(); } catch (err) { view(`${adminNav("courses")}<div class="alert a-err">Couldn't load staff: ${esc(err.message)}</div>`); return; }
+  let mode = e.assignTo || "all";
+  const sel = new Map((e.assignees || []).map((a) => [a.mail, { ...a }]));
+  if (mode === "all" && !sel.size) staff.forEach((u) => sel.set(u.mail, { mail: u.mail, name: u.name, assigned: "", due: "" }));
+  let q = "";
+  const stat = (mail) => { const it = itemsFor(C).filter((i) => (i.Email || "").toLowerCase() === mail); return courseDone(C, it) ? ["Complete", "c-done"] : it.length ? [pct(C, it) + "% done", "c-half"] : ["Not started", "c-lock"]; };
+  const link = () => `${location.origin}${location.pathname}#/c/${C.id}`;
+  const recipients = () => mode === "all" ? staff.map((u) => u.mail) : [...sel.keys()];
+  const invite = () => `Hi,\n\nYou've been assigned "${C.title}" on Avaibe Academy.${e.dueDate ? "\nPlease complete it by " + fmtDate(e.dueDate) + "." : ""}\n\nOpen the course: ${link()}\nSign in with your Avaibe Microsoft account.\n\nThanks,\n${S.me.name}`;
+  const draw = () => {
+    const list = staff.filter((u) => !q || (u.name + " " + u.mail).toLowerCase().includes(q));
+    view(`${adminNav("courses")}
+      <div class="crumb"><a href="#/admin">Courses</a>${ic("right")}<a href="#/admin/course/${C.id}">${esc(C.title)}</a>${ic("right")}<span>Assignment</span></div>
+      ${!e.published ? `<div class="alert a-info">${ic("eye")} This course is still a draft. Assigned people will see it once you publish it.</div>` : ""}
+      <div class="cols" style="margin-top:0;grid-template-columns:minmax(0,1fr) 360px">
+        <div class="card">
+          <div class="sec-h" style="flex-wrap:wrap;gap:12px"><h2>Who takes this course?</h2></div>
+          <div class="pad" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:6px">
+            <label class="opt ${mode === "all" ? "sel" : ""}" style="align-items:flex-start;margin:0"><input type="radio" name="am" value="all" ${mode === "all" ? "checked" : ""} style="margin-top:3px"><span><b>Everyone at Avaibe</b><span class="small muted" style="display:block">${staff.length} staff now, and new joiners automatically</span></span></label>
+            <label class="opt ${mode === "selected" ? "sel" : ""}" style="align-items:flex-start;margin:0"><input type="radio" name="am" value="selected" ${mode === "selected" ? "checked" : ""} style="margin-top:3px"><span><b>Selected people</b><span class="small muted" style="display:block">Pick who takes it, with optional personal due dates</span></span></label>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap">
+            <input class="inp" id="aq" placeholder="Search staff…" value="${esc(q)}" style="max-width:280px">
+            ${mode === "selected" ? `<button class="btn sm" id="aAll">Select all${q ? " shown" : ""}</button><button class="btn sm" id="aNone">Clear${q ? " shown" : ""}</button>` : ""}
+            <span class="small muted" style="margin-left:auto">${mode === "all" ? staff.length : sel.size} assigned</span>
+          </div>
+          <table><thead><tr>${mode === "selected" ? "<th style='width:40px'></th>" : ""}<th>Staff member</th><th>Progress</th>${mode === "selected" ? "<th>Assigned</th><th>Personal due date</th>" : ""}</tr></thead><tbody>
+          ${list.map((u) => { const on = mode === "all" || sel.has(u.mail), a = sel.get(u.mail), [st, cls] = stat(u.mail);
+            return `<tr style="${on ? "" : "opacity:.55"}">${mode === "selected" ? `<td><input type="checkbox" data-m="${esc(u.mail)}" ${on ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--p)"></td>` : ""}
+              <td><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:32px;height:32px;font-size:12px">${esc(initials(u.name))}</div><div><b>${esc(u.name)}</b><div class="small muted">${esc(u.mail)}</div></div></div></td>
+              <td>${on ? `<span class="chip ${cls}">${st}</span>` : "—"}</td>
+              ${mode === "selected" ? `<td class="small">${on && a?.assigned ? ago(a.assigned) : on ? "new" : "—"}</td><td>${on ? `<input class="inp" type="date" data-d="${esc(u.mail)}" value="${esc(a?.due || "")}" style="max-width:170px;padding:6px 8px" title="Leave empty to use the course due date">` : ""}</td>` : ""}</tr>`; }).join("") || `<tr><td colspan="5" class="muted">No staff match.</td></tr>`}
+          </tbody></table>
+        </div>
+        <div style="display:grid;gap:20px;align-content:start">
+          <div class="card pad">
+            <h2 style="font-size:19px;margin-bottom:10px">Due date</h2>
+            <label class="fl">Course due date<input class="inp" type="date" id="aDue" value="${esc(e.dueDate || "")}"></label>
+            <p class="small muted" style="margin:0">${mode === "selected" ? "Personal due dates override this for individual people." : "Applies to everyone."}</p>
+          </div>
+          <div class="card pad" style="display:grid;gap:10px">
+            <button class="btn primary lg" id="aSave">${ic("check")} Save assignment</button>
+            <a class="btn" href="#/admin/course/${C.id}">Back to course</a>
+          </div>
+          <div class="card pad" style="display:grid;gap:10px">
+            <h2 style="font-size:19px">Let them know</h2>
+            <p class="small muted" style="margin:0">Opens a draft in your email app with everyone assigned in Bcc. Nothing is sent until you press Send.</p>
+            <button class="btn" id="aMail">${ic("chat")} Email assigned people</button>
+            <button class="btn" id="aCopy">Copy invitation for Teams</button>
+            <p class="small muted" style="margin:0">Save the assignment first so the link and list are current.</p>
+          </div>
+        </div>
+      </div>`);
+    document.querySelectorAll("input[name=am]").forEach((r) => r.onchange = () => { mode = r.value; if (mode === "selected" && e.assignTo !== "selected" && sel.size === staff.length && !(e.assignees || []).length) { /* start from everyone, admin unticks */ } draw(); });
+    $("aq").oninput = (ev) => { q = ev.target.value.trim().toLowerCase(); const pos = ev.target.selectionStart; draw(); $("aq").focus(); $("aq").setSelectionRange(pos, pos); };
+    document.querySelectorAll("[data-m]").forEach((c) => c.onchange = () => { const u = staff.find((x) => x.mail === c.dataset.m); if (c.checked) sel.set(u.mail, { mail: u.mail, name: u.name, assigned: "", due: "" }); else sel.delete(u.mail); draw(); });
+    document.querySelectorAll("[data-d]").forEach((d) => d.onchange = () => { const a = sel.get(d.dataset.d); if (a) a.due = d.value; });
+    if ($("aAll")) $("aAll").onclick = () => { list.forEach((u) => { if (!sel.has(u.mail)) sel.set(u.mail, { mail: u.mail, name: u.name, assigned: "", due: "" }); }); draw(); };
+    if ($("aNone")) $("aNone").onclick = () => { list.forEach((u) => sel.delete(u.mail)); draw(); };
+    $("aSave").onclick = async () => {
+      const now = new Date().toISOString();
+      e.assignTo = mode; e.dueDate = $("aDue").value;
+      e.assignees = mode === "all" ? [] : [...sel.values()].map((a) => ({ mail: a.mail, name: a.name, assigned: a.assigned || now, due: a.due || "" }));
+      $("aSave").disabled = true;
+      try { await saveCatalog(); toast(`${ic("check")} Assignment saved · ${assignSummary(e, staff.length)}`); draw(); }
+      catch (err) { $("aSave").disabled = false; msg("Couldn't save: " + esc(err.message)); }
+    };
+    $("aMail").onclick = () => {
+      const to = recipients(); if (!to.length) return toast("Nobody is assigned yet");
+      location.href = `mailto:?bcc=${encodeURIComponent(to.join(";"))}&subject=${encodeURIComponent("Assigned: " + C.title)}&body=${encodeURIComponent(invite())}`;
+    };
+    $("aCopy").onclick = async () => { try { await navigator.clipboard.writeText(invite()); toast(`${ic("check")} Invitation copied`); } catch { msg(`<pre style="white-space:pre-wrap;margin:0">${esc(invite())}</pre>`, "a-info"); } };
+  };
+  draw();
 }
 async function adminDiscussion() {
   view(`${adminNav("discussion")}<div class="card pad"><div class="skel" style="width:30%"></div></div>`);
