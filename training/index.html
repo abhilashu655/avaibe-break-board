@@ -111,6 +111,7 @@ h1,h2,h3{letter-spacing:-.3px;margin:0}
 .player-col{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
 .stage{background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;position:relative;box-shadow:0 10px 30px rgba(20,17,26,.18)}
 .stage video{width:100%;height:100%;display:block;background:#000}
+.stage .qwarn{position:absolute}
 .stage .ph{position:absolute;inset:0;display:grid;place-items:center;color:#cbb6ff;font-size:14px}
 .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:20px 0 4px}
 .mhead h1{font-size:26px;font-weight:800}
@@ -161,6 +162,19 @@ h1,h2,h3{letter-spacing:-.3px;margin:0}
 .result{display:flex;gap:16px;align-items:center;padding:18px 24px;border-top:1px solid var(--line)}
 .result .big{font-size:30px;font-weight:800}
 
+/* proctored quiz */
+.rules{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.rules li{display:flex;gap:12px;font-size:14.5px;color:var(--ink2)}
+.rules li svg{color:var(--p);flex:none;margin-top:2px}
+.proctor{-webkit-user-select:none;user-select:none}
+#quiz:fullscreen{border-radius:0;overflow:auto;padding:4vh max(4vw,calc(50vw - 460px));background:#fff;display:flex;flex-direction:column;justify-content:center}
+#quiz:fullscreen .qfoot{border-radius:12px}
+.qdots{display:flex;gap:5px;margin-top:8px}.qdots i{width:22px;height:6px;border-radius:9px;background:#e7e3ee}.qdots i.d{background:var(--p)}.qdots i.c{background:#c9a6ff}
+.qtime{display:flex;align-items:center;gap:6px;font-size:18px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.qtime.low{color:var(--red)}
+.tbar{height:4px;background:#f0edf5}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8000ff,#b04dff);transition:width .25s linear}
+.qwarn{position:absolute;inset:0;background:rgba(20,17,26,.55);display:grid;place-items:center;z-index:30;padding:20px}
+#quiz{position:relative}
 /* discussion */
 .composer{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
 .composer textarea{flex:1;width:100%;display:block;min-height:84px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;outline:none;background:#fff}
@@ -236,6 +250,9 @@ tr:last-child td{border-bottom:0}
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></symbol>
 </svg>
 <div class="top"><div class="top-in">
@@ -279,6 +296,11 @@ const CONFIG = {
   admins: ["abhilash@avaibe.com", "director@avaibe.com", "sujit@avaibe.com"],
   notStaff: ["hr@avaibe.com"],
   watchedShare: 0.95,
+  secsPerQuestion: 45,
+  finalSecsPerQuestion: 60,
+  maxFocusLoss: 2,
+  cooldownMin: 5,
+  fastSecs: 6,
   dueDate: "2027-02-08",
   courseName: "Cyber Security Essentials",
   helpContact: "Abhilash"
@@ -483,7 +505,7 @@ function showHome() {
         <h3>How it works</h3>
         <ol class="steps">
           <li>Watch the module video to the end.</li>
-          <li>Pass the scenario quiz (75% or more). Retakes are unlimited.</li>
+          <li>Take the timed quiz on your own, without AI or help (75% to pass). Answers are shown once you pass.</li>
           <li>The next module unlocks. Leave a comment if something wasn't clear.</li>
           <li>Pass the final check and pledge to get your certificate.</li>
         </ol>
@@ -561,8 +583,25 @@ async function showModule(id) {
       track = `<track kind="captions" srclang="en" label="English" src="${URL.createObjectURL(new Blob([await vt.text()], { type: "text/vtt" }))}">`;
     } catch {}
     $("stage").innerHTML = `<video id="vid" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" poster="${esc(S.thumbs[file + ".jpg"] || "")}" src="${esc(it["@microsoft.graph.downloadUrl"])}">${track}</video>`;
-    const vid = $("vid"); let maxT = 0, logged = watched(id);
-    vid.addEventListener("timeupdate", () => { if (!vid.seeking && vid.currentTime > maxT) maxT = vid.currentTime; checkDone(); });
+    const vid = $("vid"); let maxT = 0, lastT = 0, logged = watched(id), cp = null, cpOpen = false;
+    vid.addEventListener("loadedmetadata", () => { if (!logged && vid.duration) cp = vid.duration * (0.3 + Math.random() * 0.45); });
+    const onHide = () => { if (document.hidden && !vid.paused) { vid.pause(); if (!logged) toast(`${ic("clock")} Video paused: it only counts while this tab is open.`); } };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("hashchange", () => document.removeEventListener("visibilitychange", onHide), { once: true });
+    vid.addEventListener("play", () => { if (cpOpen) vid.pause(); });
+    vid.addEventListener("timeupdate", () => {
+      const t = vid.currentTime;
+      if (!vid.seeking && !document.hidden && t > maxT && t - lastT < 2.5) maxT = t;
+      lastT = t;
+      if (!logged && cp && t >= cp && !cpOpen) {
+        cp = null; cpOpen = true; vid.pause();
+        const ov = document.createElement("div"); ov.className = "qwarn";
+        ov.innerHTML = `<div class="card pad" style="text-align:center;max-width:360px"><h3 style="font-size:18px;margin-bottom:6px">Still watching?</h3><p class="muted small" style="margin:0 0 14px">Quick check that you're following along.</p><button class="btn primary" id="cpGo">${ic("play")} Continue</button></div>`;
+        $("stage").appendChild(ov);
+        $("cpGo").onclick = () => { ov.remove(); cpOpen = false; vid.play(); };
+      }
+      checkDone();
+    });
     vid.addEventListener("seeking", () => { if (!logged && vid.currentTime > maxT + 1.5) vid.currentTime = maxT; });
     vid.addEventListener("ended", checkDone);
     async function checkDone() {
@@ -583,54 +622,161 @@ function lockedQuiz() {
   $("quiz").innerHTML = `<div class="locked-box"><div class="li">${ic("lock")}</div><div><b>Module quiz</b><div class="small muted">${qCount(+location.hash.slice(2))} scenario questions. Opens when you've watched the video.</div></div></div>`;
 }
 
+function lastFail(id) { return mine().filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && !(i.Passed === true || i.Passed === "Yes")).map((i) => new Date(i.Created)).sort((a, b) => b - a)[0]; }
 function drawQuiz(m, id) {
-  const isFinal = id === FINAL;
-  const n = m.questions.length;
-  const need = Math.ceil(n * S.course.passMark);
-  const qs = shuffle(m.questions).map((q) => ({ ...q, order: shuffle(q.options.map((t, i) => ({ t, i }))) }));
-  const prev = passed(id) ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz (best ${best(id)}). You can retake it for practice.</div>`
-    : attempts(id) ? `<div class="alert a-info" style="margin:16px 0 0">Attempt ${attempts(id) + 1}. Questions and answers are reshuffled each time.</div>` : "";
+  const isFinal = id === FINAL, n = m.questions.length, need = Math.ceil(n * S.course.passMark);
+  const per = isFinal ? CONFIG.finalSecsPerQuestion : CONFIG.secsPerQuestion;
+  const lf = passed(id) ? null : lastFail(id);
+  const wait = lf ? CONFIG.cooldownMin * 60000 - (Date.now() - lf) : 0;
+  if (wait > 0) {
+    $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--amber-bg);color:var(--amber)">${ic("clock")}</div><div style="flex:1"><b>Next attempt opens in <span id="cd"></span></b><div class="small muted">Use the time to rewatch the video and read the key points. Questions are reshuffled on every attempt.</div></div></div>`;
+    const tick = () => { const w = CONFIG.cooldownMin * 60000 - (Date.now() - lf); if (!$("cd")) return; if (w <= 0) return drawQuiz(m, id); $("cd").textContent = mmss(Math.ceil(w / 1000)); setTimeout(tick, 1000); };
+    return tick();
+  }
   $("quiz").innerHTML = `
-    <div class="qhead"><div><h3 style="font-size:18px">${isFinal ? "Final check" : "Module quiz"}</h3><div class="small muted">${n} questions · pass mark ${need} of ${n} · unlimited retakes</div></div>
-      <span class="chip c-go">${ic("quiz")} ${n} questions</span></div>
-    <form id="qform"><div class="qbody">${prev}
-      ${qs.map((q, k) => `<div class="q" data-k="${k}"><div class="qq"><em>${k + 1}.</em><span>${esc(q.q)}</span></div>
-        ${q.order.map((o) => `<label class="opt" data-i="${o.i}"><input type="radio" name="q${k}" value="${o.i}" required><span>${esc(o.t)}</span></label>`).join("")}
-        <div class="why" hidden></div></div>`).join("")}
-      ${isFinal ? `<div class="q"><label class="opt" style="align-items:flex-start"><input type="checkbox" id="pledge" required style="margin-top:3px"><span><b>My pledge.</b> ${esc(S.course.final.pledge)}</span></label></div>` : ""}
+    <div class="qhead"><div><h3 style="font-size:18px">${isFinal ? "Final check" : "Module quiz"}</h3><div class="small muted">${n} scenario questions · pass mark ${need} of ${n}</div></div>
+      <span class="chip c-go">${ic("clock")} ${per}s per question</span></div>
+    <div class="qbody">
+      ${passed(id) ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz (best ${best(id)}). This is a practice attempt; your best score is kept.</div>` : attempts(id) ? `<div class="alert a-info" style="margin:16px 0 0">Attempt ${attempts(id) + 1}. Questions and answers are reshuffled.</div>` : ""}
+      <ul class="rules">
+        <li>${ic("quiz")}<span>One question at a time. You can't go back to earlier questions.</span></li>
+        <li>${ic("clock")}<span>${per} seconds per question. When time runs out, the question counts as unanswered.</span></li>
+        <li>${ic("lock")}<span>The quiz opens fullscreen. Copying, pasting and right-click are switched off.</span></li>
+        <li>${ic("warn")}<span>Leaving the quiz (switching tab or app, or exiting fullscreen) gives one warning. The second time, the attempt is void.</span></li>
+        <li>${ic("eye")}<span>Each attempt records its timing and any warnings. Course admins review them.</span></li>
+      </ul>
+      <label class="opt" style="align-items:flex-start;margin-top:14px"><input type="checkbox" id="honour" style="margin-top:3px"><span><b>I'll answer on my own,</b> without AI tools, search engines, notes or help from anyone else.</span></label>
+      ${isFinal ? `<label class="opt" style="align-items:flex-start"><input type="checkbox" id="pledge" style="margin-top:3px"><span><b>My pledge.</b> ${esc(S.course.final.pledge)}</span></label>` : ""}
     </div>
-    <div class="qfoot"><span class="small muted" id="qprog">0 of ${n} answered</span><button class="btn primary" type="submit">Submit answers</button></div></form>`;
-  const form = $("qform");
-  form.addEventListener("change", (e) => {
-    if (e.target.type === "radio") e.target.closest(".q").querySelectorAll(".opt").forEach((l) => l.classList.toggle("sel", l.querySelector("input").checked));
-    $("qprog").textContent = `${form.querySelectorAll("input[type=radio]:checked").length} of ${n} answered`;
-  });
-  form.onsubmit = async (ev) => {
-    ev.preventDefault();
-    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-    let score = 0;
-    qs.forEach((q, k) => {
-      const box = form.querySelector(`.q[data-k="${k}"]`);
-      const pick = +form.querySelector(`input[name="q${k}"]:checked`).value;
-      const right = pick === q.answer; if (right) score++;
-      box.querySelectorAll(".opt").forEach((l) => { const i = +l.dataset.i; l.classList.remove("sel"); if (i === q.answer) l.classList.add("ans"); if (i === pick && !right) l.classList.add("wrong"); l.querySelector("input").disabled = true; });
-      const w = box.querySelector(".why"); w.hidden = false; w.innerHTML = `<b style="color:${right ? "var(--green)" : "var(--red)"}">${right ? "Correct." : "Not quite."}</b> ${esc(q.why)}`;
-    });
-    const ok = score >= need;
-    try {
-      await save({ Module: id, Kind: isFinal ? "final" : "quiz", Score: score, Total: n, Passed: ok, Attempt: attempts(id) + 1 });
-      const nextId = id === 12 ? FINAL : id + 1;
-      form.querySelector(".qfoot").outerHTML = `<div class="result" style="background:${ok ? "var(--green-bg)" : "var(--red-bg)"};border-radius:0 0 var(--r) var(--r)">
-        <div class="big" style="color:${ok ? "var(--green)" : "var(--red)"}">${score}/${n}</div>
-        <div style="flex:1"><b>${ok ? (isFinal ? "You've completed the course." : "Passed. Next module unlocked.") : `Not this time. You need ${need} of ${n}.`}</b>
-          <div class="small muted">${ok ? (isFinal ? "Your certificate is ready." : "Have a question about this module? Leave it in Discussion.") : "Read the explanations above, then try again. Questions are reshuffled."}</div></div>
-        ${ok ? (isFinal ? `<a class="btn primary" href="#complete">${ic("award")} Get certificate</a>` : `<button class="btn primary" onclick="go(${nextId})">${nextId === FINAL ? "Go to final check" : "Start Module " + nextId} ${ic("right")}</button>`)
-             : `<button class="btn" id="retry">Try again</button>`}</div>`;
-      if (!ok) $("retry").onclick = () => { drawQuiz(m, id); $("quiz").scrollIntoView({ behavior: "smooth" }); };
-      if (ok && !isFinal) { const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); nb.innerHTML = `${nextId === FINAL ? "Final check" : "Next module"} ${ic("right")}`; } toast(`${ic("check")} Module ${id} passed`); }
-    } catch (e) { btn.disabled = false; msg("Couldn't save your result: " + esc(e.message)); }
-  };
+    <div class="qfoot"><span class="small muted">Find a quiet moment: you'll need about ${Math.ceil(n * per / 60)} minutes.</span><button class="btn primary" id="qStart" disabled>Start quiz</button></div>`;
+  const chk = () => $("qStart").disabled = !($("honour").checked && (!isFinal || $("pledge").checked));
+  $("honour").onchange = chk; if (isFinal) $("pledge").onchange = chk;
+  $("qStart").onclick = () => runQuiz(m, id, n, need, per);
 }
+
+function runQuiz(m, id, n, need, per) {
+  const isFinal = id === FINAL, box = $("quiz");
+  const qs = shuffle(m.questions).map((q) => ({ ...q, order: shuffle(q.options.map((t, i) => ({ t, i }))) }));
+  const R = { k: 0, picks: [], secs: [], lost: 0, copy: 0, keys: 0, timeouts: 0, t0: Date.now(), qT0: 0, timer: null, done: false, warnOpen: false, lastV: 0, fs: !!box.requestFullscreen };
+  box.classList.add("proctor");
+  const enterFs = () => { if (box.requestFullscreen && !document.fullscreenElement) box.requestFullscreen().catch(() => { R.fs = false; }); };
+  enterFs();
+  // --- integrity listeners ---
+  const block = (e) => { if (R.done) return; e.preventDefault(); R.copy++; toast(`${ic("lock")} Copying and pasting are off during the quiz.`); };
+  const onKey = (e) => {
+    if (R.done) return;
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ["c", "x", "v", "a", "p", "s", "u", "f"].includes(k) || k === "f12" || k === "printscreen" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(k))) { e.preventDefault(); R.keys++; }
+  };
+  const violation = (why) => {
+    if (R.done || R.warnOpen) return;
+    const now = Date.now(); if (now - R.lastV < 1500) return; R.lastV = now;
+    R.lost++;
+    if (R.lost >= CONFIG.maxFocusLoss) return finish(true, why);
+    R.warnOpen = true;
+    const ov = document.createElement("div"); ov.className = "qwarn";
+    ov.innerHTML = `<div class="card pad" style="max-width:460px;text-align:center"><div class="li" style="margin:0 auto 12px;width:52px;height:52px;border-radius:14px;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center">${ic("warn")}</div>
+      <h3 style="font-size:20px;margin-bottom:6px">You left the quiz</h3><p class="muted" style="margin:0 0 18px">${esc(why)}. This is your only warning: next time, this attempt will be void. The timer kept running.</p>
+      <button class="btn primary" id="resume">Return to the quiz</button></div>`;
+    box.appendChild(ov);
+    $("resume").onclick = () => { ov.remove(); R.warnOpen = false; enterFs(); };
+  };
+  const onVis = () => { if (document.hidden) violation("You switched to another tab or app"); };
+  const onBlur = () => setTimeout(() => { if (!document.hasFocus() && !R.done) violation("The quiz window lost focus"); }, 400);
+  const onFs = () => { if (R.fs && !document.fullscreenElement && !R.done) violation("You exited fullscreen"); };
+  ["copy", "cut", "paste", "contextmenu", "dragstart", "selectstart"].forEach((ev) => document.addEventListener(ev, block, true));
+  document.addEventListener("keydown", onKey, true);
+  document.addEventListener("visibilitychange", onVis);
+  window.addEventListener("blur", onBlur);
+  document.addEventListener("fullscreenchange", onFs);
+  const cleanup = () => {
+    R.done = true; clearInterval(R.timer);
+    ["copy", "cut", "paste", "contextmenu", "dragstart", "selectstart"].forEach((ev) => document.removeEventListener(ev, block, true));
+    document.removeEventListener("keydown", onKey, true);
+    document.removeEventListener("visibilitychange", onVis);
+    window.removeEventListener("blur", onBlur);
+    document.removeEventListener("fullscreenchange", onFs);
+    box.classList.remove("proctor");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  };
+  window._quizCleanup = cleanup;
+  // --- question runner ---
+  function show() {
+    const q = qs[R.k]; R.qT0 = Date.now();
+    box.innerHTML = `
+      <div class="qhead"><div><div class="small muted" style="font-weight:700;letter-spacing:.5px">${isFinal ? "FINAL CHECK" : "MODULE " + id} · QUESTION ${R.k + 1} OF ${n}</div>
+        <div class="qdots">${qs.map((_, i) => `<i class="${i < R.k ? "d" : i === R.k ? "c" : ""}"></i>`).join("")}</div></div>
+        <div class="qtime" id="qtime">${ic("clock")} <b id="qsec">${per}</b>s</div></div>
+      <div class="tbar"><i id="tbar"></i></div>
+      <div class="qbody"><div class="q" style="border:0"><div class="qq" style="font-size:17px"><span>${esc(q.q)}</span></div>
+        ${q.order.map((o) => `<label class="opt" data-i="${o.i}"><input type="radio" name="qa" value="${o.i}"><span>${esc(o.t)}</span></label>`).join("")}</div></div>
+      <div class="qfoot"><span class="small muted">No going back once you continue.</span><button class="btn primary" id="qNext" disabled>${R.k === n - 1 ? "Submit quiz" : "Next question"} ${ic("right")}</button></div>`;
+    box.querySelectorAll("input[name=qa]").forEach((r) => r.onchange = () => { box.querySelectorAll(".opt").forEach((l) => l.classList.toggle("sel", l.querySelector("input").checked)); $("qNext").disabled = false; });
+    $("qNext").onclick = () => next(+box.querySelector("input[name=qa]:checked").value);
+    clearInterval(R.timer);
+    R.timer = setInterval(() => {
+      const left = per - (Date.now() - R.qT0) / 1000;
+      if (!$("qsec")) return;
+      $("qsec").textContent = Math.max(0, Math.ceil(left));
+      $("tbar").style.width = Math.max(0, left / per * 100) + "%";
+      $("qtime").classList.toggle("low", left <= 10);
+      if (left <= 0) { R.timeouts++; next(-1); }
+    }, 250);
+  }
+  function next(pick) {
+    if (R.done) return;
+    clearInterval(R.timer);
+    R.picks[R.k] = pick; R.secs[R.k] = Math.round((Date.now() - R.qT0) / 1000);
+    R.k++;
+    if (R.k < n) show(); else finish(false);
+  }
+  async function finish(voided, why) {
+    if (R.done) return;
+    cleanup();
+    const score = voided ? 0 : qs.reduce((a, q, k) => a + (R.picks[k] === q.answer ? 1 : 0), 0);
+    const ok = !voided && score >= need;
+    const dur = Math.round((Date.now() - R.t0) / 1000);
+    const answered = R.secs.filter((x) => x != null);
+    const avg = answered.length ? answered.reduce((a, b) => a + b, 0) / answered.length : 0;
+    const flags = [];
+    if (voided) flags.push("VOID: " + why);
+    if (R.lost && !voided) flags.push(`left quiz ×${R.lost}`);
+    if (R.copy) flags.push(`copy/paste ×${R.copy}`);
+    if (R.keys) flags.push(`blocked keys ×${R.keys}`);
+    if (R.timeouts) flags.push(`timed out ×${R.timeouts}`);
+    if (!R.fs) flags.push("no fullscreen");
+    if (answered.length && avg < CONFIG.fastSecs) flags.push(`very fast (${avg.toFixed(1)}s/q)`);
+    box.innerHTML = `<div class="pad"><div class="skel" style="width:40%"></div></div>`;
+    try {
+      await save({ Module: id, Kind: isFinal ? "final" : "quiz", Score: score, Total: n, Passed: ok, Attempt: attempts(id) + 1, Duration: dur, FocusLost: R.lost, Flags: flags.join("; ") });
+    } catch (e) { msg("Couldn't save your result: " + esc(e.message)); }
+    const nextId = id === 12 ? FINAL : id + 1;
+    if (voided) {
+      box.innerHTML = `<div class="locked-box"><div class="li" style="background:var(--red-bg);color:var(--red)">${ic("x")}</div><div style="flex:1"><b>Attempt void</b><div class="small muted">${esc(why)} a second time, so this attempt doesn't count and has been recorded. You can try again in ${CONFIG.cooldownMin} minutes.</div></div><button class="btn" onclick="drawQuiz(${isFinal ? "S.course.final" : "mods()[" + (id - 1) + "]"}, ${id})">OK</button></div>`;
+      return;
+    }
+    if (!ok) {
+      box.innerHTML = `<div class="result" style="border:0;background:var(--red-bg);border-radius:var(--r)">
+        <div class="big" style="color:var(--red)">${score}/${n}</div>
+        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">Answers are only shown after you pass. Rewatch the video and read the key points, then try again in ${CONFIG.cooldownMin} minutes.</div></div>
+        <button class="btn" id="retry">OK</button></div>`;
+      $("retry").onclick = () => drawQuiz(m, id);
+      return;
+    }
+    box.innerHTML = `
+      <div class="result" style="border:0;background:var(--green-bg);border-radius:var(--r) var(--r) 0 0">
+        <div class="big" style="color:var(--green)">${score}/${n}</div>
+        <div style="flex:1"><b>${isFinal ? "You've completed the course." : "Passed. Next module unlocked."}</b><div class="small muted">Review the answers below. ${isFinal ? "" : "Questions about this module? Ask in Discussion."}</div></div>
+        ${isFinal ? `<a class="btn primary" href="#complete">${ic("award")} Get certificate</a>` : `<button class="btn primary" onclick="go(${nextId})">${nextId === FINAL ? "Go to final check" : "Start Module " + nextId} ${ic("right")}</button>`}</div>
+      <div class="qbody">${qs.map((q, k) => { const right = R.picks[k] === q.answer;
+        return `<div class="q"><div class="qq"><em>${k + 1}.</em><span>${esc(q.q)}</span></div>
+          ${q.order.map((o) => `<div class="opt ${o.i === q.answer ? "ans" : o.i === R.picks[k] ? "wrong" : ""}" style="cursor:default">${o.i === q.answer ? ic("check") : `<span style="width:18px"></span>`}<span>${esc(o.t)}</span></div>`).join("")}
+          <div class="why"><b style="color:${right ? "var(--green)" : "var(--red)"}">${right ? "Correct." : R.picks[k] === -1 ? "Time ran out." : "Not quite."}</b> ${esc(q.why)}</div></div>`; }).join("")}</div>`;
+    if (!isFinal) { const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); nb.innerHTML = `${nextId === FINAL ? "Final check" : "Next module"} ${ic("right")}`; } toast(`${ic("check")} Module ${id} passed`); }
+  }
+  show();
+}
+window.addEventListener("hashchange", () => { if (window._quizCleanup) { window._quizCleanup(); window._quizCleanup = null; } });
 
 /* ===== DISCUSSION ===== */
 function drawDiscussion(id) {
@@ -721,7 +867,8 @@ async function showProgress() {
       const last = it.map((i) => i.Created).filter(Boolean).sort().pop();
       const scores = mods().map((m) => bestPct(m.id, it)).filter((x) => x != null);
       return { ...u, it, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length, avg: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length * 100) + "%" : null,
-        state: fin ? "Complete" : it.length ? "In progress" : "Not started" };
+        state: fin ? "Complete" : it.length ? "In progress" : "Not started",
+        flagged: it.filter((i) => i.Flags).length, voids: it.filter((i) => String(i.Flags || "").startsWith("VOID")).length };
     });
     const complete = rows.filter((r) => r.fin).length, started = rows.filter((r) => r.it.length).length;
     const avgPct = rows.length ? Math.round(rows.reduce((a, r) => a + (r.quiz + (r.fin ? 1 : 0)) / (N + 1), 0) / rows.length * 100) : 0;
@@ -735,15 +882,22 @@ async function showProgress() {
         <div class="card kpi"><span class="muted small">Average progress</span><b>${avgPct}%</b></div>
         <div class="card kpi"><span class="muted small">Days to deadline</span><b>${daysLeft > 0 ? daysLeft : 0}</b></div>
       </div>
-      <div class="card" style="overflow-x:auto"><table><thead><tr><th>Staff member</th><th>Modules</th><th>Progress</th><th>Final</th><th>Avg score</th><th>Attempts</th><th>Last active</th><th>Status</th></tr></thead>
+      <div class="card" style="overflow-x:auto"><table><thead><tr><th>Staff member</th><th>Modules</th><th>Progress</th><th>Final</th><th>Avg score</th><th>Attempts</th><th>Integrity</th><th>Last active</th><th>Status</th></tr></thead>
       <tbody>${rows.map((r) => `<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:32px;height:32px;font-size:12px">${esc(initials(r.name))}</div><div><b>${esc(r.name)}</b><div class="small muted">${esc(r.mail)}</div></div></div></td>
         <td><div class="mini">${mods().map((m) => `<i class="${passed(m.id, r.it) ? "p" : watched(m.id, r.it) ? "w" : ""}" title="Module ${m.id}"></i>`).join("")}</div></td>
         <td>${r.quiz}/${N}</td><td>${r.fin ? `<span style="color:var(--green)">${ic("check")}</span>` : "—"}</td><td>${r.avg ?? "—"}</td><td>${r.tries}</td>
+        <td>${r.flagged ? `<span class="chip ${r.voids ? "c-lock" : "c-half"}" style="${r.voids ? "background:var(--red-bg);color:var(--red)" : ""}">${ic("warn")} ${r.flagged} flagged</span>` : r.tries ? `<span class="chip c-done">Clean</span>` : "—"}</td>
         <td>${r.last ? ago(r.last) : "—"}</td>
         <td><span class="chip ${r.fin ? "c-done" : r.it.length ? "c-half" : "c-lock"}">${r.state}</span></td></tr>`).join("")}</tbody></table></div>
-      <p class="small muted">Squares: dark purple = quiz passed, light = video watched, grey = not started.</p>`;
+      <p class="small muted">Squares: dark purple = quiz passed, light = video watched, grey = not started.</p>
+      ${(() => { const nm = Object.fromEntries(staff.map((u) => [u.mail, u.name]));
+        const log = S.items.filter((i) => i.Kind !== "video" && i.Flags).sort((a, b) => new Date(b.Created) - new Date(a.Created));
+        return `<div class="card" style="margin-top:20px;overflow-x:auto"><div class="sec-h"><h2>Flagged attempts</h2><span class="muted small">Tab switches, copy attempts, timeouts, very fast answers and void attempts</span></div>
+        ${log.length ? `<table><thead><tr><th>Staff member</th><th>Module</th><th>Score</th><th>Time taken</th><th>Left quiz</th><th>Flags</th><th>When</th></tr></thead><tbody>
+        ${log.map((i) => `<tr><td><b>${esc(nm[(i.Email || "").toLowerCase()] || i.StaffName || i.Email)}</b></td><td>${+i.Module === FINAL ? "Final" : "M" + i.Module}</td><td>${i.Score ?? 0}/${i.Total ?? "?"}</td><td>${i.Duration ? mmss(+i.Duration) : "—"}</td><td>${i.FocusLost ?? 0}</td>
+          <td style="color:${String(i.Flags).startsWith("VOID") ? "var(--red)" : "var(--amber)"}">${esc(i.Flags)}</td><td>${ago(i.Created)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted small" style="padding:0 24px 20px">No flagged attempts.</p>`}</div>`; })()}`;
     $("csvBtn").onclick = () => {
-      const csv = ["Name,Email,ModulesPassed,Final,AvgScore,Attempts,LastActivity,Status", ...rows.map((r) => [r.name, r.mail, r.quiz, r.fin ? "Yes" : "No", r.avg ?? "", r.tries, r.last || "", r.state].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
+      const csv = ["Name,Email,ModulesPassed,Final,AvgScore,Attempts,FlaggedAttempts,VoidAttempts,LastActivity,Status", ...rows.map((r) => [r.name, r.mail, r.quiz, r.fin ? "Yes" : "No", r.avg ?? "", r.tries, r.flagged, r.voids, r.last || "", r.state].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "avaibe-security-training-progress.csv"; a.click();
     };
   } catch (e) { v.innerHTML = `<div class="alert a-err">Couldn't load progress: ${esc(e.message)}</div>`; }
