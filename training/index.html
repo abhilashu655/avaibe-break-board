@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Avaibe Academy · Cyber Security Essentials</title>
+<title>Avaibe Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
@@ -234,6 +234,47 @@ tr:last-child td{border-bottom:0}
   body{background:#fff}.wrap{padding:0}
   .cert{border:0;box-shadow:none}
 }
+
+/* v3 additions */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.ccard{overflow:hidden;color:inherit;transition:.15s;display:block}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,17,26,.1)}
+.ccover{aspect-ratio:16/8;background:radial-gradient(400px 200px at 70% 40%,rgba(128,0,255,.5),transparent 70%),#0b0a10;display:grid;place-items:center;overflow:hidden}
+.ccover img{width:100%;height:100%;object-fit:cover}
+.ccover .lgw{width:54px;height:54px}
+.anav{display:flex;gap:6px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.anav a{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
+.anav a.on{background:var(--p-soft);color:var(--p)}
+.anav a:hover{color:var(--p)}
+.arow{display:flex;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+.arow:last-child{border-bottom:0}
+.arow .num{width:30px;height:30px;font-size:12px}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.danger{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.fl{display:block;font-weight:600;font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+.fl .inp,.fl>div{margin-top:6px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-weight:400;color:var(--ink);background:#fff;outline:none}
+.inp:focus{border-color:var(--p);box-shadow:0 0 0 4px var(--p-soft)}
+textarea.inp{resize:vertical}
+.tog{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:14px}
+.tog input{display:none}
+.tog .sw{flex:none;width:40px;height:23px;border-radius:99px;background:#d9d4e2;position:relative;transition:.15s;margin-top:1px}
+.tog .sw:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog input:checked+.sw{background:var(--p)}
+.tog input:checked+.sw:after{left:20px}
+.qed{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:#fcfbfe}
+.qed-h{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.optrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.optrow input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:none}
+.vprev{aspect-ratio:16/9;border-radius:12px;background:#0b0a10;display:grid;place-items:center;overflow:hidden}
+.vprev img{width:100%;height:100%;object-fit:cover}
+label.btn input[type=file]{display:none}
+.cmact{display:flex;gap:12px;margin-top:4px}
+.cmact button{color:var(--muted);font-size:12.5px}
+.cmact button:hover{color:var(--p)}
+.cmact button[data-del]:hover{color:var(--red)}
+.hiddencm{opacity:.6}
+.hiddencm .cb{text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -253,57 +294,56 @@ tr:last-child td{border-bottom:0}
   <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></g></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></symbol>
 </svg>
 <div class="top"><div class="top-in">
-  <a class="brand" href="#"><svg><use href="#logo"/></svg>avaibe <small>Academy</small></a>
+  <a class="brand" href="#/"><svg><use href="#logo"/></svg>avaibe <small>Academy</small></a>
   <nav class="nav" id="nav" hidden>
-    <a href="#" data-v="home">My learning</a>
-    <a href="#progress" data-v="progress" class="adm" hidden>Team progress</a>
-    <a href="#feedback" data-v="feedback" class="adm" hidden>Comments &amp; feedback</a>
+    <a href="#/" data-v="home">My learning</a>
+    <a href="#/progress" data-v="progress" class="adm" hidden>Team progress</a>
+    <a href="#/feedback" data-v="feedback" class="adm" hidden>Comments &amp; feedback</a>
+    <a href="#/admin" data-v="admin" class="sup" hidden>Admin</a>
   </nav>
   <div class="user" id="user" hidden><div class="av" id="uav"></div><span id="uname"></span><button class="so" id="signOutBtn">Sign out</button></div>
 </div></div>
-
 <div id="signin" hidden>
   <div class="card si">
     <svg class="lg"><use href="#logo"/></svg>
     <h2 style="font-size:24px;margin:18px 0 8px">Avaibe Academy</h2>
-    <p class="muted" style="margin:0 0 24px">Sign in with your Avaibe Microsoft account to start the Cyber Security Essentials course. Your progress saves automatically.</p>
+    <p class="muted" style="margin:0 0 24px">Sign in with your Avaibe Microsoft account to see your courses. Your progress saves automatically.</p>
     <button class="btn primary lg" id="signInBtn" style="width:100%">Sign in with Microsoft</button>
   </div>
 </div>
-
-<main class="wrap" id="app" hidden>
-  <div id="msgs"></div>
-  <section id="v-home"></section>
-  <section id="v-module" hidden></section>
-  <section id="v-complete" hidden></section>
-  <section id="v-progress" hidden></section>
-  <section id="v-feedback" hidden></section>
-</main>
+<main class="wrap" id="app" hidden><div id="msgs"></div><section id="view"></section></main>
 <div class="toast" id="toast"></div>
-
 <script>
+/* ================= Avaibe Academy · v3 (multi-course, admin console) ================= */
 const CONFIG = {
   clientId: "55833e79-a769-4d81-897d-93824a9402f0",
   tenantId: "41385911-2567-4873-bcf2-e28193046199",
   site: "avaibe1.sharepoint.com:/sites/SecurityTraining",
   library: "Course",
-  list: "Training results",
+  resultsList: "Training results",
   commentsList: "Course comments",
   feedbackList: "Course feedback",
+  catalogFile: "catalog.json",
+  // Always super admin, so the console can never be locked out by a bad setting.
+  ownerSuperAdmins: ["abhilash@avaibe.com"]
+};
+const DEF_GLOBAL = {
+  helpContact: "Abhilash",
   admins: ["abhilash@avaibe.com", "director@avaibe.com", "sujit@avaibe.com"],
+  superAdmins: ["abhilash@avaibe.com"],
   notStaff: ["hr@avaibe.com"],
-  watchedShare: 0.95,
-  secsPerQuestion: 45,
-  finalSecsPerQuestion: 60,
-  maxFocusLoss: 2,
-  cooldownSec: 45,
-  fastSecs: 6,
-  dueDate: "2027-02-08",
-  courseName: "Cyber Security Essentials",
-  helpContact: "Abhilash"
+  blockedCommenters: [],
+  discussionEnabled: true
+};
+const DEF_COURSE_SETTINGS = {
+  passMark: 0.75, secsPerQuestion: 45, finalSecsPerQuestion: 60, maxFocusLoss: 2, cooldownSec: 45,
+  fastSecs: 6, watchedShare: 0.95, sequential: true, attentionCheck: true, discussion: true, fullscreen: true
 };
 const SCOPES = ["Sites.ReadWrite.All", "User.Read", "User.ReadBasic.All"];
 const GRAPH = "https://graph.microsoft.com/v1.0";
@@ -315,8 +355,31 @@ const pad2 = (n) => String(n).padStart(2, "0");
 const mmss = (s) => `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
 const initials = (n) => (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
 const ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago"; if (s < 86400) return Math.floor(s / 3600) + " h ago"; if (s < 604800) return Math.floor(s / 86400) + " d ago"; return new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }); };
-function toast(t) { const el = $("toast"); el.innerHTML = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
+const fmtDate = (d) => d ? new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const emails = (txt) => String(txt || "").split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter((x) => x.includes("@"));
+const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "course";
+const rand = (n = 12) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
+function toast(t) { const el = $("toast"); el.innerHTML = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2800); }
+function msg(html, cls = "a-err") { $("msgs").innerHTML = html ? `<div class="alert ${cls}">${html}</div>` : ""; if (html) window.scrollTo(0, 0); }
+function shuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+async function sha(salt, q, opt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}|${q}|${opt}`));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 20);
+}
+async function correctIndex(C, q) {
+  if (typeof q.answer === "number") return q.answer;
+  for (let i = 0; i < q.options.length; i++) if (await sha(C.salt, q.q, q.options[i]) === q.ans) return i;
+  return -1;
+}
+function confirmBtn(b, label = "Click again to confirm") {
+  if (b.dataset.armed) return true;
+  const old = b.innerHTML; b.dataset.armed = 1; b.innerHTML = label; b.classList.add("danger");
+  setTimeout(() => { delete b.dataset.armed; b.innerHTML = old; b.classList.remove("danger"); }, 3500);
+  return false;
+}
 
+/* ================= AUTH + GRAPH ================= */
 const msalLib = window.msal;
 const pca = new msalLib.PublicClientApplication({
   auth: { clientId: CONFIG.clientId, authority: `https://login.microsoftonline.com/${CONFIG.tenantId}`, redirectUri: window.location.origin + window.location.pathname },
@@ -341,65 +404,136 @@ async function signIn() {
 }
 async function api(path, opts = {}) {
   const token = await getToken();
-  const res = await fetch(path.startsWith("http") ? path : GRAPH + path, { ...opts, headers: { Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) } });
+  const isJsonBody = typeof opts.body === "string";
+  const res = await fetch(path.startsWith("http") ? path : GRAPH + path, { ...opts, headers: { Authorization: "Bearer " + token, ...(isJsonBody ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) } });
   if (!res.ok) { let m = res.status + ""; try { const j = await res.json(); m += " – " + (j.error?.message || ""); } catch {} const e = new Error(m); e.status = res.status; throw e; }
   return res.status === 204 ? null : (opts.raw ? res : res.json());
 }
-function msg(html, cls = "a-err") { $("msgs").innerHTML = `<div class="alert ${cls}">${html}</div>`; }
-function clearMsg() { $("msgs").innerHTML = ""; }
+const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+async function readJson(path) { const r = await api(`/drives/${S.driveId}/root:/${enc(path)}:/content`, { raw: true }); return r.json(); }
+async function writeJson(path, obj) {
+  return api(`/drives/${S.driveId}/root:/${enc(path)}:/content`, { method: "PUT", body: JSON.stringify(obj, null, 1) });
+}
+async function uploadFile(path, file, onProgress = () => {}) {
+  if (file.size < 3.5e6) {
+    const r = await api(`/drives/${S.driveId}/root:/${enc(path)}:/content`, { method: "PUT", body: file, headers: { "Content-Type": file.type || "application/octet-stream" } });
+    onProgress(1); return r;
+  }
+  const sess = await api(`/drives/${S.driveId}/root:/${enc(path)}:/createUploadSession`, { method: "POST", body: JSON.stringify({ item: { "@microsoft.graph.conflictBehavior": "replace" } }) });
+  const CH = 327680 * 10; let pos = 0, last;
+  while (pos < file.size) {
+    const end = Math.min(pos + CH, file.size);
+    const res = await fetch(sess.uploadUrl, { method: "PUT", headers: { "Content-Range": `bytes ${pos}-${end - 1}/${file.size}` }, body: file.slice(pos, end) });
+    if (!res.ok && res.status !== 202) throw new Error("Upload failed: " + res.status);
+    last = res; pos = end; onProgress(pos / file.size);
+  }
+  return last.json();
+}
+const urlCache = {};
+async function fileUrl(C, rel) {
+  if (!rel) return "";
+  const p = C.path + rel;
+  if (urlCache[p] && urlCache[p].t > Date.now() - 50 * 60000) return urlCache[p].u;
+  try { const it = await api(`/drives/${S.driveId}/root:/${enc(p)}`); urlCache[p] = { u: it["@microsoft.graph.downloadUrl"], t: Date.now() }; return urlCache[p].u; }
+  catch { return ""; }
+}
 
-/* ===== STATE ===== */
-const S = { me: null, isAdmin: false, siteId: null, driveId: null, listId: null, commentsId: null, feedbackId: null, course: null, items: [], comments: [], feedback: [], videos: {}, thumbs: {} };
-const FINAL = 13;
-function shuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
-function mine() { return S.items.filter((i) => (i.Email || "").toLowerCase() === S.me.mail); }
-function watched(id, items = mine()) { return items.some((i) => i.Kind === "video" && +i.Module === id); }
-function passed(id, items = mine()) { return items.some((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && (i.Passed === true || i.Passed === "Yes")); }
-function attempts(id, items = mine()) { return items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id).length; }
-function best(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && +i.Total); if (!a.length) return null; const b = a.reduce((x, y) => (+y.Score / +y.Total > +x.Score / +x.Total ? y : x)); return `${+b.Score}/${+b.Total}`; }
-function bestPct(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && +i.Total); return a.length ? Math.max(...a.map((i) => +i.Score / +i.Total)) : null; }
-function mods() { return S.course.modules; }
-function unlocked(id) { if (id === 1) return true; if (id === FINAL) return mods().every((m) => passed(m.id)); return passed(id - 1); }
-function currentId() { const m = mods().find((x) => !passed(x.id)); return m ? m.id : (passed(FINAL) ? null : FINAL); }
-function totalSecs() { return mods().reduce((a, m) => a + (m.seconds || m.minutes * 60), 0); }
-function pct() { const n = mods().length + 1; return Math.round(((mods().filter((m) => passed(m.id)).length + (passed(FINAL) ? 1 : 0)) / n) * 100); }
-function status(id) { return passed(id) ? "done" : !unlocked(id) ? "lock" : watched(id) ? "quiz" : "go"; }
-function qCount(id) { return (id === FINAL ? S.course.final : mods().find((m) => m.id === id)).questions.length; }
-function qNeed(id) { return Math.ceil(qCount(id) * S.course.passMark); }
-function modTitle(id) { return id === FINAL ? "Final check and pledge" : mods().find((m) => m.id === id).title; }
-function commentsFor(id) { return S.comments.filter((c) => +c.Module === id).sort((a, b) => new Date(b.Created) - new Date(a.Created)); }
+/* ================= STATE ================= */
+const S = { me: null, isAdmin: false, isSuper: false, siteId: null, driveId: null, L: {}, catalog: null, G: null, courses: {}, items: [], comments: [], feedback: [], thumbs: {} };
+const G = () => S.G;
+const vis = () => S.catalog.courses.filter((c) => S.courses[c.id] && (c.published || S.isAdmin));
+const pub = () => S.catalog.courses.filter((c) => c.published && S.courses[c.id]);
+const ci = (i) => i.Course || S.catalog.defaultCourse;
+const isPassedRow = (i) => i.Passed === true || i.Passed === "Yes";
+function itemsFor(C, all = S.items) { return all.filter((i) => ci(i) === C.id); }
+function mine(C) { return itemsFor(C).filter((i) => (i.Email || "").toLowerCase() === S.me.mail); }
+function mIndex(C, mid) { return C.modules.findIndex((m) => m.id === mid); }
+function getM(C, mid) { return C.modules.find((m) => m.id === mid); }
+function watched(C, mid, its = mine(C)) { return its.some((i) => i.Kind === "video" && +i.Module === mid); }
+function passed(C, mid, its = mine(C)) { return its.some((i) => i.Kind === "quiz" && +i.Module === mid && isPassedRow(i)); }
+function finalOn(C) { return C.final && C.final.enabled !== false && C.final.questions?.length; }
+function finalPassed(C, its = mine(C)) { return its.some((i) => i.Kind === "final" && isPassedRow(i)); }
+function allMods(C, its = mine(C)) { return C.modules.every((m) => passed(C, m.id, its)); }
+function courseDone(C, its = mine(C)) { return C.modules.length > 0 && allMods(C, its) && (!finalOn(C) || finalPassed(C, its)); }
+function attempts(C, mid, kind = "quiz", its = mine(C)) { return its.filter((i) => i.Kind === kind && (kind === "final" || +i.Module === mid)).length; }
+function bestRow(C, mid, kind = "quiz", its = mine(C)) {
+  const a = its.filter((i) => i.Kind === kind && (kind === "final" || +i.Module === mid) && +i.Total);
+  return a.length ? a.reduce((x, y) => (+y.Score / +y.Total > +x.Score / +x.Total ? y : x)) : null;
+}
+const bestTxt = (r) => r ? `${+r.Score}/${+r.Total}` : null;
+function unlocked(C, mid) {
+  if (mid === "final") return allMods(C);
+  if (!C.settings.sequential) return true;
+  const i = mIndex(C, mid); return i === 0 || (i > 0 && passed(C, C.modules[i - 1].id));
+}
+function currentStep(C) { const m = C.modules.find((x) => !passed(C, x.id)); return m ? m.id : (finalOn(C) && !finalPassed(C) ? "final" : null); }
+function pct(C, its = mine(C)) { const n = C.modules.length + (finalOn(C) ? 1 : 0); if (!n) return 0; return Math.round(((C.modules.filter((m) => passed(C, m.id, its)).length + (finalOn(C) && finalPassed(C, its) ? 1 : 0)) / n) * 100); }
+function status(C, mid) { const p = mid === "final" ? finalPassed(C) : passed(C, mid); return p ? "done" : !unlocked(C, mid) ? "lock" : mid !== "final" && watched(C, mid) ? "quiz" : "go"; }
+function totalSecs(C) { return C.modules.reduce((a, m) => a + (m.seconds || 0), 0); }
+function discussionOn(C, m) { return G().discussionEnabled && C.settings.discussion && (!m || m.discussion !== false); }
+function commentsFor(C, mid) { return S.comments.filter((c) => ci(c) === C.id && +c.Module === mid && (S.isSuper || !isHidden(c))).sort((a, b) => new Date(b.Created) - new Date(a.Created)); }
+const isHidden = (c) => c.Hidden === true || c.Hidden === "Yes";
+const blocked = (mail) => (G().blockedCommenters || []).map((x) => x.toLowerCase()).includes((mail || "").toLowerCase());
+const qLabel = (C, mid) => mid === "final" ? "Final check" : `Module ${mIndex(C, mid) + 1}`;
 
+function normalizeCourse(entry, c) {
+  c.id = entry.id; c.path = entry.path || "";
+  c.title = c.title || entry.title; c.description = c.description ?? entry.description ?? "";
+  c.settings = { ...DEF_COURSE_SETTINGS, ...(c.settings || {}) };
+  if (c.passMark && !c.settings._migrated) { c.settings.passMark = c.passMark; }
+  c.salt = c.salt || "";
+  c.modules = (c.modules || []).map((m, i) => ({
+    discussion: true, ...m,
+    seconds: m.seconds || (m.minutes ? m.minutes * 60 : 0),
+    video: m.video ?? (entry.path ? "" : `videos/module-${pad2(m.id)}.mp4`),
+    vtt: m.vtt ?? (entry.path ? "" : `videos/module-${pad2(m.id)}.vtt`),
+    thumb: m.thumb ?? (entry.path ? "" : `thumbs/module-${pad2(m.id)}.jpg`),
+    questions: m.questions || []
+  }));
+  c.final = c.final ? { enabled: true, title: "Final check and pledge", ...c.final, questions: c.final.questions || [] } : { enabled: false, questions: [], pledge: "" };
+  return c;
+}
+
+/* ================= BOOT ================= */
 async function start() {
   $("signin").hidden = true; $("app").hidden = false;
-  $("v-home").innerHTML = `<div class="card pad"><div class="skel" style="width:40%"></div><div class="skel" style="width:70%;margin-top:14px"></div><div class="skel" style="width:55%;margin-top:14px"></div></div>`;
+  view(`<div class="card pad"><div class="skel" style="width:40%"></div><div class="skel" style="width:70%;margin-top:14px"></div></div>`);
   try {
     const me = await api("/me?$select=displayName,mail,userPrincipalName");
     S.me = { name: me.displayName, mail: (me.mail || me.userPrincipalName).toLowerCase() };
-    S.isAdmin = CONFIG.admins.includes(S.me.mail);
-    $("user").hidden = false; $("uname").textContent = S.me.name; $("uav").textContent = initials(S.me.name);
-    $("nav").hidden = false; document.querySelectorAll(".adm").forEach((a) => a.hidden = !S.isAdmin);
-    const site = await api(`/sites/${CONFIG.site}?$select=id`);
-    S.siteId = site.id;
+    const site = await api(`/sites/${CONFIG.site}?$select=id`); S.siteId = site.id;
     const [drives, lists] = await Promise.all([api(`/sites/${S.siteId}/drives?$select=id,name`), api(`/sites/${S.siteId}/lists?$select=id,displayName`)]);
     const L = (n) => lists.value.find((l) => l.displayName === n)?.id;
     S.driveId = drives.value.find((d) => d.name === CONFIG.library)?.id;
-    S.listId = L(CONFIG.list); S.commentsId = L(CONFIG.commentsList); S.feedbackId = L(CONFIG.feedbackList);
-    if (!S.driveId || !S.listId) throw new Error("Course library or results list not found.");
-    const [cj, vids, th] = await Promise.all([
-      api(`/drives/${S.driveId}/root:/course.json:/content`, { raw: true }).then((r) => r.json()),
-      api(`/drives/${S.driveId}/root:/videos:/children?$top=200`).catch(() => ({ value: [] })),
-      api(`/drives/${S.driveId}/root:/thumbs:/children?$top=200`).catch(() => ({ value: [] }))
-    ]);
-    S.course = cj;
-    for (const v of vids.value) S.videos[v.name] = true;
-    for (const t of th.value) S.thumbs[t.name] = t["@microsoft.graph.downloadUrl"];
-    await Promise.all([loadItems(), loadComments(), readList(S.feedbackId).then((f) => S.feedback = f).catch(() => {})]);
-    clearMsg(); route();
+    S.L = { results: L(CONFIG.resultsList), comments: L(CONFIG.commentsList), feedback: L(CONFIG.feedbackList) };
+    if (!S.driveId || !S.L.results) throw Object.assign(new Error("Course library or results list not found."), { status: 404 });
+    try { S.catalog = await readJson(CONFIG.catalogFile); }
+    catch (e) {
+      if (e.status !== 404) throw e;
+      S.catalog = { defaultCourse: "cyber-security-essentials", settings: {}, courses: [{ id: "cyber-security-essentials", title: "Cyber Security Essentials", path: "", published: true, dueDate: "2027-02-08" }] };
+    }
+    S.G = { ...DEF_GLOBAL, ...(S.catalog.settings || {}) };
+    S.isSuper = CONFIG.ownerSuperAdmins.includes(S.me.mail) || S.G.superAdmins.map((x) => x.toLowerCase()).includes(S.me.mail);
+    S.isAdmin = S.isSuper || S.G.admins.map((x) => x.toLowerCase()).includes(S.me.mail);
+    $("user").hidden = false; $("uname").textContent = S.me.name; $("uav").textContent = initials(S.me.name);
+    $("nav").hidden = false;
+    document.querySelectorAll(".adm").forEach((a) => a.hidden = !S.isAdmin);
+    document.querySelectorAll(".sup").forEach((a) => a.hidden = !S.isSuper);
+    await loadCourses();
+    await Promise.all([loadItems(), loadComments(), readList(S.L.feedback).then((f) => S.feedback = f).catch(() => {})]);
+    msg(""); route();
   } catch (e) {
-    $("v-home").innerHTML = "";
-    if (e.status === 403 || e.status === 404) msg(`The course isn't open to your account yet. Please ask ${CONFIG.helpContact} for access.`);
-    else msg("Couldn't load the course: " + esc(e.message));
+    view("");
+    if (e.status === 403 || e.status === 404) msg(`The academy isn't open to your account yet. Please ask ${esc(S.G?.helpContact || "Abhilash")} for access.`);
+    else msg("Couldn't load the academy: " + esc(e.message));
   }
+}
+async function loadCourses() {
+  S.courses = {};
+  await Promise.all(S.catalog.courses.filter((c) => c.published || S.isAdmin).map(async (entry) => {
+    try { S.courses[entry.id] = normalizeCourse(entry, await readJson(entry.path + "course.json")); }
+    catch (e) { console.warn("course load failed", entry.id, e); }
+  }));
 }
 async function readList(id) {
   if (!id) return [];
@@ -407,34 +541,86 @@ async function readList(id) {
   while (url) { const j = await api(url); out = out.concat(j.value.map((v) => ({ ...v.fields, _id: v.id, Created: v.fields.Created || v.createdDateTime }))); url = j["@odata.nextLink"]; }
   return out;
 }
-async function loadItems() { S.items = await readList(S.listId); }
-async function loadComments() { S.comments = await readList(S.commentsId).catch(() => []); }
+async function loadItems() { S.items = await readList(S.L.results); }
+async function loadComments() { S.comments = await readList(S.L.comments).catch(() => []); }
 async function addItem(listId, fields) {
   const r = await api(`/sites/${S.siteId}/lists/${listId}/items`, { method: "POST", body: JSON.stringify({ fields: { Title: S.me.mail, Email: S.me.mail, StaffName: S.me.name, ...fields } }) });
   return { ...r.fields, _id: r.id, Created: r.fields?.Created || new Date().toISOString() };
 }
-async function save(fields) { S.items.push(await addItem(S.listId, fields)); }
+async function save(C, fields) { S.items.push(await addItem(S.L.results, { Course: C.id, ...fields })); }
+async function saveCatalog() { S.catalog.settings = S.G; await writeJson(CONFIG.catalogFile, S.catalog); }
+async function saveCourse(C) {
+  const out = clone(C); delete out.path;
+  out.version = new Date().toISOString();
+  await writeJson(C.path + "course.json", out);
+  const e = S.catalog.courses.find((x) => x.id === C.id);
+  if (e) { e.title = C.title; e.description = C.description; e.updated = out.version; }
+  await saveCatalog();
+}
 
-/* ===== ROUTING ===== */
+/* ================= ROUTING ================= */
+function view(html) { $("view").innerHTML = html; }
+function parse() {
+  let h = location.hash.replace(/^#\/?/, "");
+  const def = S.catalog.defaultCourse;
+  if (/^m\d+$/.test(h)) h = `c/${def}/m/${h.slice(1)}`;
+  if (h === "complete") h = `c/${def}/certificate`;
+  return h.split("/").filter(Boolean);
+}
 function route() {
-  const h = location.hash.replace("#", "");
-  ["v-home", "v-module", "v-complete", "v-progress", "v-feedback"].forEach((id) => $(id).hidden = true);
-  const tab = h === "progress" || h === "feedback" ? h : "home";
+  if (window._quizCleanup) { window._quizCleanup(); window._quizCleanup = null; }
+  if (window._vidCleanup) { window._vidCleanup(); window._vidCleanup = null; }
+  const p = parse();
+  const tab = p[0] === "admin" ? "admin" : (p[0] === "progress" || p[0] === "feedback") ? p[0] : "home";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.v === tab));
-  if (h.startsWith("m")) { $("v-module").hidden = false; showModule(+h.slice(1)); }
-  else if (h === "complete") { $("v-complete").hidden = false; showComplete(); }
-  else if (h === "progress" && S.isAdmin) { $("v-progress").hidden = false; showProgress(); }
-  else if (h === "feedback" && S.isAdmin) { $("v-feedback").hidden = false; showFeedback(); }
-  else { $("v-home").hidden = false; showHome(); }
+  msg("");
+  try {
+    if (p[0] === "c" && S.courses[p[1]]) {
+      const C = S.courses[p[1]];
+      if (p[2] === "m") showModule(C, +p[3]);
+      else if (p[2] === "final") showModule(C, "final");
+      else if (p[2] === "certificate") showCertificate(C);
+      else showCourse(C);
+    } else if (p[0] === "progress" && S.isAdmin) showProgress(p[1]);
+    else if (p[0] === "feedback" && S.isAdmin) showFeedback(p[1]);
+    else if (p[0] === "admin" && S.isSuper) adminRoute(p.slice(1));
+    else {
+      const v = S.isAdmin ? vis() : pub();
+      if (v.length === 1 && !S.isAdmin) showCourse(S.courses[v[0].id]); else showCatalog();
+    }
+  } catch (e) { console.error(e); msg("Something went wrong: " + esc(e.message)); }
   window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", () => S.course && route());
-function go(id) {
-  if (!unlocked(id)) { toast(`${ic("lock")} Finish ${id === FINAL ? "all 12 modules" : "Module " + (id - 1)} first to unlock this one.`); return; }
-  location.hash = "m" + id;
+window.addEventListener("hashchange", () => S.catalog && route());
+function goStepC(C, mid) {
+  if (!unlocked(C, mid)) { toast(`${ic("lock")} Finish ${mid === "final" ? "all modules" : "the previous module"} first to unlock this.`); return; }
+  location.hash = `#/c/${C.id}/` + (mid === "final" ? "final" : "m/" + mid);
+}
+window.goStep = (cid, mid) => goStepC(S.courses[cid], mid === "final" ? "final" : +mid);
+
+/* ================= CATALOG ================= */
+async function thumbOf(C, m) { return m?.thumb ? fileUrl(C, m.thumb) : ""; }
+async function showCatalog() {
+  const list = S.isAdmin ? vis() : pub();
+  view(`
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;gap:12px;flex-wrap:wrap">
+      <div><h1 style="font-size:28px">My learning</h1><div class="muted">Courses assigned to you at Avaibe</div></div>
+      ${S.isSuper ? `<a class="btn primary" href="#/admin/course/new">${ic("plus")} New course</a>` : ""}</div>
+    ${list.length ? `<div class="grid">${list.map((e) => { const C = S.courses[e.id], p = pct(C), done = courseDone(C);
+      return `<a class="card ccard" href="#/c/${C.id}">
+        <div class="ccover" id="cov-${esc(C.id)}"><svg class="lgw"><use href="#logo"/></svg></div>
+        <div class="pad" style="padding:18px 20px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${!e.published ? `<span class="chip c-lock">Draft · admins only</span>` : ""}${done ? `<span class="chip c-done">${ic("check")} Completed</span>` : p ? `<span class="chip c-half">In progress</span>` : `<span class="chip c-go">Not started</span>`}</div>
+          <h3 style="font-size:18px;margin-bottom:6px">${esc(C.title)}</h3>
+          <p class="small muted" style="margin:0 0 14px;min-height:40px">${esc(C.description || "")}</p>
+          <div class="bar"><i style="width:${p}%"></i></div>
+          <div class="small muted" style="display:flex;justify-content:space-between;margin-top:8px"><span>${C.modules.length} modules · ${Math.round(totalSecs(C) / 60)} min</span><span>${e.dueDate ? "Due " + fmtDate(e.dueDate) : ""}</span></div>
+        </div></a>`; }).join("")}</div>`
+      : `<div class="card pad muted">No courses have been assigned yet.</div>`}`);
+  for (const e of list) { const C = S.courses[e.id]; const u = await thumbOf(C, C.modules[0]); const el = $("cov-" + C.id); if (u && el) el.innerHTML = `<img src="${esc(u)}" alt="">`; }
 }
 
-/* ===== HOME ===== */
+/* ================= COURSE HOME ================= */
 function ring(p) {
   const r = 92, c = 2 * Math.PI * r;
   return `<div class="ring"><svg width="220" height="220"><circle cx="110" cy="110" r="${r}" stroke="rgba(255,255,255,.12)" stroke-width="14" fill="none"/>
@@ -442,153 +628,157 @@ function ring(p) {
     <defs><linearGradient id="rg"><stop offset="0" stop-color="#8000ff"/><stop offset="1" stop-color="#c98bff"/></linearGradient></defs></svg>
     <div class="lbl"><b>${p}%</b><span>course complete</span></div></div>`;
 }
-function thumbHtml(id, w) {
-  const src = id === FINAL ? "" : S.thumbs[`module-${pad2(id)}.jpg`];
-  const st = status(id), m = id === FINAL ? null : mods().find((x) => x.id === id);
-  return `<div class="thumb">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<div class="lk" style="background:linear-gradient(135deg,#2a0f55,#0b0a10)">${st === "lock" ? "" : ic("award", "ico")}</div>`}
-    ${st === "lock" ? `<div class="lk">${ic("lock")}</div>` : ""}${m ? `<span class="dur">${mmss(m.seconds || m.minutes * 60)}</span>` : ""}</div>`;
-}
-function chipFor(id) {
-  const st = status(id);
-  if (st === "done") return `<span class="chip c-done">${ic("check")} Passed${id !== FINAL && best(id) != null ? " · " + best(id) : ""}</span>`;
+function chipFor(C, mid) {
+  const st = status(C, mid);
+  if (st === "done") { const b = bestTxt(bestRow(C, mid, mid === "final" ? "final" : "quiz")); return `<span class="chip c-done">${ic("check")} Passed${b ? " · " + b : ""}</span>`; }
   if (st === "lock") return `<span class="chip c-lock">${ic("lock")} Locked</span>`;
   if (st === "quiz") return `<span class="chip c-half">Quiz to do</span>`;
-  return id === currentId() ? `<span class="chip c-go">${ic("play")} Up next</span>` : `<span class="chip c-go">Start</span>`;
+  return mid === currentStep(C) ? `<span class="chip c-go">${ic("play")} Up next</span>` : `<span class="chip c-go">Start</span>`;
 }
-function showHome() {
-  const done = mods().filter((m) => passed(m.id)).length, cur = currentId(), p = pct();
-  const due = new Date(CONFIG.dueDate), daysLeft = Math.ceil((due - Date.now()) / 864e5);
-  const left = mods().filter((m) => !passed(m.id)).reduce((a, m) => a + (m.seconds || 60 * m.minutes), 0);
-  const cta = !cur ? `<a class="btn primary lg" href="#complete">${ic("award")} View certificate</a>`
-    : done === 0 && !watched(1) ? `<button class="btn primary lg" onclick="go(1)">${ic("play")} Start course</button>`
-    : `<button class="btn primary lg" onclick="go(${cur})">${ic("play")} Continue: ${cur === FINAL ? "Final check" : "Module " + cur}</button>`;
-  const nComments = S.comments.length;
-  $("v-home").innerHTML = `
+function numBadge(C, mid, cur) {
+  const st = status(C, mid);
+  return `<div class="num ${st === "done" ? "done" : st === "lock" ? "lock" : mid === cur ? "cur" : ""}">${st === "done" ? ic("check") : st === "lock" ? ic("lock") : mid === "final" ? "★" : mIndex(C, mid) + 1}</div>`;
+}
+function showCourse(C) {
+  const e = S.catalog.courses.find((x) => x.id === C.id) || {};
+  const done = C.modules.filter((m) => passed(C, m.id)).length, cur = currentStep(C), p = pct(C), N = C.modules.length;
+  const due = e.dueDate ? new Date(e.dueDate) : null, daysLeft = due ? Math.ceil((due - Date.now()) / 864e5) : null;
+  const left = C.modules.filter((m) => !passed(C, m.id)).reduce((a, m) => a + (m.seconds || 0), 0);
+  const steps = [...C.modules.map((m) => m.id), ...(finalOn(C) ? ["final"] : [])];
+  const cta = !N ? "" : !cur ? `<a class="btn primary lg" href="#/c/${C.id}/certificate">${ic("award")} View certificate</a>`
+    : done === 0 && !watched(C, C.modules[0].id) ? `<button class="btn primary lg" onclick="goStep('${C.id}','${C.modules[0].id}')">${ic("play")} Start course</button>`
+    : `<button class="btn primary lg" onclick="goStep('${C.id}','${cur}')">${ic("play")} Continue: ${cur === "final" ? "Final check" : "Module " + (mIndex(C, cur) + 1)}</button>`;
+  view(`
+  ${!e.published ? `<div class="alert a-info">${ic("eye")} This course is a draft. Only admins can see it. ${S.isSuper ? `<a href="#/admin/course/${C.id}">Edit course</a>` : ""}</div>` : ""}
   <div class="hero">
     <div>
-      <span class="eyebrow">${ic("award")} Required training · All staff</span>
-      <h1>${esc(CONFIG.courseName)}</h1>
-      <p>Short, practical videos on how attackers target Avaibe and our clients, and exactly what to do about it. Watch each module, pass its quiz, and move on to the next.</p>
+      <span class="eyebrow">${ic("award")} ${pub().length > 1 || S.isAdmin ? `<a href="#/" style="color:inherit">My learning</a> ·` : ""} Required training</span>
+      <h1>${esc(C.title)}</h1>
+      <p>${esc(C.description || "")}</p>
       <div class="meta">
-        <span>${ic("video")} 12 modules · ${Math.round(totalSecs() / 60)} min of video</span>
+        <span>${ic("video")} ${N} modules · ${Math.round(totalSecs(C) / 60)} min of video</span>
         <span>${ic("quiz")} Quiz after each module</span>
-        <span>${ic("cal")} Due ${due.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
+        ${due ? `<span>${ic("cal")} Due ${fmtDate(due)}</span>` : ""}
         <span>${ic("award")} Certificate on completion</span>
       </div>
-      <div class="hero-actions">${cta}<span style="color:#b8aecb;font-size:14px">${cur ? `${done} of 12 modules passed` : "Course complete. Well done."}</span></div>
+      <div class="hero-actions">${cta}<span style="color:#b8aecb;font-size:14px">${!N ? "Modules coming soon." : cur ? `${done} of ${N} modules passed` : "Course complete. Well done."}</span>
+        ${S.isSuper ? `<a class="btn ghost" href="#/admin/course/${C.id}">${ic("edit")} Edit course</a>` : ""}</div>
     </div>
     ${ring(p)}
   </div>
   <div class="cols">
     <div class="card">
-      <div class="sec-h"><h2>Course content</h2><span class="muted small">Modules unlock one by one</span></div>
-      ${[...mods().map((m) => m.id), FINAL].map((id) => {
-        const st = status(id), m = id === FINAL ? S.course.final : mods().find((x) => x.id === id), cc = commentsFor(id).length;
-        return `<div class="lesson ${st === "lock" ? "locked" : ""}" onclick="go(${id})">
-          <div class="num ${st === "done" ? "done" : st === "lock" ? "lock" : id === cur ? "cur" : ""}">${st === "done" ? ic("check") : st === "lock" ? ic("lock") : id === FINAL ? "★" : id}</div>
-          ${thumbHtml(id)}
-          <div><div class="lt">${id === FINAL ? "Final check and pledge" : esc(m.title)}</div>
-            <div class="ls">${id === FINAL ? `<span>${qCount(FINAL)} questions</span><span>Unlocks after all 12 modules</span>` : `<span>Module ${id}</span><span>${ic("quiz", "ico")} ${qCount(id)}-question quiz</span>${cc ? `<span>${cc} comment${cc > 1 ? "s" : ""}</span>` : ""}`}</div></div>
-          <div>${chipFor(id)}</div></div>`;
-      }).join("")}
+      <div class="sec-h"><h2>Course content</h2><span class="muted small">${C.settings.sequential ? "Modules unlock one by one" : "Take modules in any order"}</span></div>
+      ${steps.map((mid) => {
+        const st = status(C, mid), m = mid === "final" ? null : getM(C, mid), cc = m ? commentsFor(C, mid).length : 0;
+        return `<div class="lesson ${st === "lock" ? "locked" : ""}" onclick="goStep('${C.id}','${mid}')">
+          ${numBadge(C, mid, cur)}
+          <div class="thumb" id="th-${mid}">${mid === "final" ? `<div class="lk" style="background:linear-gradient(135deg,#2a0f55,#0b0a10)">${st === "lock" ? "" : ic("award")}</div>` : ""}${st === "lock" ? `<div class="lk">${ic("lock")}</div>` : ""}${m && m.seconds ? `<span class="dur">${mmss(m.seconds)}</span>` : ""}</div>
+          <div><div class="lt">${mid === "final" ? esc(C.final.title || "Final check") : esc(m.title)}</div>
+            <div class="ls">${mid === "final" ? `<span>${C.final.questions.length} questions</span><span>Unlocks after all modules</span>` : `<span>Module ${mIndex(C, mid) + 1}</span><span>${ic("quiz")} ${m.questions.length}-question quiz</span>${cc ? `<span>${cc} comment${cc > 1 ? "s" : ""}</span>` : ""}`}</div></div>
+          <div>${chipFor(C, mid)}</div></div>`;
+      }).join("") || `<p class="muted pad">No modules yet.</p>`}
     </div>
     <div style="display:grid;gap:20px">
       <div class="card side-card">
         <h3>Your progress</h3>
         <div class="bar" style="margin-bottom:14px"><i style="width:${p}%"></i></div>
-        <div class="stat"><span class="muted">Modules passed</span><b>${done} / 12</b></div>
-        <div class="stat"><span class="muted">Final check</span><b>${passed(FINAL) ? "Passed" : "Not yet"}</b></div>
+        <div class="stat"><span class="muted">Modules passed</span><b>${done} / ${N}</b></div>
+        ${finalOn(C) ? `<div class="stat"><span class="muted">Final check</span><b>${finalPassed(C) ? "Passed" : "Not yet"}</b></div>` : ""}
         <div class="stat"><span class="muted">Video time left</span><b>${left ? Math.ceil(left / 60) + " min" : "None"}</b></div>
-        <div class="stat"><span class="muted">Deadline</span><b style="color:${daysLeft < 7 && cur ? "var(--red)" : "inherit"}">${daysLeft > 0 ? daysLeft + " days left" : "Due"}</b></div>
+        ${due ? `<div class="stat"><span class="muted">Deadline</span><b style="color:${daysLeft < 7 && cur ? "var(--red)" : "inherit"}">${daysLeft > 0 ? daysLeft + " days left" : "Due"}</b></div>` : ""}
       </div>
       <div class="card side-card">
         <h3>How it works</h3>
         <ol class="steps">
           <li>Watch the module video to the end.</li>
-          <li>Take the timed quiz on your own, without AI or help (75% to pass). Answers are shown once you pass.</li>
-          <li>The next module unlocks. Leave a comment if something wasn't clear.</li>
-          <li>Pass the final check and pledge to get your certificate.</li>
+          <li>Take the timed quiz on your own, without AI or help (${Math.round(C.settings.passMark * 100)}% to pass). Answers are shown once you pass.</li>
+          <li>${C.settings.sequential ? "The next module unlocks." : "Move on to any other module."}${discussionOn(C) ? " Leave a comment if something wasn't clear." : ""}</li>
+          ${finalOn(C) ? `<li>Pass the final check and pledge to get your certificate.</li>` : `<li>Pass every module to get your certificate.</li>`}
         </ol>
       </div>
       <div class="card side-card">
         <h3>Need help?</h3>
-        <p class="small muted" style="margin:0">If a video won't play or something looks wrong, message ${esc(CONFIG.helpContact)} in Teams. To report a real security problem, use <b>Report a security problem</b> in Teams straight away.</p>
-        ${nComments ? `<p class="small" style="margin:12px 0 0">${ic("chat")} ${nComments} comment${nComments > 1 ? "s" : ""} from the team so far</p>` : ""}
+        <p class="small muted" style="margin:0">If a video won't play or something looks wrong, message ${esc(G().helpContact)} in Teams. To report a real security problem, use <b>Report a security problem</b> in Teams straight away.</p>
       </div>
     </div>
-  </div>`;
+  </div>`);
+  C.modules.forEach(async (m) => { const u = await thumbOf(C, m); const el = $("th-" + m.id); if (u && el) el.insertAdjacentHTML("afterbegin", `<img src="${esc(u)}" alt="" loading="lazy">`); });
 }
 
-/* ===== MODULE ===== */
-function outlineHtml(cur) {
+/* ================= MODULE / FINAL ================= */
+function outlineHtml(C, cur) {
+  const steps = [...C.modules.map((m) => m.id), ...(finalOn(C) ? ["final"] : [])];
   return `<div class="card outline">
-    <div class="sec-h"><h2>Course content</h2><span class="small muted">${pct()}%</span></div>
-    <div class="olist">${[...mods().map((m) => m.id), FINAL].map((id) => {
-      const st = status(id);
-      return `<div class="oi ${id === cur ? "cur" : ""} ${st === "lock" ? "locked" : ""}" onclick="go(${id})">
-        <div class="num ${st === "done" ? "done" : st === "lock" ? "lock" : id === cur ? "cur" : ""}">${st === "done" ? ic("check") : st === "lock" ? ic("lock") : id === FINAL ? "★" : id}</div>
-        <div style="flex:1;min-width:0"><div class="ot">${esc(modTitle(id))}</div>
-        <div class="os">${id === FINAL ? qCount(FINAL) + " questions" : mmss(mods()[id - 1].seconds || 60) + " · " + qCount(id) + " questions"}</div></div></div>`;
-    }).join("")}</div></div>`;
+    <div class="sec-h"><h2><a href="#/c/${C.id}" style="color:inherit">${esc(C.title)}</a></h2><span class="small muted">${pct(C)}%</span></div>
+    <div class="olist">${steps.map((mid) => { const st = status(C, mid), m = getM(C, mid);
+      return `<div class="oi ${mid === cur ? "cur" : ""} ${st === "lock" ? "locked" : ""}" onclick="goStep('${C.id}','${mid}')">${numBadge(C, mid, cur)}
+        <div style="flex:1;min-width:0"><div class="ot">${esc(mid === "final" ? (C.final.title || "Final check") : m.title)}</div>
+        <div class="os">${mid === "final" ? C.final.questions.length + " questions" : (m.seconds ? mmss(m.seconds) + " · " : "") + m.questions.length + " questions"}</div></div></div>`; }).join("")}</div></div>`;
 }
-async function showModule(id) {
-  const v = $("v-module");
-  const isFinal = id === FINAL;
-  const m = isFinal ? S.course.final : mods().find((x) => x.id === id);
-  if (!m) { location.hash = ""; return; }
-  if (!unlocked(id)) { location.hash = ""; setTimeout(() => go(id), 50); return; }
-  const file = `module-${pad2(id)}`;
-  const prevOk = id > 1, nextId = id === 12 ? FINAL : id + 1;
-  v.innerHTML = `
-  <div class="crumb"><a href="#">My learning</a>${ic("right")}<a href="#">${esc(CONFIG.courseName)}</a>${ic("right")}<span>${isFinal ? "Final check" : "Module " + id}</span></div>
+async function showModule(C, mid) {
+  const isFinal = mid === "final";
+  const m = isFinal ? C.final : getM(C, mid);
+  if (!m || (isFinal && !finalOn(C))) { location.hash = `#/c/${C.id}`; return; }
+  if (!unlocked(C, mid) && !S.isSuper) { location.hash = `#/c/${C.id}`; setTimeout(() => goStepC(C, mid), 50); return; }
+  const idx = isFinal ? C.modules.length : mIndex(C, mid);
+  const prev = isFinal ? C.modules[C.modules.length - 1]?.id : C.modules[idx - 1]?.id;
+  const next = isFinal ? null : (C.modules[idx + 1]?.id ?? (finalOn(C) ? "final" : null));
+  const done = isFinal ? finalPassed(C) : passed(C, mid);
+  view(`
+  <div class="crumb"><a href="#/">My learning</a>${ic("right")}<a href="#/c/${C.id}">${esc(C.title)}</a>${ic("right")}<span>${qLabel(C, mid)}</span>
+    ${S.isSuper && !isFinal ? `<a class="btn" style="margin-left:auto;padding:6px 12px" href="#/admin/course/${C.id}/m/${mid}">${ic("edit")} Edit module</a>` : ""}</div>
+  ${!unlocked(C, mid) ? `<div class="alert a-info">Admin preview: staff can't open this step yet.</div>` : ""}
   <div class="player-col">
     <div>
-      ${isFinal ? `<div class="hero" style="grid-template-columns:1fr;padding:36px 40px"><div><span class="eyebrow">${ic("award")} Final step</span><h1 style="font-size:32px">Final check and pledge</h1><p style="margin:0">${qCount(FINAL)} scenario questions across the whole course, then the Avaibe security pledge. Pass mark ${qNeed(FINAL)} of ${qCount(FINAL)}.</p></div></div>`
-        : `<div class="stage" id="stage">${S.thumbs[file + ".jpg"] ? `<img src="${esc(S.thumbs[file + ".jpg"])}" style="width:100%;height:100%;object-fit:cover;opacity:.5">` : ""}<div class="ph">Loading video…</div></div>`}
-      ${isFinal ? "" : `<div class="mhead"><div><div class="small muted" style="font-weight:600">MODULE ${id} OF 12</div><h1>${esc(m.title)}</h1>
-        <div class="watch" id="watchNote">${watched(id) ? `${ic("check")} Watched. You can rewatch any time.` : `${ic("clock")} Watch to the end to unlock the quiz. Skipping ahead is off the first time.`}</div></div>
-        <div>${chipFor(id)}</div></div>`}
-      ${isFinal ? "" : `<div class="tabs" id="tabs">
+      ${isFinal ? `<div class="hero" style="grid-template-columns:1fr;padding:36px 40px"><div><span class="eyebrow">${ic("award")} Final step</span><h1 style="font-size:32px">${esc(C.final.title || "Final check")}</h1><p style="margin:0">${C.final.questions.length} scenario questions across the whole course${C.final.pledge ? ", then the pledge" : ""}. Pass mark ${Math.ceil(C.final.questions.length * C.settings.passMark)} of ${C.final.questions.length}.</p></div></div>`
+        : `<div class="stage" id="stage"><div class="ph">${m.video ? "Loading video…" : "No video for this module yet."}</div></div>
+      <div class="mhead"><div><div class="small muted" style="font-weight:600">MODULE ${idx + 1} OF ${C.modules.length}</div><h1>${esc(m.title)}</h1>
+        <div class="watch" id="watchNote">${!m.video ? "" : watched(C, mid) ? `${ic("check")} Watched. You can rewatch any time.` : `${ic("clock")} Watch to the end to unlock the quiz. Skipping ahead is off the first time.`}</div></div>
+        <div>${chipFor(C, mid)}</div></div>
+      <div class="tabs" id="tabs">
         <button data-t="overview" class="on">Overview</button>
-        <button data-t="discussion">Discussion<span class="cnt" id="ccount">${commentsFor(id).length}</span></button>
+        ${discussionOn(C, m) ? `<button data-t="discussion">Discussion<span class="cnt" id="ccount">${commentsFor(C, mid).length}</span></button>` : ""}
       </div>
       <div class="tabpane" id="tp-overview">
-        <ul class="keys">${(m.summary || []).map((s) => `<li>${ic("check")}<span>${esc(s)}</span></li>`).join("")}</ul>
+        ${(m.summary || []).length ? `<ul class="keys">${m.summary.map((s) => `<li>${ic("check")}<span>${esc(s)}</span></li>`).join("")}</ul>` : ""}
         ${m.takeaway ? `<div class="takeaway"><small>Key takeaway</small><p>${esc(m.takeaway)}</p></div>` : ""}
       </div>
       <div class="tabpane" id="tp-discussion" hidden></div>`}
       <div class="card quiz-card" id="quiz"></div>
       <div class="pn no-print" style="margin-top:20px">
-        ${prevOk ? `<button class="btn" onclick="go(${isFinal ? 12 : id - 1})">${ic("left")} Previous</button>` : "<span></span>"}
-        ${isFinal ? "" : `<button class="btn ${passed(id) ? "primary" : ""}" id="nextBtn" onclick="go(${nextId})" ${passed(id) ? "" : "disabled title='Pass this quiz to continue'"}>${nextId === FINAL ? "Final check" : "Next module"} ${ic(passed(id) ? "right" : "lock")}</button>`}
+        ${prev ? `<button class="btn" onclick="goStep('${C.id}','${prev}')">${ic("left")} Previous</button>` : "<span></span>"}
+        ${next ? `<button class="btn ${done ? "primary" : ""}" id="nextBtn" onclick="goStep('${C.id}','${next}')" ${done || !C.settings.sequential ? "" : "disabled"}>${next === "final" ? "Final check" : "Next module"} ${ic(done || !C.settings.sequential ? "right" : "lock")}</button>` : ""}
       </div>
     </div>
-    ${outlineHtml(id)}
-  </div>`;
+    ${outlineHtml(C, mid)}
+  </div>`);
   if (!isFinal) {
     document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => {
       document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
       $("tp-overview").hidden = b.dataset.t !== "overview"; $("tp-discussion").hidden = b.dataset.t !== "discussion";
-      if (b.dataset.t === "discussion") drawDiscussion(id);
+      if (b.dataset.t === "discussion") drawDiscussion(C, mid);
     });
   }
-  if (!isFinal && passed(id)) passedQuiz(m, id); else if (isFinal || watched(id)) drawQuiz(m, id); else lockedQuiz();
-  if (isFinal) return;
-  if (!S.videos[file + ".mp4"]) { $("stage").innerHTML = `<div class="ph">This video is being finalised. Please check back soon.</div>`; return; }
+  const noVideo = !isFinal && !m.video;
+  if (!m.questions.length) $("quiz").innerHTML = `<div class="locked-box"><div class="li">${ic("quiz")}</div><div><b>No quiz for this module</b><div class="small muted">${S.isSuper ? "Add questions in the module editor." : "This module has no quiz yet."}</div></div></div>`;
+  else if (!isFinal && done) passedQuiz(C, m, mid);
+  else if (isFinal || watched(C, mid) || noVideo) drawQuiz(C, m, mid);
+  else lockedQuiz(m);
+  if (isFinal || !m.video) return;
   try {
-    const it = await api(`/drives/${S.driveId}/root:/videos/${file}.mp4`);
+    const [src, vttUrl, poster] = await Promise.all([fileUrl(C, m.video), fileUrl(C, m.vtt), fileUrl(C, m.thumb)]);
+    if (!src) { $("stage").innerHTML = `<div class="ph">Video not found. ${S.isSuper ? "Re-upload it in the module editor." : "Please tell " + esc(G().helpContact) + "."}</div>`; return; }
     let track = "";
-    try {
-      const vt = await api(`/drives/${S.driveId}/root:/videos/${file}.vtt:/content`, { raw: true });
-      track = `<track kind="captions" srclang="en" label="English" src="${URL.createObjectURL(new Blob([await vt.text()], { type: "text/vtt" }))}">`;
-    } catch {}
-    $("stage").innerHTML = `<video id="vid" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" poster="${esc(S.thumbs[file + ".jpg"] || "")}" src="${esc(it["@microsoft.graph.downloadUrl"])}">${track}</video>`;
-    const vid = $("vid"); let maxT = 0, lastT = 0, logged = watched(id), cp = null, cpOpen = false;
-    vid.addEventListener("loadedmetadata", () => { if (!logged && vid.duration) cp = vid.duration * (0.3 + Math.random() * 0.45); });
+    if (vttUrl) { try { const t = await (await fetch(vttUrl)).text(); track = `<track kind="captions" srclang="en" label="English" src="${URL.createObjectURL(new Blob([t], { type: "text/vtt" }))}">`; } catch {} }
+    $("stage").innerHTML = `<video id="vid" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" poster="${esc(poster)}" src="${esc(src)}">${track}</video>`;
+    const vid = $("vid"); let maxT = 0, lastT = 0, logged = watched(C, mid), cp = null, cpOpen = false;
+    vid.addEventListener("loadedmetadata", () => { if (!logged && vid.duration && C.settings.attentionCheck) cp = vid.duration * (0.3 + Math.random() * 0.45); });
     const onHide = () => { if (document.hidden && !vid.paused) { vid.pause(); if (!logged) toast(`${ic("clock")} Video paused: it only counts while this tab is open.`); } };
     document.addEventListener("visibilitychange", onHide);
-    window.addEventListener("hashchange", () => document.removeEventListener("visibilitychange", onHide), { once: true });
+    window._vidCleanup = () => document.removeEventListener("visibilitychange", onHide);
     vid.addEventListener("play", () => { if (cpOpen) vid.pause(); });
+    vid.addEventListener("seeking", () => { if (!logged && vid.currentTime > maxT + 1.5) vid.currentTime = maxT; });
     vid.addEventListener("timeupdate", () => {
       const t = vid.currentTime;
       if (!vid.seeking && !document.hidden && t > maxT && t - lastT < 2.5) maxT = t;
@@ -602,81 +792,83 @@ async function showModule(id) {
       }
       checkDone();
     });
-    vid.addEventListener("seeking", () => { if (!logged && vid.currentTime > maxT + 1.5) vid.currentTime = maxT; });
     vid.addEventListener("ended", checkDone);
     async function checkDone() {
       if (logged) return;
-      if (vid.ended || (vid.duration && maxT / vid.duration >= CONFIG.watchedShare)) {
+      if (vid.ended || (vid.duration && maxT / vid.duration >= C.settings.watchedShare)) {
         logged = true;
-        try { await save({ Module: id, Kind: "video" }); $("watchNote").innerHTML = `${ic("check")} Watched. Your quiz is open below.`; drawQuiz(m, id); toast(`${ic("check")} Video complete. Quiz unlocked.`); $("quiz").scrollIntoView({ behavior: "smooth", block: "start" }); }
+        try { await save(C, { Module: mid, Kind: "video" }); $("watchNote").innerHTML = `${ic("check")} Watched. Your quiz is open below.`; if (m.questions.length) drawQuiz(C, m, mid); toast(`${ic("check")} Video complete.${m.questions.length ? " Quiz unlocked." : ""}`); $("quiz").scrollIntoView({ behavior: "smooth", block: "start" }); if (!m.questions.length) await autoPass(C, mid); }
         catch (e) { logged = false; msg("Couldn't save your progress: " + esc(e.message)); }
       }
     }
   } catch (e) { $("stage").innerHTML = `<div class="ph">Couldn't load the video: ${esc(e.message)}</div>`; }
 }
-function passedQuiz(m, id) {
-  $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--green-bg);color:var(--green)">${ic("check")}</div><div style="flex:1"><b>Quiz passed · best ${best(id)}</b><div class="small muted">You can retake it any time for practice. Your best score is kept.</div></div><button class="btn" id="retake">Retake quiz</button></div>`;
-  $("retake").onclick = () => drawQuiz(m, id);
+async function autoPass(C, mid) { await save(C, { Module: mid, Kind: "quiz", Score: 0, Total: 0, Passed: true, Attempt: 1, Flags: "" }); const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); } }
+function passedQuiz(C, m, mid) {
+  $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--green-bg);color:var(--green)">${ic("check")}</div><div style="flex:1"><b>Quiz passed${bestRow(C, mid) && +bestRow(C, mid).Total ? " · best " + bestTxt(bestRow(C, mid)) : ""}</b><div class="small muted">You can retake it any time for practice. Your best score is kept.</div></div><button class="btn" id="retake">Retake quiz</button></div>`;
+  $("retake").onclick = () => drawQuiz(C, m, mid);
 }
-function lockedQuiz() {
-  $("quiz").innerHTML = `<div class="locked-box"><div class="li">${ic("lock")}</div><div><b>Module quiz</b><div class="small muted">${qCount(+location.hash.slice(2))} scenario questions. Opens when you've watched the video.</div></div></div>`;
+function lockedQuiz(m) {
+  $("quiz").innerHTML = `<div class="locked-box"><div class="li">${ic("lock")}</div><div><b>Module quiz</b><div class="small muted">${m.questions.length} scenario questions. Opens when you've watched the video.</div></div></div>`;
 }
+function lastFail(C, mid) { const kind = mid === "final" ? "final" : "quiz"; return mine(C).filter((i) => i.Kind === kind && (kind === "final" || +i.Module === mid) && !isPassedRow(i)).map((i) => new Date(i.Created)).sort((a, b) => b - a)[0]; }
 
-function lastFail(id) { return mine().filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && !(i.Passed === true || i.Passed === "Yes")).map((i) => new Date(i.Created)).sort((a, b) => b - a)[0]; }
-function drawQuiz(m, id) {
-  const isFinal = id === FINAL, n = m.questions.length, need = Math.ceil(n * S.course.passMark);
-  const per = isFinal ? CONFIG.finalSecsPerQuestion : CONFIG.secsPerQuestion;
-  const lf = passed(id) ? null : lastFail(id);
-  const wait = lf ? CONFIG.cooldownSec * 1000 - (Date.now() - lf) : 0;
+function drawQuiz(C, m, mid) {
+  const st = C.settings, isFinal = mid === "final", n = m.questions.length, need = Math.ceil(n * st.passMark);
+  const per = isFinal ? st.finalSecsPerQuestion : st.secsPerQuestion;
+  const already = isFinal ? finalPassed(C) : passed(C, mid);
+  const lf = already ? null : lastFail(C, mid);
+  const wait = lf ? st.cooldownSec * 1000 - (Date.now() - lf) : 0;
   if (wait > 0) {
-    $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--amber-bg);color:var(--amber)">${ic("clock")}</div><div style="flex:1"><b>Next attempt opens in <span id="cd"></span></b><div class="small muted">Use the time to rewatch the video and read the key points. Questions are reshuffled on every attempt.</div></div></div>`;
-    const tick = () => { const w = CONFIG.cooldownSec * 1000 - (Date.now() - lf); if (!$("cd")) return; if (w <= 0) return drawQuiz(m, id); $("cd").textContent = mmss(Math.ceil(w / 1000)); setTimeout(tick, 1000); };
+    $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--amber-bg);color:var(--amber)">${ic("clock")}</div><div style="flex:1"><b>Next attempt opens in <span id="cd"></span></b><div class="small muted">Use the time to review the key points. Questions are reshuffled on every attempt.</div></div></div>`;
+    const tick = () => { const w = st.cooldownSec * 1000 - (Date.now() - lf); if (!$("cd")) return; if (w <= 0) return drawQuiz(C, m, mid); $("cd").textContent = mmss(Math.ceil(w / 1000)); setTimeout(tick, 1000); };
     return tick();
   }
+  const att = attempts(C, mid, isFinal ? "final" : "quiz");
   $("quiz").innerHTML = `
     <div class="qhead"><div><h3 style="font-size:18px">${isFinal ? "Final check" : "Module quiz"}</h3><div class="small muted">${n} scenario questions · pass mark ${need} of ${n}</div></div>
       <span class="chip c-go">${ic("clock")} ${per}s per question</span></div>
     <div class="qbody">
-      ${passed(id) ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz (best ${best(id)}). This is a practice attempt; your best score is kept.</div>` : attempts(id) ? `<div class="alert a-info" style="margin:16px 0 0">Attempt ${attempts(id) + 1}. Questions and answers are reshuffled.</div>` : ""}
+      ${already ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz. This is a practice attempt; your best score is kept.</div>` : att ? `<div class="alert a-info" style="margin:16px 0 0">Attempt ${att + 1}. Questions and answers are reshuffled.</div>` : ""}
       <ul class="rules">
         <li>${ic("quiz")}<span>One question at a time. You can't go back to earlier questions.</span></li>
         <li>${ic("clock")}<span>${per} seconds per question. When time runs out, the question counts as unanswered.</span></li>
-        <li>${ic("lock")}<span>The quiz opens fullscreen. Copying, pasting and right-click are switched off.</span></li>
-        <li>${ic("warn")}<span>Leaving the quiz (switching tab or app, or exiting fullscreen) gives one warning. The second time, the attempt is void.</span></li>
+        <li>${ic("lock")}<span>${st.fullscreen ? "The quiz opens fullscreen. " : ""}Copying, pasting and right-click are switched off.</span></li>
+        <li>${ic("warn")}<span>Leaving the quiz (switching tab or app${st.fullscreen ? ", or exiting fullscreen" : ""}) ${st.maxFocusLoss > 1 ? `gives ${st.maxFocusLoss - 1} warning${st.maxFocusLoss > 2 ? "s" : ""}. After that, the attempt is void.` : "voids the attempt."}</span></li>
         <li>${ic("eye")}<span>Each attempt records its timing and any warnings. Course admins review them.</span></li>
       </ul>
       <label class="opt" style="align-items:flex-start;margin-top:14px"><input type="checkbox" id="honour" style="margin-top:3px"><span><b>I'll answer on my own,</b> without AI tools, search engines, notes or help from anyone else.</span></label>
-      ${isFinal ? `<label class="opt" style="align-items:flex-start"><input type="checkbox" id="pledge" style="margin-top:3px"><span><b>My pledge.</b> ${esc(S.course.final.pledge)}</span></label>` : ""}
+      ${isFinal && C.final.pledge ? `<label class="opt" style="align-items:flex-start"><input type="checkbox" id="pledge" style="margin-top:3px"><span><b>My pledge.</b> ${esc(C.final.pledge)}</span></label>` : ""}
     </div>
-    <div class="qfoot"><span class="small muted">Find a quiet moment: you'll need about ${Math.ceil(n * per / 60)} minutes.</span><button class="btn primary" id="qStart" disabled>Start quiz</button></div>`;
-  const chk = () => $("qStart").disabled = !($("honour").checked && (!isFinal || $("pledge").checked));
-  $("honour").onchange = chk; if (isFinal) $("pledge").onchange = chk;
-  $("qStart").onclick = () => runQuiz(m, id, n, need, per);
+    <div class="qfoot"><span class="small muted">Find a quiet moment: you'll need about ${Math.max(1, Math.ceil(n * per / 60))} minutes.</span><button class="btn primary" id="qStart" disabled>Start quiz</button></div>`;
+  const chk = () => $("qStart").disabled = !($("honour").checked && (!$("pledge") || $("pledge").checked));
+  $("honour").onchange = chk; if ($("pledge")) $("pledge").onchange = chk;
+  $("qStart").onclick = () => runQuiz(C, m, mid, n, need, per);
 }
 
-function runQuiz(m, id, n, need, per) {
-  const isFinal = id === FINAL, box = $("quiz");
+async function runQuiz(C, m, mid, n, need, per) {
+  const st = C.settings, isFinal = mid === "final", box = $("quiz");
   const qs = shuffle(m.questions).map((q) => ({ ...q, order: shuffle(q.options.map((t, i) => ({ t, i }))) }));
-  const R = { k: 0, picks: [], secs: [], lost: 0, copy: 0, keys: 0, timeouts: 0, t0: Date.now(), qT0: 0, timer: null, done: false, warnOpen: false, lastV: 0, fs: !!box.requestFullscreen };
+  for (const q of qs) q._c = await correctIndex(C, q);
+  const R = { k: 0, picks: [], secs: [], lost: 0, copy: 0, keys: 0, timeouts: 0, t0: Date.now(), qT0: 0, timer: null, done: false, warnOpen: false, lastV: 0, fs: st.fullscreen && !!box.requestFullscreen };
   box.classList.add("proctor");
-  const enterFs = () => { if (box.requestFullscreen && !document.fullscreenElement) box.requestFullscreen().catch(() => { R.fs = false; }); };
+  const enterFs = () => { if (st.fullscreen && box.requestFullscreen && !document.fullscreenElement) box.requestFullscreen().catch(() => { R.fs = false; }); };
   enterFs();
-  // --- integrity listeners ---
   const block = (e) => { if (R.done) return; e.preventDefault(); R.copy++; toast(`${ic("lock")} Copying and pasting are off during the quiz.`); };
   const onKey = (e) => {
-    if (R.done) return;
-    const k = e.key.toLowerCase();
+    if (R.done) return; const k = (e.key || "").toLowerCase();
     if ((e.ctrlKey || e.metaKey) && ["c", "x", "v", "a", "p", "s", "u", "f"].includes(k) || k === "f12" || k === "printscreen" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(k))) { e.preventDefault(); R.keys++; }
   };
   const violation = (why) => {
     if (R.done || R.warnOpen) return;
     const now = Date.now(); if (now - R.lastV < 1500) return; R.lastV = now;
     R.lost++;
-    if (R.lost >= CONFIG.maxFocusLoss) return finish(true, why);
+    if (R.lost >= st.maxFocusLoss) return finish(true, why);
     R.warnOpen = true;
+    const left = st.maxFocusLoss - R.lost;
     const ov = document.createElement("div"); ov.className = "qwarn";
-    ov.innerHTML = `<div class="card pad" style="max-width:460px;text-align:center"><div class="li" style="margin:0 auto 12px;width:52px;height:52px;border-radius:14px;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center">${ic("warn")}</div>
-      <h3 style="font-size:20px;margin-bottom:6px">You left the quiz</h3><p class="muted" style="margin:0 0 18px">${esc(why)}. This is your only warning: next time, this attempt will be void. The timer kept running.</p>
+    ov.innerHTML = `<div class="card pad" style="max-width:460px;text-align:center"><div style="margin:0 auto 12px;width:52px;height:52px;border-radius:14px;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center">${ic("warn")}</div>
+      <h3 style="font-size:20px;margin-bottom:6px">You left the quiz</h3><p class="muted" style="margin:0 0 18px">${esc(why)}. ${left === 1 ? "Next time, this attempt will be void." : `${left} more and this attempt will be void.`} The timer kept running.</p>
       <button class="btn primary" id="resume">Return to the quiz</button></div>`;
     box.appendChild(ov);
     $("resume").onclick = () => { ov.remove(); R.warnOpen = false; enterFs(); };
@@ -684,14 +876,15 @@ function runQuiz(m, id, n, need, per) {
   const onVis = () => { if (document.hidden) violation("You switched to another tab or app"); };
   const onBlur = () => setTimeout(() => { if (!document.hasFocus() && !R.done) violation("The quiz window lost focus"); }, 400);
   const onFs = () => { if (R.fs && !document.fullscreenElement && !R.done) violation("You exited fullscreen"); };
-  ["copy", "cut", "paste", "contextmenu", "dragstart", "selectstart"].forEach((ev) => document.addEventListener(ev, block, true));
+  const EV = ["copy", "cut", "paste", "contextmenu", "dragstart", "selectstart"];
+  EV.forEach((ev) => document.addEventListener(ev, block, true));
   document.addEventListener("keydown", onKey, true);
   document.addEventListener("visibilitychange", onVis);
   window.addEventListener("blur", onBlur);
   document.addEventListener("fullscreenchange", onFs);
   const cleanup = () => {
     R.done = true; clearInterval(R.timer);
-    ["copy", "cut", "paste", "contextmenu", "dragstart", "selectstart"].forEach((ev) => document.removeEventListener(ev, block, true));
+    EV.forEach((ev) => document.removeEventListener(ev, block, true));
     document.removeEventListener("keydown", onKey, true);
     document.removeEventListener("visibilitychange", onVis);
     window.removeEventListener("blur", onBlur);
@@ -700,11 +893,10 @@ function runQuiz(m, id, n, need, per) {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
   window._quizCleanup = cleanup;
-  // --- question runner ---
   function show() {
     const q = qs[R.k]; R.qT0 = Date.now();
     box.innerHTML = `
-      <div class="qhead"><div><div class="small muted" style="font-weight:700;letter-spacing:.5px">${isFinal ? "FINAL CHECK" : "MODULE " + id} · QUESTION ${R.k + 1} OF ${n}</div>
+      <div class="qhead"><div><div class="small muted" style="font-weight:700;letter-spacing:.5px">${esc(qLabel(C, mid).toUpperCase())} · QUESTION ${R.k + 1} OF ${n}</div>
         <div class="qdots">${qs.map((_, i) => `<i class="${i < R.k ? "d" : i === R.k ? "c" : ""}"></i>`).join("")}</div></div>
         <div class="qtime" id="qtime">${ic("clock")} <b id="qsec">${per}</b>s</div></div>
       <div class="tbar"><i id="tbar"></i></div>
@@ -724,16 +916,14 @@ function runQuiz(m, id, n, need, per) {
     }, 250);
   }
   function next(pick) {
-    if (R.done) return;
-    clearInterval(R.timer);
+    if (R.done) return; clearInterval(R.timer);
     R.picks[R.k] = pick; R.secs[R.k] = Math.round((Date.now() - R.qT0) / 1000);
-    R.k++;
-    if (R.k < n) show(); else finish(false);
+    R.k++; if (R.k < n) show(); else finish(false);
   }
   async function finish(voided, why) {
     if (R.done) return;
-    cleanup();
-    const score = voided ? 0 : qs.reduce((a, q, k) => a + (R.picks[k] === q.answer ? 1 : 0), 0);
+    cleanup(); window._quizCleanup = null;
+    const score = voided ? 0 : qs.reduce((a, q, k) => a + (R.picks[k] === q._c ? 1 : 0), 0);
     const ok = !voided && score >= need;
     const dur = Math.round((Date.now() - R.t0) / 1000);
     const answered = R.secs.filter((x) => x != null);
@@ -744,194 +934,586 @@ function runQuiz(m, id, n, need, per) {
     if (R.copy) flags.push(`copy/paste ×${R.copy}`);
     if (R.keys) flags.push(`blocked keys ×${R.keys}`);
     if (R.timeouts) flags.push(`timed out ×${R.timeouts}`);
-    if (!R.fs) flags.push("no fullscreen");
-    if (answered.length && avg < CONFIG.fastSecs) flags.push(`very fast (${avg.toFixed(1)}s/q)`);
+    if (st.fullscreen && !R.fs) flags.push("no fullscreen");
+    if (answered.length && avg < st.fastSecs) flags.push(`very fast (${avg.toFixed(1)}s/q)`);
     box.innerHTML = `<div class="pad"><div class="skel" style="width:40%"></div></div>`;
-    try {
-      await save({ Module: id, Kind: isFinal ? "final" : "quiz", Score: score, Total: n, Passed: ok, Attempt: attempts(id) + 1, Duration: dur, FocusLost: R.lost, Flags: flags.join("; ") });
-    } catch (e) { msg("Couldn't save your result: " + esc(e.message)); }
-    const nextId = id === 12 ? FINAL : id + 1;
+    try { await save(C, { Module: isFinal ? 0 : mid, Kind: isFinal ? "final" : "quiz", Score: score, Total: n, Passed: ok, Attempt: attempts(C, mid, isFinal ? "final" : "quiz") + 1, Duration: dur, FocusLost: R.lost, Flags: flags.join("; ") }); }
+    catch (e) { msg("Couldn't save your result: " + esc(e.message)); }
+    const idx = mIndex(C, mid);
+    const nextId = isFinal ? null : (C.modules[idx + 1]?.id ?? (finalOn(C) ? "final" : null));
+    const again = () => drawQuiz(C, m, mid);
     if (voided) {
-      box.innerHTML = `<div class="locked-box"><div class="li" style="background:var(--red-bg);color:var(--red)">${ic("x")}</div><div style="flex:1"><b>Attempt void</b><div class="small muted">${esc(why)} a second time, so this attempt doesn't count and has been recorded. You can try again in ${CONFIG.cooldownSec} seconds.</div></div><button class="btn" onclick="drawQuiz(${isFinal ? "S.course.final" : "mods()[" + (id - 1) + "]"}, ${id})">OK</button></div>`;
-      return;
+      box.innerHTML = `<div class="locked-box"><div class="li" style="background:var(--red-bg);color:var(--red)">${ic("x")}</div><div style="flex:1"><b>Attempt void</b><div class="small muted">${esc(why)} too many times, so this attempt doesn't count and has been recorded. You can try again in ${st.cooldownSec} seconds.</div></div><button class="btn" id="okv">OK</button></div>`;
+      $("okv").onclick = again; return;
     }
     if (!ok) {
       box.innerHTML = `<div class="result" style="border:0;background:var(--red-bg);border-radius:var(--r)">
         <div class="big" style="color:var(--red)">${score}/${n}</div>
-        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">Answers are only shown after you pass. Rewatch the video and read the key points, then try again in ${CONFIG.cooldownSec} seconds.</div></div>
+        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">Answers are only shown after you pass. Review the key points, then try again in ${st.cooldownSec} seconds.</div></div>
         <button class="btn" id="retry">OK</button></div>`;
-      $("retry").onclick = () => drawQuiz(m, id);
-      return;
+      $("retry").onclick = again; return;
     }
+    const doneCourse = courseDone(C);
     box.innerHTML = `
       <div class="result" style="border:0;background:var(--green-bg);border-radius:var(--r) var(--r) 0 0">
         <div class="big" style="color:var(--green)">${score}/${n}</div>
-        <div style="flex:1"><b>${isFinal ? "You've completed the course." : "Passed. Next module unlocked."}</b><div class="small muted">Review the answers below. ${isFinal ? "" : "Questions about this module? Ask in Discussion."}</div></div>
-        ${isFinal ? `<a class="btn primary" href="#complete">${ic("award")} Get certificate</a>` : `<button class="btn primary" onclick="go(${nextId})">${nextId === FINAL ? "Go to final check" : "Start Module " + nextId} ${ic("right")}</button>`}</div>
-      <div class="qbody">${qs.map((q, k) => { const right = R.picks[k] === q.answer;
+        <div style="flex:1"><b>${doneCourse ? "You've completed the course." : "Passed." + (nextId ? " Next step unlocked." : "")}</b><div class="small muted">Review the answers below.</div></div>
+        ${doneCourse ? `<a class="btn primary" href="#/c/${C.id}/certificate">${ic("award")} Get certificate</a>` : nextId ? `<button class="btn primary" onclick="goStep('${C.id}','${nextId}')">${nextId === "final" ? "Go to final check" : "Next module"} ${ic("right")}</button>` : ""}</div>
+      <div class="qbody">${qs.map((q, k) => { const right = R.picks[k] === q._c;
         return `<div class="q"><div class="qq"><em>${k + 1}.</em><span>${esc(q.q)}</span></div>
-          ${q.order.map((o) => `<div class="opt ${o.i === q.answer ? "ans" : o.i === R.picks[k] ? "wrong" : ""}" style="cursor:default">${o.i === q.answer ? ic("check") : `<span style="width:18px"></span>`}<span>${esc(o.t)}</span></div>`).join("")}
-          <div class="why"><b style="color:${right ? "var(--green)" : "var(--red)"}">${right ? "Correct." : R.picks[k] === -1 ? "Time ran out." : "Not quite."}</b> ${esc(q.why)}</div></div>`; }).join("")}</div>`;
-    if (!isFinal) { const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); nb.innerHTML = `${nextId === FINAL ? "Final check" : "Next module"} ${ic("right")}`; } toast(`${ic("check")} Module ${id} passed`); }
+          ${q.order.map((o) => `<div class="opt ${o.i === q._c ? "ans" : o.i === R.picks[k] ? "wrong" : ""}" style="cursor:default">${o.i === q._c ? ic("check") : `<span style="width:18px"></span>`}<span>${esc(o.t)}</span></div>`).join("")}
+          ${q.why ? `<div class="why"><b style="color:${right ? "var(--green)" : "var(--red)"}">${right ? "Correct." : R.picks[k] === -1 ? "Time ran out." : "Not quite."}</b> ${esc(q.why)}</div>` : ""}</div>`; }).join("")}</div>`;
+    if (!isFinal) { const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); nb.innerHTML = `${nextId === "final" ? "Final check" : "Next module"} ${ic("right")}`; } toast(`${ic("check")} ${qLabel(C, mid)} passed`); }
   }
   show();
 }
-window.addEventListener("hashchange", () => { if (window._quizCleanup) { window._quizCleanup(); window._quizCleanup = null; } });
 
-/* ===== DISCUSSION ===== */
-function drawDiscussion(id) {
-  const box = $("tp-discussion");
-  if (!S.commentsId) { box.innerHTML = `<div class="alert a-info">Discussion isn't switched on yet.</div>`; return; }
-  const list = commentsFor(id);
-  box.innerHTML = `
-    <div class="composer"><div class="av">${esc(initials(S.me.name))}</div>
-      <div style="flex:1"><textarea id="cmText" maxlength="2000" placeholder="Ask a question or share something useful about this module. Everyone taking the course can see comments."></textarea>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="small muted">Please don't post passwords, client data or details of a live incident.</span>
-      <button class="btn primary" id="cmPost">Post comment</button></div></div></div>
-    <div id="cmList">${list.length ? list.map(cmHtml).join("") : `<div class="muted small" style="padding:18px 0;border-top:1px solid var(--line)">No comments yet. Be the first to ask or share.</div>`}</div>`;
-  $("cmPost").onclick = async () => {
-    const t = $("cmText").value.trim(); if (!t) return;
-    const b = $("cmPost"); b.disabled = true;
-    try { S.comments.push(await addItem(S.commentsId, { Module: id, Comment: t })); drawDiscussion(id); $("ccount").textContent = commentsFor(id).length; toast(`${ic("check")} Comment posted`); }
-    catch (e) { b.disabled = false; msg("Couldn't post your comment: " + esc(e.message)); }
-  };
-  box.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
-    if (!confirmDel(b)) return;
-    try { await api(`/sites/${S.siteId}/lists/${S.commentsId}/items/${b.dataset.del}`, { method: "DELETE" }); S.comments = S.comments.filter((c) => c._id !== b.dataset.del); drawDiscussion(id); $("ccount").textContent = commentsFor(id).length; }
+/* ================= DISCUSSION ================= */
+function cmHtml(C, c, showModule = false) {
+  const mail = (c.Email || "").toLowerCase(), isMe = mail === S.me.mail, adm = G().admins.map((x) => x.toLowerCase()).includes(mail) || CONFIG.ownerSuperAdmins.includes(mail);
+  const hid = isHidden(c);
+  return `<div class="cm ${hid ? "hiddencm" : ""}"><div class="av">${esc(initials(c.StaffName))}</div><div style="flex:1">
+    <div><span class="cn">${esc(c.StaffName || c.Email)}</span>${adm ? `<span class="admin-tag">Course admin</span>` : ""}${hid ? `<span class="admin-tag" style="background:var(--red-bg);color:var(--red)">Hidden from staff</span>` : ""}${blocked(mail) ? `<span class="admin-tag" style="background:#f0eef4;color:#6f6a7a">Blocked</span>` : ""}<span class="ct">${showModule ? esc(qLabel(C, +c.Module)) + " · " : ""}${ago(c.Created)}</span></div>
+    <div class="cb">${esc(c.Comment)}</div>
+    <div class="cmact">${isMe || S.isSuper ? `<button data-del="${esc(c._id)}">Delete</button>` : ""}
+      ${S.isSuper ? `<button data-hide="${esc(c._id)}">${hid ? "Unhide" : "Hide"}</button>${!isMe ? `<button data-block="${esc(mail)}">${blocked(mail) ? "Unblock user" : "Block user"}</button>` : ""}` : ""}</div></div></div>`;
+}
+function bindModeration(root, after) {
+  root.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+    if (!confirmBtn(b, "Delete permanently?")) return;
+    try { await api(`/sites/${S.siteId}/lists/${S.L.comments}/items/${b.dataset.del}`, { method: "DELETE" }); S.comments = S.comments.filter((c) => c._id !== b.dataset.del); toast("Comment deleted"); after(); }
     catch (e) { msg("Couldn't delete the comment: " + esc(e.message)); }
   });
+  root.querySelectorAll("[data-hide]").forEach((b) => b.onclick = async () => {
+    const c = S.comments.find((x) => x._id === b.dataset.hide); const to = !isHidden(c);
+    try { await api(`/sites/${S.siteId}/lists/${S.L.comments}/items/${c._id}/fields`, { method: "PATCH", body: JSON.stringify({ Hidden: to }) }); c.Hidden = to; toast(to ? "Hidden from staff" : "Visible again"); after(); }
+    catch (e) { msg("Couldn't update the comment: " + esc(e.message)); }
+  });
+  root.querySelectorAll("[data-block]").forEach((b) => b.onclick = async () => {
+    const mail = b.dataset.block, list = new Set((G().blockedCommenters || []).map((x) => x.toLowerCase()));
+    const was = list.has(mail); was ? list.delete(mail) : list.add(mail);
+    S.G.blockedCommenters = [...list];
+    try { await saveCatalog(); toast(was ? "User can comment again" : "User blocked from commenting"); after(); }
+    catch (e) { msg("Couldn't save: " + esc(e.message)); }
+  });
 }
-function confirmDel(b) { if (b.dataset.armed) return true; b.dataset.armed = 1; b.textContent = "Click again to delete"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Delete"; }, 3000); return false; }
-function cmHtml(c) {
-  const isMe = (c.Email || "").toLowerCase() === S.me.mail, adm = CONFIG.admins.includes((c.Email || "").toLowerCase());
-  return `<div class="cm"><div class="av">${esc(initials(c.StaffName))}</div><div style="flex:1">
-    <div><span class="cn">${esc(c.StaffName || c.Email)}</span>${adm ? `<span class="admin-tag">Course admin</span>` : ""}<span class="ct">${ago(c.Created)}</span></div>
-    <div class="cb">${esc(c.Comment)}</div>${isMe ? `<button class="del" data-del="${esc(c._id)}">Delete</button>` : ""}</div></div>`;
+function drawDiscussion(C, mid) {
+  const box = $("tp-discussion"); if (!box) return;
+  if (!S.L.comments) { box.innerHTML = `<div class="alert a-info">Discussion isn't available.</div>`; return; }
+  const list = commentsFor(C, mid);
+  const me = blocked(S.me.mail);
+  box.innerHTML = `
+    ${me ? `<div class="alert a-info">You can read the discussion, but commenting has been turned off for your account. Contact ${esc(G().helpContact)} if you think this is a mistake.</div>` : `
+    <div class="composer"><div class="av">${esc(initials(S.me.name))}</div>
+      <div style="flex:1"><textarea id="cmText" maxlength="2000" placeholder="Ask a question or share something useful about this module. Everyone taking the course can see comments."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px"><span class="small muted">Please don't post passwords, client data or details of a live incident.</span>
+      <button class="btn primary" id="cmPost">Post comment</button></div></div></div>`}
+    <div id="cmList">${list.length ? list.map((c) => cmHtml(C, c)).join("") : `<div class="muted small" style="padding:18px 0;border-top:1px solid var(--line)">No comments yet.</div>`}</div>`;
+  const redraw = () => { drawDiscussion(C, mid); const cc = $("ccount"); if (cc) cc.textContent = commentsFor(C, mid).length; };
+  if ($("cmPost")) $("cmPost").onclick = async () => {
+    const t = $("cmText").value.trim(); if (!t) return;
+    const b = $("cmPost"); b.disabled = true;
+    try { S.comments.push(await addItem(S.L.comments, { Course: C.id, Module: mid, Comment: t })); redraw(); toast(`${ic("check")} Comment posted`); }
+    catch (e) { b.disabled = false; msg("Couldn't post your comment: " + esc(e.message)); }
+  };
+  bindModeration(box, redraw);
 }
 
-/* ===== COMPLETE / CERTIFICATE ===== */
-function showComplete() {
-  const v = $("v-complete");
-  if (!passed(FINAL)) { location.hash = ""; return; }
-  const fin = mine().filter((i) => i.Kind === "final" && (i.Passed === true || i.Passed === "Yes")).map((i) => i.Created).sort()[0];
-  v.innerHTML = `
-  <div class="crumb no-print"><a href="#">My learning</a>${ic("right")}<span>Certificate</span></div>
+/* ================= CERTIFICATE ================= */
+function showCertificate(C) {
+  if (!courseDone(C)) { location.hash = `#/c/${C.id}`; return; }
+  const fin = mine(C).filter((i) => (i.Kind === "final" || i.Kind === "quiz") && isPassedRow(i)).map((i) => i.Created).sort().pop();
+  view(`
+  <div class="crumb no-print"><a href="#/">My learning</a>${ic("right")}<a href="#/c/${C.id}">${esc(C.title)}</a>${ic("right")}<span>Certificate</span></div>
   <div class="cert">
     <svg class="lg"><use href="#logo"/></svg>
     <div class="small muted" style="letter-spacing:2px;font-weight:700;margin-top:14px">AVAIBE ACADEMY</div>
     <h1>Certificate of completion</h1>
     <div class="muted">This certifies that</div>
     <div class="nm">${esc(S.me.name)}</div>
-    <div class="muted">has completed all 12 modules and the final check of</div>
-    <div style="font-size:20px;font-weight:700;margin:8px 0 24px">${esc(CONFIG.courseName)}</div>
-    <div class="small muted">Completed ${fin ? new Date(fin).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : ""}</div>
+    <div class="muted">has completed all ${C.modules.length} modules${finalOn(C) ? " and the final check" : ""} of</div>
+    <div style="font-size:20px;font-weight:700;margin:8px 0 24px">${esc(C.title)}</div>
+    <div class="small muted">Completed ${fin ? fmtDate(fin) : ""}</div>
   </div>
   <div class="no-print" style="display:flex;gap:12px;justify-content:center;margin:20px 0 28px">
-    <button class="btn primary" onclick="window.print()">${ic("dl")} Download / print</button><a class="btn" href="#">Back to course</a></div>
-  <div class="card pad no-print" id="fbBox" style="max-width:720px;margin:0 auto"></div>`;
-  drawFeedbackForm();
-}
-function drawFeedbackForm() {
+    <button class="btn primary" onclick="window.print()">${ic("dl")} Download / print</button><a class="btn" href="#/c/${C.id}">Back to course</a></div>
+  <div class="card pad no-print" id="fbBox" style="max-width:720px;margin:0 auto"></div>`);
   const box = $("fbBox");
-  if (!S.feedbackId) { box.hidden = true; return; }
-  const mineFb = S.feedback.find((f) => (f.Email || "").toLowerCase() === S.me.mail);
-  if (S._fbSent || mineFb) { box.innerHTML = `<h3>Thanks for your feedback</h3><p class="muted small" style="margin:6px 0 0">It goes straight to the course team and helps us improve the next version.</p>`; return; }
-  let rating = 0;
-  box.innerHTML = `<h3>How was the course?</h3><p class="small muted" style="margin:4px 0 0">Your rating and comments go only to the course team.</p>
-    <div class="stars" id="stars">${[1, 2, 3, 4, 5].map((i) => `<button data-r="${i}" aria-label="${i} stars">★</button>`).join("")}</div>
-    <div class="composer" style="margin:0"><textarea id="fbText" maxlength="2000" placeholder="What was most useful? What was unclear or missing?"></textarea></div>
-    <div style="text-align:right;margin-top:12px"><button class="btn primary" id="fbSend" disabled>Send feedback</button></div>`;
-  box.querySelectorAll("#stars button").forEach((b) => b.onclick = () => { rating = +b.dataset.r; box.querySelectorAll("#stars button").forEach((x) => x.classList.toggle("on", +x.dataset.r <= rating)); $("fbSend").disabled = false; });
-  $("fbSend").onclick = async () => {
-    $("fbSend").disabled = true;
-    try { await addItem(S.feedbackId, { Rating: rating, Comment: $("fbText").value.trim() }); S._fbSent = true; drawFeedbackForm(); }
-    catch (e) { $("fbSend").disabled = false; msg("Couldn't send feedback: " + esc(e.message)); }
+  if (!S.L.feedback) { box.hidden = true; return; }
+  const draw = () => {
+    if (S.feedback.find((f) => (f.Email || "").toLowerCase() === S.me.mail && ci(f) === C.id)) { box.innerHTML = `<h3>Thanks for your feedback</h3><p class="muted small" style="margin:6px 0 0">It goes straight to the course team.</p>`; return; }
+    let rating = 0;
+    box.innerHTML = `<h3>How was the course?</h3><p class="small muted" style="margin:4px 0 0">Your rating and comments go only to the course team.</p>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map((i) => `<button data-r="${i}" aria-label="${i} stars">★</button>`).join("")}</div>
+      <div class="composer" style="margin:0"><textarea id="fbText" maxlength="2000" placeholder="What was most useful? What was unclear or missing?"></textarea></div>
+      <div style="text-align:right;margin-top:12px"><button class="btn primary" id="fbSend" disabled>Send feedback</button></div>`;
+    box.querySelectorAll("#stars button").forEach((b) => b.onclick = () => { rating = +b.dataset.r; box.querySelectorAll("#stars button").forEach((x) => x.classList.toggle("on", +x.dataset.r <= rating)); $("fbSend").disabled = false; });
+    $("fbSend").onclick = async () => {
+      $("fbSend").disabled = true;
+      try { S.feedback.push(await addItem(S.L.feedback, { Course: C.id, Rating: rating, Comment: $("fbText").value.trim() })); draw(); }
+      catch (e) { $("fbSend").disabled = false; msg("Couldn't send feedback: " + esc(e.message)); }
+    };
   };
+  draw();
 }
 
-/* ===== TEAM PROGRESS (admins) ===== */
+/* ================= TEAM PROGRESS (admins) ================= */
+function coursePicker(cur, base) {
+  const list = vis();
+  return list.length > 1 ? `<select class="inp" style="width:auto" onchange="location.hash='#/${base}/'+this.value">${list.map((e) => `<option value="${esc(e.id)}" ${e.id === cur ? "selected" : ""}>${esc(e.title)}${e.published ? "" : " (draft)"}</option>`).join("")}</select>` : "";
+}
 async function staffList() {
   const users = await api(`/users?$select=displayName,mail,userPrincipalName,accountEnabled&$top=999`);
+  const ex = G().notStaff.map((x) => x.toLowerCase());
   return users.value.filter((u) => u.accountEnabled !== false).map((u) => ({ name: u.displayName, mail: (u.mail || u.userPrincipalName || "").toLowerCase() }))
-    .filter((u) => u.mail.endsWith("@avaibe.com") && !CONFIG.notStaff.includes(u.mail)).sort((a, b) => a.name.localeCompare(b.name));
+    .filter((u) => u.mail.endsWith("@avaibe.com") && !ex.includes(u.mail)).sort((a, b) => a.name.localeCompare(b.name));
 }
-async function showProgress() {
-  const v = $("v-progress");
-  v.innerHTML = `<div class="card pad"><div class="skel" style="width:30%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div>`;
+async function showProgress(cid) {
+  const C = S.courses[cid] || S.courses[(vis()[0] || {}).id];
+  if (!C) { view(`<div class="card pad muted">No courses yet.</div>`); return; }
+  view(`<div class="card pad"><div class="skel" style="width:30%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div>`);
   try {
     await loadItems();
-    const staff = await staffList(), N = mods().length;
+    const staff = await staffList(), N = C.modules.length, e = S.catalog.courses.find((x) => x.id === C.id) || {};
     const rows = staff.map((u) => {
-      const it = S.items.filter((i) => (i.Email || "").toLowerCase() === u.mail);
-      const quiz = mods().filter((m) => passed(m.id, it)).length, fin = passed(FINAL, it);
+      const it = itemsFor(C).filter((i) => (i.Email || "").toLowerCase() === u.mail);
+      const quiz = C.modules.filter((m) => passed(C, m.id, it)).length, fin = courseDone(C, it);
       const last = it.map((i) => i.Created).filter(Boolean).sort().pop();
-      const scores = mods().map((m) => bestPct(m.id, it)).filter((x) => x != null);
+      const scores = C.modules.map((m) => bestRow(C, m.id, "quiz", it)).filter((r) => r && +r.Total).map((r) => +r.Score / +r.Total);
       return { ...u, it, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length, avg: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length * 100) + "%" : null,
-        state: fin ? "Complete" : it.length ? "In progress" : "Not started",
-        flagged: it.filter((i) => i.Flags).length, voids: it.filter((i) => String(i.Flags || "").startsWith("VOID")).length };
+        state: fin ? "Complete" : it.length ? "In progress" : "Not started", flagged: it.filter((i) => i.Flags).length, voids: it.filter((i) => String(i.Flags || "").startsWith("VOID")).length };
     });
     const complete = rows.filter((r) => r.fin).length, started = rows.filter((r) => r.it.length).length;
-    const avgPct = rows.length ? Math.round(rows.reduce((a, r) => a + (r.quiz + (r.fin ? 1 : 0)) / (N + 1), 0) / rows.length * 100) : 0;
-    const daysLeft = Math.ceil((new Date(CONFIG.dueDate) - Date.now()) / 864e5);
-    v.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:26px">Team progress</h1><div class="muted small">${esc(CONFIG.courseName)} · visible to course admins only</div></div>
-        <button class="btn" id="csvBtn">${ic("dl")} Download CSV</button></div>
+    const avgPct = rows.length ? Math.round(rows.reduce((a, r) => a + pct(C, r.it), 0) / rows.length) : 0;
+    const daysLeft = e.dueDate ? Math.ceil((new Date(e.dueDate) - Date.now()) / 864e5) : null;
+    const nm = Object.fromEntries(staff.map((u) => [u.mail, u.name]));
+    const log = itemsFor(C).filter((i) => i.Kind !== "video" && i.Flags).sort((a, b) => new Date(b.Created) - new Date(a.Created));
+    view(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:26px">Team progress</h1><div class="muted small">${esc(C.title)} · visible to course admins only</div></div>
+        <div style="display:flex;gap:10px;align-items:center">${coursePicker(C.id, "progress")}<button class="btn" id="csvBtn">${ic("dl")} Download CSV</button></div></div>
       <div class="kpis">
         <div class="card kpi"><span class="muted small">Completed</span><b>${complete}<span class="muted" style="font-size:16px"> / ${rows.length}</span></b></div>
         <div class="card kpi"><span class="muted small">Started</span><b>${started}</b></div>
         <div class="card kpi"><span class="muted small">Average progress</span><b>${avgPct}%</b></div>
-        <div class="card kpi"><span class="muted small">Days to deadline</span><b>${daysLeft > 0 ? daysLeft : 0}</b></div>
+        <div class="card kpi"><span class="muted small">Days to deadline</span><b>${daysLeft == null ? "—" : Math.max(0, daysLeft)}</b></div>
       </div>
-      <div class="card" style="overflow-x:auto"><table><thead><tr><th>Staff member</th><th>Modules</th><th>Progress</th><th>Final</th><th>Avg score</th><th>Attempts</th><th>Integrity</th><th>Last active</th><th>Status</th></tr></thead>
+      <div class="card" style="overflow-x:auto"><table><thead><tr><th>Staff member</th><th>Modules</th><th>Progress</th><th>Avg score</th><th>Attempts</th><th>Integrity</th><th>Last active</th><th>Status</th></tr></thead>
       <tbody>${rows.map((r) => `<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:32px;height:32px;font-size:12px">${esc(initials(r.name))}</div><div><b>${esc(r.name)}</b><div class="small muted">${esc(r.mail)}</div></div></div></td>
-        <td><div class="mini">${mods().map((m) => `<i class="${passed(m.id, r.it) ? "p" : watched(m.id, r.it) ? "w" : ""}" title="Module ${m.id}"></i>`).join("")}</div></td>
-        <td>${r.quiz}/${N}</td><td>${r.fin ? `<span style="color:var(--green)">${ic("check")}</span>` : "—"}</td><td>${r.avg ?? "—"}</td><td>${r.tries}</td>
-        <td>${r.flagged ? `<span class="chip ${r.voids ? "c-lock" : "c-half"}" style="${r.voids ? "background:var(--red-bg);color:var(--red)" : ""}">${ic("warn")} ${r.flagged} flagged</span>` : r.tries ? `<span class="chip c-done">Clean</span>` : "—"}</td>
+        <td><div class="mini">${C.modules.map((m, i) => `<i class="${passed(C, m.id, r.it) ? "p" : watched(C, m.id, r.it) ? "w" : ""}" title="Module ${i + 1}"></i>`).join("")}${finalOn(C) ? `<i class="${finalPassed(C, r.it) ? "p" : ""}" title="Final" style="border-radius:50%"></i>` : ""}</div></td>
+        <td>${r.quiz}/${N}</td><td>${r.avg ?? "—"}</td><td>${r.tries}</td>
+        <td>${r.flagged ? `<span class="chip ${r.voids ? "" : "c-half"}" style="${r.voids ? "background:var(--red-bg);color:var(--red)" : ""}">${ic("warn")} ${r.flagged} flagged</span>` : r.tries ? `<span class="chip c-done">Clean</span>` : "—"}</td>
         <td>${r.last ? ago(r.last) : "—"}</td>
         <td><span class="chip ${r.fin ? "c-done" : r.it.length ? "c-half" : "c-lock"}">${r.state}</span></td></tr>`).join("")}</tbody></table></div>
-      <p class="small muted">Squares: dark purple = quiz passed, light = video watched, grey = not started.</p>
-      ${(() => { const nm = Object.fromEntries(staff.map((u) => [u.mail, u.name]));
-        const log = S.items.filter((i) => i.Kind !== "video" && i.Flags).sort((a, b) => new Date(b.Created) - new Date(a.Created));
-        return `<div class="card" style="margin-top:20px;overflow-x:auto"><div class="sec-h"><h2>Flagged attempts</h2><span class="muted small">Tab switches, copy attempts, timeouts, very fast answers and void attempts</span></div>
-        ${log.length ? `<table><thead><tr><th>Staff member</th><th>Module</th><th>Score</th><th>Time taken</th><th>Left quiz</th><th>Flags</th><th>When</th></tr></thead><tbody>
-        ${log.map((i) => `<tr><td><b>${esc(nm[(i.Email || "").toLowerCase()] || i.StaffName || i.Email)}</b></td><td>${+i.Module === FINAL ? "Final" : "M" + i.Module}</td><td>${i.Score ?? 0}/${i.Total ?? "?"}</td><td>${i.Duration ? mmss(+i.Duration) : "—"}</td><td>${i.FocusLost ?? 0}</td>
-          <td style="color:${String(i.Flags).startsWith("VOID") ? "var(--red)" : "var(--amber)"}">${esc(i.Flags)}</td><td>${ago(i.Created)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted small" style="padding:0 24px 20px">No flagged attempts.</p>`}</div>`; })()}`;
+      <p class="small muted">Squares: dark purple = passed, light = video watched, grey = not started. Round = final check.</p>
+      <div class="card" style="margin-top:20px;overflow-x:auto"><div class="sec-h"><h2>Flagged attempts</h2><span class="muted small">Tab switches, copy attempts, timeouts, very fast answers and void attempts</span></div>
+        ${log.length ? `<table><thead><tr><th>Staff member</th><th>Step</th><th>Score</th><th>Time taken</th><th>Left quiz</th><th>Flags</th><th>When</th></tr></thead><tbody>
+        ${log.map((i) => `<tr><td><b>${esc(nm[(i.Email || "").toLowerCase()] || i.StaffName || i.Email)}</b></td><td>${i.Kind === "final" ? "Final" : getM(C, +i.Module) ? "M" + (mIndex(C, +i.Module) + 1) : "M?"}</td><td>${i.Score ?? 0}/${i.Total ?? "?"}</td><td>${i.Duration ? mmss(+i.Duration) : "—"}</td><td>${i.FocusLost ?? 0}</td>
+          <td style="color:${String(i.Flags).startsWith("VOID") ? "var(--red)" : "var(--amber)"}">${esc(i.Flags)}</td><td>${ago(i.Created)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted small" style="padding:0 24px 20px">No flagged attempts.</p>`}</div>`);
     $("csvBtn").onclick = () => {
-      const csv = ["Name,Email,ModulesPassed,Final,AvgScore,Attempts,FlaggedAttempts,VoidAttempts,LastActivity,Status", ...rows.map((r) => [r.name, r.mail, r.quiz, r.fin ? "Yes" : "No", r.avg ?? "", r.tries, r.flagged, r.voids, r.last || "", r.state].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "avaibe-security-training-progress.csv"; a.click();
+      const csv = ["Name,Email,ModulesPassed,Complete,AvgScore,Attempts,FlaggedAttempts,VoidAttempts,LastActivity,Status", ...rows.map((r) => [r.name, r.mail, r.quiz, r.fin ? "Yes" : "No", r.avg ?? "", r.tries, r.flagged, r.voids, r.last || "", r.state].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `${C.id}-progress.csv`; a.click();
     };
-  } catch (e) { v.innerHTML = `<div class="alert a-err">Couldn't load progress: ${esc(e.message)}</div>`; }
+  } catch (e) { view(`<div class="alert a-err">Couldn't load progress: ${esc(e.message)}</div>`); }
 }
 
-/* ===== COMMENTS & FEEDBACK (admins) ===== */
-async function showFeedback() {
-  const v = $("v-feedback");
-  v.innerHTML = `<div class="card pad"><div class="skel" style="width:30%"></div></div>`;
+/* ================= COMMENTS & FEEDBACK (admins) ================= */
+async function showFeedback(cid) {
+  const C = S.courses[cid] || S.courses[(vis()[0] || {}).id];
+  if (!C) { view(`<div class="card pad muted">No courses yet.</div>`); return; }
+  view(`<div class="card pad"><div class="skel" style="width:30%"></div></div>`);
   try {
-    const [, fb] = await Promise.all([loadComments(), readList(S.feedbackId).catch(() => [])]);
+    const [, fb] = await Promise.all([loadComments(), readList(S.L.feedback).catch(() => [])]);
     S.feedback = fb;
-    const avg = fb.length ? (fb.reduce((a, f) => a + (+f.Rating || 0), 0) / fb.length).toFixed(1) : "—";
-    const byMod = [...mods().map((m) => m.id)].map((id) => ({ id, list: commentsFor(id) })).filter((x) => x.list.length);
-    v.innerHTML = `
-      <div style="margin-bottom:18px"><h1 style="font-size:26px">Comments &amp; feedback</h1><div class="muted small">Module discussion is visible to all staff. Course feedback is visible to course admins only.</div></div>
+    const fbC = fb.filter((f) => ci(f) === C.id);
+    const cms = S.comments.filter((c) => ci(c) === C.id).sort((a, b) => new Date(b.Created) - new Date(a.Created));
+    const avg = fbC.length ? (fbC.reduce((a, f) => a + (+f.Rating || 0), 0) / fbC.length).toFixed(1) : "—";
+    const draw = () => {
+      const cms2 = S.comments.filter((c) => ci(c) === C.id).sort((a, b) => new Date(b.Created) - new Date(a.Created));
+      $("modList").innerHTML = cms2.length ? cms2.map((c) => cmHtml(C, c, true)).join("") : `<p class="muted small">No comments yet.</p>`;
+      bindModeration($("modList"), draw);
+    };
+    view(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:26px">Comments &amp; feedback</h1><div class="muted small">${esc(C.title)} · module discussion is visible to staff; course feedback is admins only</div></div>${coursePicker(C.id, "feedback")}</div>
       <div class="kpis">
-        <div class="card kpi"><span class="muted small">Module comments</span><b>${S.comments.length}</b></div>
-        <div class="card kpi"><span class="muted small">Course ratings</span><b>${fb.length}</b></div>
-        <div class="card kpi"><span class="muted small">Average rating</span><b>${avg}${fb.length ? `<span style="color:#f5a623;font-size:22px"> ★</span>` : ""}</b></div>
-        <div class="card kpi"><span class="muted small">Modules with comments</span><b>${byMod.length}</b></div>
+        <div class="card kpi"><span class="muted small">Module comments</span><b>${cms.length}</b></div>
+        <div class="card kpi"><span class="muted small">Hidden comments</span><b>${cms.filter(isHidden).length}</b></div>
+        <div class="card kpi"><span class="muted small">Course ratings</span><b>${fbC.length}</b></div>
+        <div class="card kpi"><span class="muted small">Average rating</span><b>${avg}${fbC.length ? `<span style="color:#f5a623;font-size:22px"> ★</span>` : ""}</b></div>
       </div>
       <div class="cols" style="margin-top:0">
-        <div class="card"><div class="sec-h"><h2>Module discussion</h2></div><div style="padding:6px 24px 20px">
-          ${byMod.length ? byMod.map((x) => `<div style="margin-top:14px"><a href="#m${x.id}" style="font-weight:700">Module ${x.id} · ${esc(modTitle(x.id))}</a>${x.list.map(cmHtml).join("")}</div>`).join("") : `<p class="muted small">No comments yet.</p>`}
-        </div></div>
+        <div class="card"><div class="sec-h"><h2>Module discussion</h2>${S.isSuper ? `<span class="small muted">Hide, delete or block from here</span>` : ""}</div><div style="padding:6px 24px 20px" id="modList"></div></div>
         <div class="card"><div class="sec-h"><h2>Course feedback</h2></div><div style="padding:6px 22px 20px">
-          ${fb.length ? fb.sort((a, b) => new Date(b.Created) - new Date(a.Created)).map((f) => `<div class="cm"><div class="av">${esc(initials(f.StaffName))}</div><div style="flex:1"><div><span class="cn">${esc(f.StaffName)}</span><span class="ct">${ago(f.Created)}</span></div>
-            <div style="color:#f5a623">${"★".repeat(+f.Rating || 0)}<span style="color:#ddd">${"★".repeat(5 - (+f.Rating || 0))}</span></div>${f.Comment ? `<div class="cb">${esc(f.Comment)}</div>` : ""}</div></div>`).join("") : `<p class="muted small">No ratings yet. Staff are asked for feedback after the final check.</p>`}
+          ${fbC.length ? fbC.sort((a, b) => new Date(b.Created) - new Date(a.Created)).map((f) => `<div class="cm"><div class="av">${esc(initials(f.StaffName))}</div><div style="flex:1"><div><span class="cn">${esc(f.StaffName)}</span><span class="ct">${ago(f.Created)}</span></div>
+            <div style="color:#f5a623">${"★".repeat(+f.Rating || 0)}<span style="color:#ddd">${"★".repeat(5 - (+f.Rating || 0))}</span></div>${f.Comment ? `<div class="cb">${esc(f.Comment)}</div>` : ""}</div></div>`).join("") : `<p class="muted small">No ratings yet.</p>`}
         </div></div>
-      </div>`;
-  } catch (e) { v.innerHTML = `<div class="alert a-err">Couldn't load comments: ${esc(e.message)}</div>`; }
+      </div>`);
+    draw();
+  } catch (e) { view(`<div class="alert a-err">Couldn't load comments: ${esc(e.message)}</div>`); }
 }
 
+/* ================= ADMIN CONSOLE (super admins) ================= */
+function adminNav(on) {
+  return `<div class="anav"><a href="#/admin" class="${on === "courses" ? "on" : ""}">${ic("quiz")} Courses</a><a href="#/admin/discussion" class="${on === "discussion" ? "on" : ""}">${ic("chat")} Discussion</a><a href="#/admin/settings" class="${on === "settings" ? "on" : ""}">${ic("gear")} Settings</a></div>`;
+}
+function adminRoute(p) {
+  if (!p.length) return adminCourses();
+  if (p[0] === "settings") return adminSettings();
+  if (p[0] === "discussion") return adminDiscussion();
+  if (p[0] === "course" && p[1] === "new") return adminNewCourse();
+  if (p[0] === "course" && S.courses[p[1]]) {
+    if (p[2] === "m") return adminModule(S.courses[p[1]], p[3] === "new" ? "new" : +p[3]);
+    if (p[2] === "final") return adminFinal(S.courses[p[1]]);
+    return adminCourse(S.courses[p[1]]);
+  }
+  adminCourses();
+}
+function adminCourses() {
+  view(`${adminNav("courses")}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px"><div><h1 style="font-size:26px">Courses</h1><div class="muted small">Create, edit and publish courses. Drafts are visible to admins only.</div></div>
+      <a class="btn primary" href="#/admin/course/new">${ic("plus")} New course</a></div>
+    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Course</th><th>Modules</th><th>Questions</th><th>Due</th><th>Status</th><th>Completed</th><th></th></tr></thead><tbody>
+    ${S.catalog.courses.map((e) => { const C = S.courses[e.id]; if (!C) return `<tr><td colspan="7" class="muted">${esc(e.title)} (couldn't load course.json)</td></tr>`;
+      const q = C.modules.reduce((a, m) => a + m.questions.length, 0) + (finalOn(C) ? C.final.questions.length : 0);
+      const doneN = new Set(itemsFor(C).map((i) => (i.Email || "").toLowerCase())).size;
+      return `<tr><td><b>${esc(C.title)}</b><div class="small muted">${esc(C.id)}${e.id === S.catalog.defaultCourse ? " · default" : ""}</div></td><td>${C.modules.length}</td><td>${q}</td><td>${e.dueDate ? fmtDate(e.dueDate) : "—"}</td>
+        <td>${e.published ? `<span class="chip c-done">Published</span>` : `<span class="chip c-lock">Draft</span>`}</td><td class="small">${doneN} started</td>
+        <td style="text-align:right;white-space:nowrap"><a class="btn" href="#/c/${C.id}">${ic("eye")} View</a> <a class="btn primary" href="#/admin/course/${C.id}">${ic("edit")} Edit</a></td></tr>`; }).join("")}
+    </tbody></table></div>`);
+}
+function adminNewCourse() {
+  view(`${adminNav("courses")}
+    <div class="crumb"><a href="#/admin">Courses</a>${ic("right")}<span>New course</span></div>
+    <div class="card pad" style="max-width:720px">
+      <h2 style="font-size:22px;margin-bottom:16px">New course</h2>
+      <label class="fl">Course title<input class="inp" id="ncTitle" placeholder="e.g. Secure Coding for Developers"></label>
+      <label class="fl">Short description<textarea class="inp" id="ncDesc" rows="3" placeholder="One or two sentences shown on the course card and hero."></textarea></label>
+      <label class="fl">Due date<input class="inp" type="date" id="ncDue"></label>
+      <p class="small muted">The course is created as a draft. Add modules and questions, then publish it when it's ready.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end"><a class="btn" href="#/admin">Cancel</a><button class="btn primary" id="ncGo">Create course</button></div>
+    </div>`);
+  $("ncGo").onclick = async () => {
+    const title = $("ncTitle").value.trim(); if (!title) return toast("Give the course a title");
+    let id = slug(title); while (S.catalog.courses.some((c) => c.id === id)) id += "-" + rand(2);
+    const entry = { id, title, description: $("ncDesc").value.trim(), path: `courses/${id}/`, published: false, dueDate: $("ncDue").value || "" };
+    const C = normalizeCourse(entry, { title, description: entry.description, salt: rand(12), settings: { ...DEF_COURSE_SETTINGS }, modules: [], final: { enabled: false, title: "Final check", questions: [], pledge: "" } });
+    $("ncGo").disabled = true;
+    try { S.catalog.courses.push(entry); S.courses[id] = C; await saveCourse(C); toast(`${ic("check")} Course created`); location.hash = `#/admin/course/${id}`; }
+    catch (e) { S.catalog.courses = S.catalog.courses.filter((c) => c.id !== id); delete S.courses[id]; $("ncGo").disabled = false; msg("Couldn't create the course: " + esc(e.message)); }
+  };
+}
+function numIn(id, label, val, min, max, step = 1, suffix = "") { return `<label class="fl">${label}<div style="display:flex;align-items:center;gap:8px"><input class="inp" type="number" id="${id}" value="${val}" min="${min}" max="${max}" step="${step}" style="max-width:140px">${suffix ? `<span class="small muted">${suffix}</span>` : ""}</div></label>`; }
+function tog(id, label, on, hint = "") { return `<label class="tog"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><span class="sw"></span><span><b>${label}</b>${hint ? `<span class="small muted" style="display:block">${hint}</span>` : ""}</span></label>`; }
+function adminCourse(C) {
+  const e = S.catalog.courses.find((x) => x.id === C.id), st = C.settings;
+  view(`${adminNav("courses")}
+    <div class="crumb"><a href="#/admin">Courses</a>${ic("right")}<span>${esc(C.title)}</span><a class="btn" style="margin-left:auto;padding:6px 12px" href="#/c/${C.id}">${ic("eye")} View as learner</a></div>
+    ${e.published ? `<div class="alert a-info">${ic("warn")} This course is published: saved changes go live for staff straight away.</div>` : ""}
+    <div class="cols" style="margin-top:0;grid-template-columns:minmax(0,1fr) 380px">
+      <div style="display:grid;gap:20px">
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:14px">Course details</h2>
+          <label class="fl">Title<input class="inp" id="cTitle" value="${esc(C.title)}"></label>
+          <label class="fl">Description<textarea class="inp" id="cDesc" rows="3">${esc(C.description)}</textarea></label>
+          <label class="fl">Due date<input class="inp" type="date" id="cDue" value="${esc(e.dueDate || "")}" style="max-width:220px"></label>
+        </div>
+        <div class="card">
+          <div class="sec-h"><h2>Modules</h2><a class="btn primary" href="#/admin/course/${C.id}/m/new">${ic("plus")} Add module</a></div>
+          <div id="modRows">${C.modules.map((m, i) => `<div class="arow">
+            <div class="num">${i + 1}</div>
+            <div style="flex:1;min-width:0"><b>${esc(m.title)}</b><div class="small muted">${m.video ? (m.seconds ? mmss(m.seconds) + " video" : "video") : `<span style="color:var(--amber)">no video</span>`} · ${m.questions.length} question${m.questions.length === 1 ? "" : "s"}${m.discussion === false ? " · discussion off" : ""}</div></div>
+            <button class="btn sm" data-up="${i}" ${i === 0 ? "disabled" : ""} title="Move up">↑</button><button class="btn sm" data-dn="${i}" ${i === C.modules.length - 1 ? "disabled" : ""} title="Move down">↓</button>
+            <a class="btn sm" href="#/admin/course/${C.id}/m/${m.id}">${ic("edit")} Edit</a><button class="btn sm" data-rm="${m.id}">Remove</button></div>`).join("") || `<p class="muted small pad">No modules yet. Add the first one.</p>`}</div>
+          <div class="arow" style="background:#fbfafd"><div class="num">★</div><div style="flex:1"><b>${esc(C.final.title || "Final check")}</b><div class="small muted">${finalOn(C) ? C.final.questions.length + " questions" + (C.final.pledge ? " + pledge" : "") : "Off"}</div></div><a class="btn sm" href="#/admin/course/${C.id}/final">${ic("edit")} Edit</a></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:6px">Publishing</h2>
+          ${tog("cPub", "Published", e.published, "Visible to all staff")}
+          ${S.catalog.courses.length > 1 ? tog("cDef", "Default course", S.catalog.defaultCourse === C.id, "Opens first when staff have one course") : ""}
+        </div>
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:10px">Quiz rules</h2>
+          ${numIn("sPass", "Pass mark", Math.round(st.passMark * 100), 50, 100, 5, "%")}
+          ${numIn("sSecs", "Time per question", st.secsPerQuestion, 15, 300, 5, "seconds")}
+          ${numIn("sFSecs", "Time per question (final)", st.finalSecsPerQuestion, 15, 300, 5, "seconds")}
+          ${numIn("sCool", "Wait before retry", st.cooldownSec, 0, 3600, 5, "seconds")}
+          ${numIn("sLoss", "Tab switches allowed before void", st.maxFocusLoss - 1, 0, 10, 1, "warnings")}
+          ${numIn("sFast", "Flag as 'very fast' under", st.fastSecs, 0, 60, 1, "seconds per question")}
+          ${tog("sFs", "Fullscreen quizzes", st.fullscreen)}
+        </div>
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:10px">Learning rules</h2>
+          ${tog("sSeq", "Modules unlock one by one", st.sequential)}
+          ${tog("sAtt", "'Still watching?' check in videos", st.attentionCheck)}
+          ${numIn("sWatch", "Video must be watched", Math.round(st.watchedShare * 100), 50, 100, 5, "% before the quiz opens")}
+          ${tog("sDisc", "Discussion on this course", st.discussion, G().discussionEnabled ? "" : "Discussion is switched off globally in Settings")}
+        </div>
+        <div class="card pad" style="display:grid;gap:10px">
+          <button class="btn primary lg" id="cSave">${ic("check")} Save course</button>
+          <button class="btn" id="cDel" style="color:var(--red)">Remove course from the academy</button>
+          <p class="small muted" style="margin:0">Removing hides the course and keeps its files and results, so it can be restored.</p>
+        </div>
+      </div>
+    </div>`);
+  const persist = async (okMsg) => { try { await saveCourse(C); toast(`${ic("check")} ${okMsg}`); adminCourse(C); } catch (err) { msg("Couldn't save: " + esc(err.message)); } };
+  document.querySelectorAll("[data-up],[data-dn]").forEach((b) => b.onclick = () => {
+    const i = +(b.dataset.up ?? b.dataset.dn), j = b.dataset.up != null ? i - 1 : i + 1;
+    [C.modules[i], C.modules[j]] = [C.modules[j], C.modules[i]]; persist("Order saved");
+  });
+  document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => {
+    if (!confirmBtn(b, "Remove?")) return;
+    C.modules = C.modules.filter((m) => m.id !== +b.dataset.rm); persist("Module removed");
+  });
+  $("cSave").onclick = async () => {
+    const n = (id) => +$(id).value;
+    C.title = $("cTitle").value.trim() || C.title; C.description = $("cDesc").value.trim();
+    e.dueDate = $("cDue").value; e.published = $("cPub").checked;
+    if ($("cDef") && $("cDef").checked) S.catalog.defaultCourse = C.id;
+    Object.assign(C.settings, {
+      passMark: Math.min(1, Math.max(0.5, n("sPass") / 100)), secsPerQuestion: n("sSecs"), finalSecsPerQuestion: n("sFSecs"), cooldownSec: n("sCool"),
+      maxFocusLoss: Math.max(1, n("sLoss") + 1), fastSecs: n("sFast"), fullscreen: $("sFs").checked, sequential: $("sSeq").checked,
+      attentionCheck: $("sAtt").checked, watchedShare: Math.min(1, Math.max(0.5, n("sWatch") / 100)), discussion: $("sDisc").checked
+    });
+    $("cSave").disabled = true; await persist("Course saved");
+  };
+  $("cDel").onclick = async () => {
+    if (!confirmBtn($("cDel"), "Click again to remove this course")) return;
+    S.catalog.courses = S.catalog.courses.filter((x) => x.id !== C.id);
+    S.catalog.removed = [...(S.catalog.removed || []), { ...e, removedAt: new Date().toISOString() }];
+    if (S.catalog.defaultCourse === C.id) S.catalog.defaultCourse = S.catalog.courses[0]?.id || "";
+    try { await saveCatalog(); delete S.courses[C.id]; toast("Course removed"); location.hash = "#/admin"; } catch (err) { msg("Couldn't remove: " + esc(err.message)); }
+  };
+}
+
+/* ----- question editor (shared by modules and the final check) ----- */
+async function toPlainQuestions(C, qs) {
+  const out = [];
+  for (const q of qs) out.push({ q: q.q, options: [...q.options], correct: await correctIndex(C, q), why: q.why || "" });
+  return out;
+}
+async function toStoredQuestions(C, plain) {
+  if (!C.salt) C.salt = rand(12);
+  const out = [];
+  for (const q of plain) out.push({ q: q.q.trim(), options: q.options.map((o) => o.trim()), ans: await sha(C.salt, q.q.trim(), q.options[q.correct].trim()), why: q.why.trim() });
+  return out;
+}
+function validateQuestions(plain) {
+  for (let i = 0; i < plain.length; i++) {
+    const q = plain[i];
+    if (!q.q.trim()) return `Question ${i + 1} has no text.`;
+    const opts = q.options.map((o) => o.trim());
+    if (opts.length < 2 || opts.some((o) => !o)) return `Question ${i + 1} needs at least 2 options, none empty.`;
+    if (new Set(opts).size !== opts.length) return `Question ${i + 1} has duplicate options.`;
+    if (!(q.correct >= 0 && q.correct < opts.length)) return `Pick the correct answer for question ${i + 1}.`;
+  }
+  return "";
+}
+function qEditor(root, plain) {
+  const draw = () => {
+    root.innerHTML = plain.map((q, i) => `
+      <div class="qed" data-i="${i}">
+        <div class="qed-h"><b>Question ${i + 1}</b><span style="flex:1"></span>
+          <button class="btn sm" data-a="up" ${i === 0 ? "disabled" : ""}>↑</button><button class="btn sm" data-a="dn" ${i === plain.length - 1 ? "disabled" : ""}>↓</button><button class="btn sm" data-a="del">Delete</button></div>
+        <textarea class="inp" data-f="q" rows="2" placeholder="Write a realistic scenario, then the question.">${esc(q.q)}</textarea>
+        <div class="small muted" style="margin:10px 0 6px">Options: tick the correct one. Keep wrong options believable and about the same length as the right one.</div>
+        ${q.options.map((o, j) => `<div class="optrow"><input type="radio" name="c${i}" data-c="${j}" ${q.correct === j ? "checked" : ""} title="Correct answer"><input class="inp" data-o="${j}" value="${esc(o)}" placeholder="Option ${j + 1}"><button class="btn sm" data-a="ro" data-j="${j}" ${q.options.length <= 2 ? "disabled" : ""}>✕</button></div>`).join("")}
+        ${q.options.length < 6 ? `<button class="btn sm" data-a="ao" style="margin-top:6px">${ic("plus")} Add option</button>` : ""}
+        <label class="fl" style="margin-top:12px">Explanation (shown after a pass)<textarea class="inp" data-f="why" rows="2">${esc(q.why)}</textarea></label>
+      </div>`).join("") + `<button class="btn" data-a="add">${ic("plus")} Add question</button>`;
+    root.querySelectorAll(".qed").forEach((el) => {
+      const i = +el.dataset.i, q = plain[i];
+      el.querySelector("[data-f=q]").oninput = (e) => q.q = e.target.value;
+      el.querySelector("[data-f=why]").oninput = (e) => q.why = e.target.value;
+      el.querySelectorAll("[data-o]").forEach((inp) => inp.oninput = () => q.options[+inp.dataset.o] = inp.value);
+      el.querySelectorAll("[data-c]").forEach((r) => r.onchange = () => q.correct = +r.dataset.c);
+      el.querySelectorAll("[data-a]").forEach((b) => b.onclick = (ev) => {
+        ev.preventDefault(); const a = b.dataset.a;
+        if (a === "up") [plain[i - 1], plain[i]] = [plain[i], plain[i - 1]];
+        if (a === "dn") [plain[i + 1], plain[i]] = [plain[i], plain[i + 1]];
+        if (a === "del") { if (!confirmBtn(b, "Delete?")) return; plain.splice(i, 1); }
+        if (a === "ao") q.options.push("");
+        if (a === "ro") { const j = +b.dataset.j; q.options.splice(j, 1); if (q.correct === j) q.correct = -1; else if (q.correct > j) q.correct--; }
+        draw();
+      });
+    });
+    root.querySelector("[data-a=add]").onclick = (ev) => { ev.preventDefault(); plain.push({ q: "", options: ["", "", "", ""], correct: -1, why: "" }); draw(); root.querySelectorAll(".qed")[plain.length - 1].querySelector("textarea").focus(); };
+  };
+  draw();
+}
+
+/* ----- module editor ----- */
+function videoMeta(file) {
+  return new Promise((resolve) => {
+    const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.src = URL.createObjectURL(file);
+    v.onloadedmetadata = () => { const d = v.duration; v.currentTime = Math.min(3.2, d / 3); v.onseeked = () => {
+      const c = document.createElement("canvas"); c.width = 640; c.height = 360; c.getContext("2d").drawImage(v, 0, 0, 640, 360);
+      c.toBlob((b) => resolve({ seconds: Math.round(d), thumb: b }), "image/jpeg", 0.82); }; };
+    v.onerror = () => resolve({ seconds: 0, thumb: null });
+  });
+}
+async function adminModule(C, mid) {
+  const isNew = mid === "new";
+  const src = isNew ? { id: Math.max(0, ...C.modules.map((m) => m.id)) + 1, title: "", summary: [], takeaway: "", video: "", vtt: "", thumb: "", seconds: 0, discussion: true, questions: [] } : getM(C, mid);
+  if (!src) { location.hash = `#/admin/course/${C.id}`; return; }
+  const d = clone(src);
+  const plain = await toPlainQuestions(C, src.questions);
+  view(`${adminNav("courses")}
+    <div class="crumb"><a href="#/admin">Courses</a>${ic("right")}<a href="#/admin/course/${C.id}">${esc(C.title)}</a>${ic("right")}<span>${isNew ? "New module" : "Module " + (mIndex(C, mid) + 1)}</span>
+      ${!isNew ? `<a class="btn" style="margin-left:auto;padding:6px 12px" href="#/c/${C.id}/m/${mid}">${ic("eye")} Preview</a>` : ""}</div>
+    <div class="cols" style="margin-top:0;grid-template-columns:minmax(0,1fr) 380px">
+      <div style="display:grid;gap:20px">
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:14px">Content</h2>
+          <label class="fl">Module title<input class="inp" id="mTitle" value="${esc(d.title)}" placeholder="e.g. Spotting phishing emails"></label>
+          <label class="fl">Key points (one per line)<textarea class="inp" id="mSum" rows="6" placeholder="Short, practical points shown under the video.">${esc((d.summary || []).join("\n"))}</textarea></label>
+          <label class="fl">Key takeaway<input class="inp" id="mTake" value="${esc(d.takeaway || "")}" placeholder="One sentence they should remember."></label>
+          ${tog("mDisc", "Discussion on this module", d.discussion !== false)}
+        </div>
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:4px">Quiz questions</h2>
+          <p class="small muted" style="margin:0 0 14px">Pass mark ${Math.round(C.settings.passMark * 100)}% · ${C.settings.secsPerQuestion}s per question (change these in the course's quiz rules). Answers are stored hashed, not in plain text.</p>
+          <div id="qed"></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="card pad">
+          <h2 style="font-size:19px;margin-bottom:12px">Video</h2>
+          <div class="vprev" id="vPrev">${d.thumb ? "" : `<span class="small muted">No video yet</span>`}</div>
+          <div class="small muted" id="vInfo" style="margin:8px 0">${d.video ? `${esc(d.video.split("/").pop())}${d.seconds ? " · " + mmss(d.seconds) : ""}` : "MP4, H.264. Any size: large files upload in chunks."}</div>
+          <label class="btn" style="width:100%">${ic("dl")} ${d.video ? "Replace video" : "Upload video"}<input type="file" id="vFile" accept="video/mp4" hidden></label>
+          <div class="bar" id="vBar" style="margin-top:10px" hidden><i style="width:0%"></i></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+            <label class="btn sm">Subtitles (.vtt)<input type="file" id="sFile" accept=".vtt,text/vtt" hidden></label>
+            <label class="btn sm">Custom thumbnail<input type="file" id="tFile" accept="image/jpeg,image/png" hidden></label>
+          </div>
+          <div class="small muted" id="sInfo" style="margin-top:8px">${d.vtt ? "Subtitles: " + esc(d.vtt.split("/").pop()) : "No subtitles"}</div>
+        </div>
+        <div class="card pad" style="display:grid;gap:10px">
+          <button class="btn primary lg" id="mSave">${ic("check")} Save module</button>
+          <a class="btn" href="#/admin/course/${C.id}">Back to course</a>
+          <p class="small muted" style="margin:0">${S.catalog.courses.find((x) => x.id === C.id)?.published ? "This course is published, so saving updates it for staff straight away." : "The course is a draft, so staff won't see changes yet."}</p>
+        </div>
+      </div>
+    </div>`);
+  qEditor($("qed"), plain);
+  const showThumb = async () => { const u = d.thumb ? await fileUrl(C, d.thumb) : ""; if (u) $("vPrev").innerHTML = `<img src="${esc(u)}?t=${Date.now()}" alt="">`; };
+  showThumb();
+  let busy = false;
+  const bar = (p) => { $("vBar").hidden = false; $("vBar").firstElementChild.style.width = Math.round(p * 100) + "%"; };
+  $("vFile").onchange = async (ev) => {
+    const f = ev.target.files[0]; if (!f) return; busy = true; $("mSave").disabled = true;
+    $("vInfo").textContent = `Reading ${f.name}…`;
+    const meta = await videoMeta(f);
+    const stamp = Date.now(), vPath = `videos/m${d.id}-${stamp}.mp4`;
+    try {
+      $("vInfo").textContent = `Uploading ${(f.size / 1e6).toFixed(1)} MB…`;
+      await uploadFile(C.path + vPath, f, bar);
+      d.video = vPath; d.seconds = meta.seconds || d.seconds;
+      if (meta.thumb && !d._customThumb) { const tPath = `thumbs/m${d.id}-${stamp}.jpg`; await uploadFile(C.path + tPath, new File([meta.thumb], "t.jpg", { type: "image/jpeg" })); d.thumb = tPath; await showThumb(); }
+      $("vInfo").textContent = `Uploaded · ${mmss(d.seconds)}. Save the module to apply it.`;
+    } catch (e) { $("vInfo").textContent = "Upload failed: " + e.message; }
+    busy = false; $("mSave").disabled = false;
+  };
+  $("sFile").onchange = async (ev) => {
+    const f = ev.target.files[0]; if (!f) return;
+    const p = `videos/m${d.id}-${Date.now()}.vtt`;
+    try { await uploadFile(C.path + p, f); d.vtt = p; $("sInfo").textContent = "Subtitles uploaded. Save the module to apply them."; } catch (e) { $("sInfo").textContent = "Upload failed: " + e.message; }
+  };
+  $("tFile").onchange = async (ev) => {
+    const f = ev.target.files[0]; if (!f) return;
+    const p = `thumbs/m${d.id}-${Date.now()}.${f.type === "image/png" ? "png" : "jpg"}`;
+    try { await uploadFile(C.path + p, f); d.thumb = p; d._customThumb = true; await showThumb(); } catch (e) { toast("Thumbnail upload failed: " + esc(e.message)); }
+  };
+  $("mSave").onclick = async () => {
+    if (busy) return;
+    d.title = $("mTitle").value.trim(); if (!d.title) return msg("Give the module a title.");
+    const err = validateQuestions(plain); if (err) return msg(err);
+    d.summary = $("mSum").value.split("\n").map((x) => x.trim()).filter(Boolean);
+    d.takeaway = $("mTake").value.trim(); d.discussion = $("mDisc").checked;
+    $("mSave").disabled = true;
+    try {
+      d.questions = await toStoredQuestions(C, plain); delete d._customThumb;
+      if (isNew) C.modules.push(d); else C.modules[mIndex(C, mid)] = d;
+      await saveCourse(C); toast(`${ic("check")} Module saved`); location.hash = `#/admin/course/${C.id}`;
+    } catch (e) { $("mSave").disabled = false; msg("Couldn't save: " + esc(e.message)); }
+  };
+}
+async function adminFinal(C) {
+  const plain = await toPlainQuestions(C, C.final.questions || []);
+  view(`${adminNav("courses")}
+    <div class="crumb"><a href="#/admin">Courses</a>${ic("right")}<a href="#/admin/course/${C.id}">${esc(C.title)}</a>${ic("right")}<span>Final check</span></div>
+    <div class="cols" style="margin-top:0;grid-template-columns:minmax(0,1fr) 380px">
+      <div class="card pad"><h2 style="font-size:19px;margin-bottom:14px">Final check questions</h2><div id="qed"></div></div>
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="card pad">
+          ${tog("fOn", "Final check on", C.final.enabled !== false, "Unlocks after every module is passed")}
+          <label class="fl">Title<input class="inp" id="fTitle" value="${esc(C.final.title || "Final check")}"></label>
+          <label class="fl">Pledge (optional, ticked before starting)<textarea class="inp" id="fPledge" rows="4">${esc(C.final.pledge || "")}</textarea></label>
+        </div>
+        <div class="card pad" style="display:grid;gap:10px"><button class="btn primary lg" id="fSave">${ic("check")} Save final check</button><a class="btn" href="#/admin/course/${C.id}">Back to course</a></div>
+      </div>
+    </div>`);
+  qEditor($("qed"), plain);
+  $("fSave").onclick = async () => {
+    const err = validateQuestions(plain); if (err) return msg(err);
+    if ($("fOn").checked && !plain.length) return msg("Add at least one question, or switch the final check off.");
+    $("fSave").disabled = true;
+    try {
+      C.final = { enabled: $("fOn").checked, title: $("fTitle").value.trim() || "Final check", pledge: $("fPledge").value.trim(), questions: await toStoredQuestions(C, plain) };
+      await saveCourse(C); toast(`${ic("check")} Final check saved`); location.hash = `#/admin/course/${C.id}`;
+    } catch (e) { $("fSave").disabled = false; msg("Couldn't save: " + esc(e.message)); }
+  };
+}
+async function adminDiscussion() {
+  view(`${adminNav("discussion")}<div class="card pad"><div class="skel" style="width:30%"></div></div>`);
+  await loadComments();
+  const draw = () => {
+    const all = S.comments.filter((c) => S.courses[ci(c)]).sort((a, b) => new Date(b.Created) - new Date(a.Created));
+    const bl = G().blockedCommenters || [];
+    view(`${adminNav("discussion")}
+      <div style="margin-bottom:18px"><h1 style="font-size:26px">Discussion moderation</h1><div class="muted small">Every comment across all courses. Hidden comments stay visible to you only; deleting is permanent.</div></div>
+      <div class="cols" style="margin-top:0">
+        <div class="card"><div class="sec-h"><h2>All comments</h2><span class="small muted">${all.length} total · ${all.filter(isHidden).length} hidden</span></div>
+          <div style="padding:6px 24px 20px" id="allc">${all.length ? all.map((c) => `<div class="small" style="margin-top:14px;font-weight:700;color:var(--p)">${esc(S.courses[ci(c)].title)}</div>${cmHtml(S.courses[ci(c)], c, true)}`).join("") : `<p class="muted small">No comments yet.</p>`}</div></div>
+        <div style="display:grid;gap:20px;align-content:start">
+          <div class="card pad">
+            <h2 style="font-size:19px;margin-bottom:6px">Switches</h2>
+            ${tog("gDisc", "Discussion across the academy", G().discussionEnabled, "Off hides every Discussion tab for staff")}
+            <p class="small muted" style="margin:8px 0 0">Per-course and per-module switches are in each course and module editor.</p>
+          </div>
+          <div class="card pad">
+            <h2 style="font-size:19px;margin-bottom:10px">Blocked from commenting</h2>
+            ${bl.length ? bl.map((m) => `<div class="arow" style="padding:8px 0"><span style="flex:1">${esc(m)}</span><button class="btn sm" data-block="${esc(m)}">Unblock</button></div>`).join("") : `<p class="small muted" style="margin:0">Nobody is blocked. Use "Block user" on a comment.</p>`}
+          </div>
+        </div>
+      </div>`);
+    bindModeration($("view"), draw);
+    $("gDisc").onchange = async (e) => { S.G.discussionEnabled = e.target.checked; try { await saveCatalog(); toast(e.target.checked ? "Discussion on" : "Discussion off"); } catch (err) { msg("Couldn't save: " + esc(err.message)); } };
+  };
+  draw();
+}
+function adminSettings() {
+  const g = G();
+  view(`${adminNav("settings")}
+    <div style="margin-bottom:18px"><h1 style="font-size:26px">Academy settings</h1><div class="muted small">Applies across all courses. Quiz and learning rules are set per course.</div></div>
+    <div class="card pad" style="max-width:760px">
+      <label class="fl">Help contact (shown to staff)<input class="inp" id="gHelp" value="${esc(g.helpContact)}"></label>
+      <label class="fl">Report admins: can see Team progress and Comments &amp; feedback<textarea class="inp" id="gAdmins" rows="3">${esc(g.admins.join("\n"))}</textarea></label>
+      <label class="fl">Super admins: can edit courses, content, settings and moderate<textarea class="inp" id="gSuper" rows="2">${esc(g.superAdmins.join("\n"))}</textarea>
+        <span class="small muted">A super admin also needs Owner access to the SecurityTraining SharePoint site, or their saves will be refused. ${esc(CONFIG.ownerSuperAdmins.join(", "))} always keeps access.</span></label>
+      <label class="fl">Not counted as staff in progress reports<textarea class="inp" id="gNot" rows="2">${esc(g.notStaff.join("\n"))}</textarea></label>
+      <div style="display:flex;justify-content:flex-end"><button class="btn primary lg" id="gSave">${ic("check")} Save settings</button></div>
+    </div>`);
+  $("gSave").onclick = async () => {
+    const sup = emails($("gSuper").value);
+    Object.assign(S.G, { helpContact: $("gHelp").value.trim() || "Abhilash", admins: emails($("gAdmins").value), superAdmins: sup.length ? sup : [...CONFIG.ownerSuperAdmins], notStaff: emails($("gNot").value) });
+    $("gSave").disabled = true;
+    try { await saveCatalog(); toast(`${ic("check")} Settings saved`); adminSettings(); } catch (e) { $("gSave").disabled = false; msg("Couldn't save: " + esc(e.message)); }
+  };
+}
+
+/* ================= INIT ================= */
 $("signInBtn").onclick = () => signIn().catch((e) => msg(esc(e.message)));
 $("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirect();
 (async () => {
@@ -942,6 +1524,7 @@ $("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirec
     if (pca.getAllAccounts().length) start(); else $("signin").hidden = false;
   } catch (e) { $("signin").hidden = false; msg(esc(e.message)); }
 })();
+
 </script>
 </body>
 </html>
