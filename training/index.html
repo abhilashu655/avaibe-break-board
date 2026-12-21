@@ -4,78 +4,268 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Avaibe – Security Training</title>
+<title>Avaibe Academy · Cyber Security Essentials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
 <style>
-  :root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#6b7280;--line:#e5e7eb;--accent:#f28c28;--navy:#0d1c38;
-    --green:#16a34a;--green-bg:#dcfce7;--amber:#d97706;--amber-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2;--grey-bg:#f3f4f6}
-  *{box-sizing:border-box}
-  body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
-  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:3;flex-wrap:wrap}
-  header h1{font-size:18px;margin:0} header .sub{color:#b8c3d6;font-size:12px}
-  header .brand{color:var(--accent);font-weight:700;letter-spacing:.5px;margin-right:8px}
-  button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  button:disabled{opacity:.5;cursor:not-allowed}
-  header button{background:transparent;color:#fff;border-color:#3b4a66}
-  main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
-  .tabs{display:flex;gap:8px;margin-bottom:16px}
-  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
-  .bar{height:10px;background:var(--grey-bg);border-radius:6px;overflow:hidden}
-  .bar > div{height:100%;background:var(--green)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-  .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
-  .mod:hover{border-color:var(--accent)}
-  .mod .n{font-size:12px;color:var(--muted)} .mod .t{font-weight:600}
-  .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;width:max-content}
-  .p-done{color:var(--green);background:var(--green-bg)} .p-half{color:var(--amber);background:var(--amber-bg)}
-  .p-todo{color:var(--muted);background:var(--grey-bg)} .p-lock{color:var(--muted);background:var(--grey-bg)}
-  video{width:100%;border-radius:10px;background:#000;max-height:70vh}
-  .q{border-top:1px solid var(--line);padding:14px 0}
-  .q:first-child{border-top:none}
-  .q label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;cursor:pointer}
-  .q label:hover{background:var(--grey-bg)}
-  .q.right label.ans{background:var(--green-bg)} .q label.wrong{background:var(--red-bg)}
-  .why{font-size:13px;color:var(--muted);margin:6px 10px 0}
-  .summary li{margin:4px 0}
-  .muted{color:var(--muted)} .small{font-size:13px}
-  .err{background:var(--red-bg);color:var(--red);border-radius:10px;padding:10px 14px;margin-bottom:14px}
-  .info{background:#dbeafe;color:#1e40af;border-radius:10px;padding:10px 14px;margin-bottom:14px}
-  .ok{background:var(--green-bg);color:var(--green);border-radius:10px;padding:10px 14px;margin-bottom:14px}
-  table{width:100%;border-collapse:collapse;background:var(--card)}
-  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
-  th{font-size:12px;color:var(--muted);background:#fafafa}
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-  #signin{max-width:440px;margin:80px auto;text-align:center}
-  .back{margin-bottom:12px}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+:root{
+  --p:#8000ff;--p2:#6a00d6;--p-soft:#f3ebff;--p-line:#e2d1ff;
+  --ink:#14111a;--ink2:#3d3747;--muted:#6f6a7a;--line:#e9e6ef;--bg:#f6f5f9;--card:#fff;
+  --green:#0f9d58;--green-bg:#e6f6ee;--amber:#b86e00;--amber-bg:#fff4df;--red:#d93025;--red-bg:#fdecea;
+  --r:14px;--sh:0 1px 2px rgba(20,17,26,.05),0 4px 16px rgba(20,17,26,.05);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:15px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--p);text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 18px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.15s}
+.btn:hover{border-color:#cfc8db}
+.btn.primary{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 6px 18px rgba(128,0,255,.25)}
+.btn.primary:hover{background:var(--p2)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.btn.lg{padding:13px 24px;font-size:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.ico{width:18px;height:18px;flex:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#0b0a10;color:#fff;border-bottom:1px solid #1f1c28}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:0 24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.2px;color:#fff}
+.brand svg{width:28px;height:28px}
+.brand small{font-weight:500;color:#a99fbd;font-size:13px;margin-left:2px;padding-left:10px;border-left:1px solid #3a3446}
+.nav{display:flex;gap:4px;flex:1}
+.nav a{color:#bdb4cf;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a:hover{color:#fff;background:#1a1723}
+.nav a.on{color:#fff;background:#221d30}
+.user{display:flex;align-items:center;gap:10px;font-size:14px;color:#d8d1e6}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#8000ff,#b04dff);flex:none}
+.user .so{color:#a99fbd;font-size:13px;padding:6px 10px;border-radius:8px}
+.user .so:hover{background:#1a1723;color:#fff}
+
+.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:22px 24px}
+h1,h2,h3{letter-spacing:-.3px;margin:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.c-done{background:var(--green-bg);color:var(--green)} .c-go{background:var(--p-soft);color:var(--p)}
+.c-half{background:var(--amber-bg);color:var(--amber)} .c-lock{background:#f0eef4;color:#8a8496}
+.alert{border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.a-err{background:var(--red-bg);color:var(--red)} .a-info{background:var(--p-soft);color:var(--p2)} .a-ok{background:var(--green-bg);color:var(--green)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:20px;background:#0b0a10;color:#fff;padding:44px 44px 40px;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 340px at 78% 40%,rgba(128,0,255,.45),transparent 70%),radial-gradient(500px 300px at 10% 120%,rgba(128,0,255,.25),transparent 70%)}
+.hero:after{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cbb6ff,transparent),radial-gradient(1px 1px at 220px 20px,#fff,transparent),radial-gradient(1px 1px at 300px 140px,#fff,transparent),radial-gradient(1px 1px at 60px 160px,#cbb6ff,transparent);background-size:340px 190px}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#cbb6ff;background:rgba(128,0,255,.22);border:1px solid rgba(160,90,255,.4);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:40px;line-height:1.12;margin:16px 0 12px;font-weight:800}
+.hero p{color:#cfc7de;max-width:620px;margin:0 0 22px;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:26px;color:#e6e0f0;font-size:14px}
+.meta span{display:inline-flex;align-items:center;gap:8px}
+.meta svg{color:#b88aff}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ring{width:220px;height:220px;justify-self:center;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:44px;font-weight:800;line-height:1}
+.ring span{color:#b8aecb;font-size:13px;margin-top:6px}
+
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:24px;align-items:start}
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.sec-h h2{font-size:19px}
+.lesson{display:grid;grid-template-columns:44px 132px 1fr auto;gap:18px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s}
+.lesson:last-child{border-bottom:0}
+.lesson:hover{background:#faf8fd}
+.lesson.locked{cursor:not-allowed}
+.lesson.locked .thumb img{filter:grayscale(1) brightness(.6)}
+.lesson.locked .lt{color:#8a8496}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--line);color:var(--muted);background:#fff}
+.num.done{background:var(--green);border-color:var(--green);color:#fff}
+.num.cur{border-color:var(--p);color:var(--p);box-shadow:0 0 0 4px var(--p-soft)}
+.num.lock{background:#f3f1f6;color:#a6a0b2}
+.thumb{position:relative;width:132px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#15121d}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px}
+.thumb .lk{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.lt{font-weight:700;font-size:15.5px;line-height:1.3}
+.ls{font-size:13px;color:var(--muted);margin-top:3px;display:flex;gap:12px;flex-wrap:wrap}
+.side-card{padding:22px}
+.side-card h3{font-size:16px;margin-bottom:14px}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.stat:last-child{border-bottom:0}
+.stat b{font-weight:700}
+.bar{height:8px;border-radius:99px;background:#efecf4;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8000ff,#b04dff);border-radius:99px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0;font-size:14px;color:var(--ink2)}
+.steps li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--p-soft);color:var(--p);font-weight:700;font-size:12px;display:grid;place-items:center}
+
+/* player view */
+.crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.crumb a{color:var(--muted);font-weight:600} .crumb a:hover{color:var(--p)}
+.player-col{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.stage{background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;position:relative;box-shadow:0 10px 30px rgba(20,17,26,.18)}
+.stage video{width:100%;height:100%;display:block;background:#000}
+.stage .ph{position:absolute;inset:0;display:grid;place-items:center;color:#cbb6ff;font-size:14px}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:20px 0 4px}
+.mhead h1{font-size:26px;font-weight:800}
+.watch{font-size:13.5px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 0}
+.tabs button{padding:12px 16px;font-weight:600;font-size:14.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--p);border-color:var(--p)}
+.tabs .cnt{background:#efecf4;color:var(--ink2);font-size:11.5px;padding:1px 7px;border-radius:99px;margin-left:6px}
+.tabpane{padding:22px 0}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:flex;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+.keys li svg{color:var(--p);flex:none;margin-top:2px}
+.takeaway{background:linear-gradient(135deg,#1a0f2e,#0b0a10);color:#fff;border-radius:14px;padding:20px 22px;margin-top:16px}
+.takeaway small{color:#cbb6ff;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:11.5px}
+.takeaway p{margin:6px 0 0;font-size:16px;font-weight:600}
+.outline{position:sticky;top:84px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.outline .sec-h{padding:16px 18px}
+.outline .sec-h h2{font-size:16px}
+.olist{overflow:auto}
+.oi{display:flex;gap:12px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.oi:hover{background:#faf8fd}
+.oi.cur{background:var(--p-soft)}
+.oi.cur .ot{color:var(--p)}
+.oi.locked{cursor:not-allowed;color:#9b95a7}
+.oi .num{width:28px;height:28px;font-size:12px}
+.ot{font-weight:600;line-height:1.3}
+.os{font-size:12px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+
+/* quiz */
+.quiz-card{margin-top:24px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.qbody{padding:8px 24px 22px}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.qq{font-weight:700;margin-bottom:10px;display:flex;gap:10px}
+.qq em{font-style:normal;color:var(--p)}
+.opt{display:flex;gap:12px;align-items:center;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer;font-size:14.5px;transition:.12s}
+.opt:hover{border-color:var(--p-line);background:#fcfaff}
+.opt input{accent-color:var(--p);width:17px;height:17px;margin:0}
+.opt.sel{border-color:var(--p);background:var(--p-soft)}
+.opt.ans{border-color:var(--green);background:var(--green-bg)}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.why{font-size:13.5px;margin-top:6px;padding:10px 14px;border-radius:10px;background:#f7f5fa;color:var(--ink2)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-top:1px solid var(--line);background:#fbfafd;border-radius:0 0 var(--r) var(--r)}
+.locked-box{display:flex;gap:16px;align-items:center;padding:24px}
+.locked-box .li{width:46px;height:46px;border-radius:12px;background:var(--p-soft);color:var(--p);display:grid;place-items:center;flex:none}
+.result{display:flex;gap:16px;align-items:center;padding:18px 24px;border-top:1px solid var(--line)}
+.result .big{font-size:30px;font-weight:800}
+
+/* discussion */
+.composer{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
+.composer textarea{flex:1;width:100%;display:block;min-height:84px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;outline:none;background:#fff}
+.composer textarea:focus{border-color:var(--p);box-shadow:0 0 0 4px var(--p-soft)}
+.cm{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.cm .av{width:36px;height:36px}
+.cm .cn{font-weight:700;font-size:14px}
+.cm .ct{color:var(--muted);font-size:12.5px;margin-left:8px;font-weight:500}
+.cm .cb{font-size:14.5px;margin-top:3px;white-space:pre-wrap;color:var(--ink2)}
+.cm .del{color:var(--muted);font-size:12.5px;margin-top:4px}
+.cm .del:hover{color:var(--red)}
+.admin-tag{background:var(--p-soft);color:var(--p);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px}
+
+/* complete / certificate */
+.cert{background:#fff;border:1px solid var(--line);border-radius:20px;padding:56px 60px;text-align:center;position:relative;overflow:hidden}
+.cert:before{content:"";position:absolute;inset:14px;border:2px solid var(--p-line);border-radius:12px;pointer-events:none}
+.cert svg.lg{width:54px;height:54px}
+.cert h1{font-size:34px;margin:18px 0 6px}
+.cert .nm{font-size:30px;font-weight:800;color:var(--p);margin:18px 0}
+.stars{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.stars button{font-size:30px;color:#d9d4e2;line-height:1}
+.stars button.on{color:#f5a623}
+
+/* admin */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;background:#fbfafd}
+tr:last-child td{border-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{padding:20px}
+.kpi b{font-size:30px;font-weight:800;display:block;margin-top:4px}
+.mini{display:flex;gap:3px}
+.mini i{width:10px;height:10px;border-radius:3px;background:#ebe7f1}
+.mini i.w{background:#d9c2ff} .mini i.p{background:var(--p)}
+
+#signin{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px}
+.si{max-width:460px;text-align:center;padding:44px 40px}
+.si svg.lg{width:56px;height:56px}
+.toast{position:fixed;bottom:24px;right:24px;transform:translateY(20px);background:#14111a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:50;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:none}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#eee 0,#f6f6f6 50%,#eee 100%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr}.ring{display:none}
+  .cols,.player-col{grid-template-columns:1fr}.outline{position:static;max-height:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .hero{padding:30px 24px}.hero h1{font-size:30px}
+  .lesson{grid-template-columns:36px 1fr auto}.lesson .thumb{display:none}
+  .nav{display:none}.brand small{display:none}#uname{display:none}
+  .sec-h .muted{display:none}.toast{left:16px;right:16px}
+}
+@media print{
+  .top,.no-print{display:none!important}
+  body{background:#fff}.wrap{padding:0}
+  .cert{border:0;box-shadow:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <div><h1><span class="brand">AVAIBE</span>Security Training</h1><div class="sub" id="who">Cyber security course for all staff</div></div>
-  <div><button id="signOutBtn" hidden>Sign out</button></div>
-</header>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 1092 1092"><g fill="#8000ff"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></g></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></symbol>
+</svg>
+<div class="top"><div class="top-in">
+  <a class="brand" href="#"><svg><use href="#logo"/></svg>avaibe <small>Academy</small></a>
+  <nav class="nav" id="nav" hidden>
+    <a href="#" data-v="home">My learning</a>
+    <a href="#progress" data-v="progress" class="adm" hidden>Team progress</a>
+    <a href="#feedback" data-v="feedback" class="adm" hidden>Comments &amp; feedback</a>
+  </nav>
+  <div class="user" id="user" hidden><div class="av" id="uav"></div><span id="uname"></span><button class="so" id="signOutBtn">Sign out</button></div>
+</div></div>
 
 <div id="signin" hidden>
-  <div class="card">
-    <h2>Sign in with your Avaibe Microsoft account</h2>
-    <p class="muted">Watch each short video, then pass its quiz. Your progress is saved automatically.</p>
-    <button class="primary" id="signInBtn">Sign in</button>
+  <div class="card si">
+    <svg class="lg"><use href="#logo"/></svg>
+    <h2 style="font-size:24px;margin:18px 0 8px">Avaibe Academy</h2>
+    <p class="muted" style="margin:0 0 24px">Sign in with your Avaibe Microsoft account to start the Cyber Security Essentials course. Your progress saves automatically.</p>
+    <button class="btn primary lg" id="signInBtn" style="width:100%">Sign in with Microsoft</button>
   </div>
 </div>
 
-<main id="app" hidden>
+<main class="wrap" id="app" hidden>
   <div id="msgs"></div>
-  <div class="tabs" id="tabs" hidden>
-    <button data-v="course" class="on">My course</button>
-    <button data-v="progress">Team progress</button>
-  </div>
-  <section id="v-course"></section>
+  <section id="v-home"></section>
   <section id="v-module" hidden></section>
+  <section id="v-complete" hidden></section>
   <section id="v-progress" hidden></section>
+  <section id="v-feedback" hidden></section>
 </main>
+<div class="toast" id="toast"></div>
 
 <script>
 const CONFIG = {
@@ -84,15 +274,26 @@ const CONFIG = {
   site: "avaibe1.sharepoint.com:/sites/SecurityTraining",
   library: "Course",
   list: "Training results",
+  commentsList: "Course comments",
+  feedbackList: "Course feedback",
   admins: ["abhilash@avaibe.com", "director@avaibe.com", "sujit@avaibe.com"],
-  notStaff: ["hr@avaibe.com"],          // mailboxes that are not people
-  watchedShare: 0.95                    // share of a video that must be watched
+  notStaff: ["hr@avaibe.com"],
+  watchedShare: 0.95,
+  dueDate: "2027-02-08",
+  courseName: "Cyber Security Essentials",
+  helpContact: "Abhilash"
 };
 const SCOPES = ["Sites.ReadWrite.All", "User.Read", "User.ReadBasic.All"];
 const GRAPH = "https://graph.microsoft.com/v1.0";
 const inIframe = window.self !== window.top;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = (n, cls = "ico") => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const pad2 = (n) => String(n).padStart(2, "0");
+const mmss = (s) => `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
+const initials = (n) => (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+const ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago"; if (s < 86400) return Math.floor(s / 3600) + " h ago"; if (s < 604800) return Math.floor(s / 86400) + " d ago"; return new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }); };
+function toast(t) { const el = $("toast"); el.innerHTML = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
 
 const msalLib = window.msal;
 const pca = new msalLib.PublicClientApplication({
@@ -122,114 +323,233 @@ async function api(path, opts = {}) {
   if (!res.ok) { let m = res.status + ""; try { const j = await res.json(); m += " – " + (j.error?.message || ""); } catch {} const e = new Error(m); e.status = res.status; throw e; }
   return res.status === 204 ? null : (opts.raw ? res : res.json());
 }
-function msg(html, cls = "err") { $("msgs").innerHTML = `<div class="${cls}">${html}</div>`; }
+function msg(html, cls = "a-err") { $("msgs").innerHTML = `<div class="alert ${cls}">${html}</div>`; }
 function clearMsg() { $("msgs").innerHTML = ""; }
 
 /* ===== STATE ===== */
-const S = { me: null, isAdmin: false, siteId: null, driveId: null, listId: null, course: null, items: [], videos: {} };
-
+const S = { me: null, isAdmin: false, siteId: null, driveId: null, listId: null, commentsId: null, feedbackId: null, course: null, items: [], comments: [], feedback: [], videos: {}, thumbs: {} };
+const FINAL = 13;
 function shuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 function mine() { return S.items.filter((i) => (i.Email || "").toLowerCase() === S.me.mail); }
 function watched(id, items = mine()) { return items.some((i) => i.Kind === "video" && +i.Module === id); }
 function passed(id, items = mine()) { return items.some((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && (i.Passed === true || i.Passed === "Yes")); }
 function attempts(id, items = mine()) { return items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id).length; }
 function best(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id); return a.length ? Math.max(...a.map((i) => +i.Score || 0)) : null; }
+function mods() { return S.course.modules; }
+function unlocked(id) { if (id === 1) return true; if (id === FINAL) return mods().every((m) => passed(m.id)); return passed(id - 1); }
+function currentId() { const m = mods().find((x) => !passed(x.id)); return m ? m.id : (passed(FINAL) ? null : FINAL); }
+function totalSecs() { return mods().reduce((a, m) => a + (m.seconds || m.minutes * 60), 0); }
+function pct() { const n = mods().length + 1; return Math.round(((mods().filter((m) => passed(m.id)).length + (passed(FINAL) ? 1 : 0)) / n) * 100); }
+function status(id) { return passed(id) ? "done" : !unlocked(id) ? "lock" : watched(id) ? "quiz" : "go"; }
+function modTitle(id) { return id === FINAL ? "Final check and pledge" : mods().find((m) => m.id === id).title; }
+function commentsFor(id) { return S.comments.filter((c) => +c.Module === id).sort((a, b) => new Date(b.Created) - new Date(a.Created)); }
 
 async function start() {
-  $("signin").hidden = true; $("app").hidden = false; $("signOutBtn").hidden = false;
-  msg("Loading your course…", "info");
+  $("signin").hidden = true; $("app").hidden = false;
+  $("v-home").innerHTML = `<div class="card pad"><div class="skel" style="width:40%"></div><div class="skel" style="width:70%;margin-top:14px"></div><div class="skel" style="width:55%;margin-top:14px"></div></div>`;
   try {
     const me = await api("/me?$select=displayName,mail,userPrincipalName");
     S.me = { name: me.displayName, mail: (me.mail || me.userPrincipalName).toLowerCase() };
     S.isAdmin = CONFIG.admins.includes(S.me.mail);
-    $("who").textContent = "Signed in as " + S.me.name;
+    $("user").hidden = false; $("uname").textContent = S.me.name; $("uav").textContent = initials(S.me.name);
+    $("nav").hidden = false; document.querySelectorAll(".adm").forEach((a) => a.hidden = !S.isAdmin);
     const site = await api(`/sites/${CONFIG.site}?$select=id`);
     S.siteId = site.id;
-    const [drives, lists] = await Promise.all([
-      api(`/sites/${S.siteId}/drives?$select=id,name`),
-      api(`/sites/${S.siteId}/lists?$select=id,displayName`)
-    ]);
+    const [drives, lists] = await Promise.all([api(`/sites/${S.siteId}/drives?$select=id,name`), api(`/sites/${S.siteId}/lists?$select=id,displayName`)]);
+    const L = (n) => lists.value.find((l) => l.displayName === n)?.id;
     S.driveId = drives.value.find((d) => d.name === CONFIG.library)?.id;
-    S.listId = lists.value.find((l) => l.displayName === CONFIG.list)?.id;
+    S.listId = L(CONFIG.list); S.commentsId = L(CONFIG.commentsList); S.feedbackId = L(CONFIG.feedbackList);
     if (!S.driveId || !S.listId) throw new Error("Course library or results list not found.");
-    const res = await api(`/drives/${S.driveId}/root:/course.json:/content`, { raw: true });
-    S.course = await res.json();
-    const vids = await api(`/drives/${S.driveId}/root:/videos:/children?$select=name`).catch(() => ({ value: [] }));
+    const [cj, vids, th] = await Promise.all([
+      api(`/drives/${S.driveId}/root:/course.json:/content`, { raw: true }).then((r) => r.json()),
+      api(`/drives/${S.driveId}/root:/videos:/children?$top=200`).catch(() => ({ value: [] })),
+      api(`/drives/${S.driveId}/root:/thumbs:/children?$top=200`).catch(() => ({ value: [] }))
+    ]);
+    S.course = cj;
     for (const v of vids.value) S.videos[v.name] = true;
-    await loadItems();
-    clearMsg();
-    $("tabs").hidden = !S.isAdmin;
-    route();
+    for (const t of th.value) S.thumbs[t.name] = t["@microsoft.graph.downloadUrl"];
+    await Promise.all([loadItems(), loadComments(), readList(S.feedbackId).then((f) => S.feedback = f).catch(() => {})]);
+    clearMsg(); route();
   } catch (e) {
-    if (e.status === 403 || e.status === 404) msg("The training isn't open to your account yet. Please ask Abhilash for access.");
+    $("v-home").innerHTML = "";
+    if (e.status === 403 || e.status === 404) msg(`The course isn't open to your account yet. Please ask ${CONFIG.helpContact} for access.`);
     else msg("Couldn't load the course: " + esc(e.message));
   }
 }
-async function loadItems() {
-  let url = `/sites/${S.siteId}/lists/${S.listId}/items?$expand=fields&$top=999`, out = [];
-  while (url) { const j = await api(url); out = out.concat(j.value.map((v) => v.fields)); url = j["@odata.nextLink"]; }
-  S.items = out;
+async function readList(id) {
+  if (!id) return [];
+  let url = `/sites/${S.siteId}/lists/${id}/items?$expand=fields&$top=999`, out = [];
+  while (url) { const j = await api(url); out = out.concat(j.value.map((v) => ({ ...v.fields, _id: v.id, Created: v.fields.Created || v.createdDateTime }))); url = j["@odata.nextLink"]; }
+  return out;
 }
-async function save(fields) {
-  const body = { fields: { Title: S.me.mail, Email: S.me.mail, StaffName: S.me.name, ...fields } };
-  const r = await api(`/sites/${S.siteId}/lists/${S.listId}/items`, { method: "POST", body: JSON.stringify(body) });
-  S.items.push(r.fields || body.fields);
+async function loadItems() { S.items = await readList(S.listId); }
+async function loadComments() { S.comments = await readList(S.commentsId).catch(() => []); }
+async function addItem(listId, fields) {
+  const r = await api(`/sites/${S.siteId}/lists/${listId}/items`, { method: "POST", body: JSON.stringify({ fields: { Title: S.me.mail, Email: S.me.mail, StaffName: S.me.name, ...fields } }) });
+  return { ...r.fields, _id: r.id, Created: r.fields?.Created || new Date().toISOString() };
 }
+async function save(fields) { S.items.push(await addItem(S.listId, fields)); }
 
 /* ===== ROUTING ===== */
 function route() {
   const h = location.hash.replace("#", "");
-  ["v-course", "v-module", "v-progress"].forEach((id) => $(id).hidden = true);
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === (h === "progress" ? "progress" : "course")));
+  ["v-home", "v-module", "v-complete", "v-progress", "v-feedback"].forEach((id) => $(id).hidden = true);
+  const tab = h === "progress" || h === "feedback" ? h : "home";
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.v === tab));
   if (h.startsWith("m")) { $("v-module").hidden = false; showModule(+h.slice(1)); }
+  else if (h === "complete") { $("v-complete").hidden = false; showComplete(); }
   else if (h === "progress" && S.isAdmin) { $("v-progress").hidden = false; showProgress(); }
-  else { $("v-course").hidden = false; showCourse(); }
+  else if (h === "feedback" && S.isAdmin) { $("v-feedback").hidden = false; showFeedback(); }
+  else { $("v-home").hidden = false; showHome(); }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", () => S.course && route());
-document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => location.hash = b.dataset.v === "progress" ? "progress" : "");
+function go(id) {
+  if (!unlocked(id)) { toast(`${ic("lock")} Finish ${id === FINAL ? "all 12 modules" : "Module " + (id - 1)} first to unlock this one.`); return; }
+  location.hash = "m" + id;
+}
 
-/* ===== COURSE OVERVIEW ===== */
-function showCourse() {
-  const mods = S.course.modules;
-  const done = mods.filter((m) => passed(m.id)).length;
-  const finalDone = passed(13);
-  const pct = Math.round(((done + (finalDone ? 1 : 0)) / (mods.length + 1)) * 100);
-  $("v-course").innerHTML = `
-    <div class="card">
-      <div class="row"><div><b>${finalDone ? "Course complete. Thank you!" : `${done} of ${mods.length} modules passed`}</b>
-      <div class="small muted">Watch each video, then pass its quiz (4 of 5 correct). Retakes are unlimited.</div></div>
-      <div style="min-width:220px"><div class="bar"><div style="width:${pct}%"></div></div><div class="small muted" style="text-align:right">${pct}%</div></div></div>
+/* ===== HOME ===== */
+function ring(p) {
+  const r = 92, c = 2 * Math.PI * r;
+  return `<div class="ring"><svg width="220" height="220"><circle cx="110" cy="110" r="${r}" stroke="rgba(255,255,255,.12)" stroke-width="14" fill="none"/>
+    <circle cx="110" cy="110" r="${r}" stroke="url(#rg)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}"/>
+    <defs><linearGradient id="rg"><stop offset="0" stop-color="#8000ff"/><stop offset="1" stop-color="#c98bff"/></linearGradient></defs></svg>
+    <div class="lbl"><b>${p}%</b><span>course complete</span></div></div>`;
+}
+function thumbHtml(id, w) {
+  const src = id === FINAL ? "" : S.thumbs[`module-${pad2(id)}.jpg`];
+  const st = status(id), m = id === FINAL ? null : mods().find((x) => x.id === id);
+  return `<div class="thumb">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<div class="lk" style="background:linear-gradient(135deg,#2a0f55,#0b0a10)">${st === "lock" ? "" : ic("award", "ico")}</div>`}
+    ${st === "lock" ? `<div class="lk">${ic("lock")}</div>` : ""}${m ? `<span class="dur">${mmss(m.seconds || m.minutes * 60)}</span>` : ""}</div>`;
+}
+function chipFor(id) {
+  const st = status(id);
+  if (st === "done") return `<span class="chip c-done">${ic("check")} Passed${id !== FINAL && best(id) != null ? " · " + best(id) + "/" + S.course.questionsPerQuiz : ""}</span>`;
+  if (st === "lock") return `<span class="chip c-lock">${ic("lock")} Locked</span>`;
+  if (st === "quiz") return `<span class="chip c-half">Quiz to do</span>`;
+  return id === currentId() ? `<span class="chip c-go">${ic("play")} Up next</span>` : `<span class="chip c-go">Start</span>`;
+}
+function showHome() {
+  const done = mods().filter((m) => passed(m.id)).length, cur = currentId(), p = pct();
+  const due = new Date(CONFIG.dueDate), daysLeft = Math.ceil((due - Date.now()) / 864e5);
+  const left = mods().filter((m) => !passed(m.id)).reduce((a, m) => a + (m.seconds || 60 * m.minutes), 0);
+  const cta = !cur ? `<a class="btn primary lg" href="#complete">${ic("award")} View certificate</a>`
+    : done === 0 && !watched(1) ? `<button class="btn primary lg" onclick="go(1)">${ic("play")} Start course</button>`
+    : `<button class="btn primary lg" onclick="go(${cur})">${ic("play")} Continue: ${cur === FINAL ? "Final check" : "Module " + cur}</button>`;
+  const nComments = S.comments.length;
+  $("v-home").innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="eyebrow">${ic("award")} Required training · All staff</span>
+      <h1>${esc(CONFIG.courseName)}</h1>
+      <p>Short, practical videos on how attackers target Avaibe and our clients, and exactly what to do about it. Watch each module, pass its quiz, and move on to the next.</p>
+      <div class="meta">
+        <span>${ic("video")} 12 modules · ${Math.round(totalSecs() / 60)} min of video</span>
+        <span>${ic("quiz")} Quiz after each module</span>
+        <span>${ic("cal")} Due ${due.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
+        <span>${ic("award")} Certificate on completion</span>
+      </div>
+      <div class="hero-actions">${cta}<span style="color:#b8aecb;font-size:14px">${cur ? `${done} of 12 modules passed` : "Course complete. Well done."}</span></div>
     </div>
-    <div class="grid">${mods.map((m) => {
-      const p = passed(m.id), w = watched(m.id), has = S.videos[`module-${String(m.id).padStart(2, "0")}.mp4`];
-      const pill = p ? '<span class="pill p-done">Passed</span>' : w ? '<span class="pill p-half">Quiz to do</span>' : has ? '<span class="pill p-todo">Not started</span>' : '<span class="pill p-lock">Video coming soon</span>';
-      return `<div class="mod" data-m="${m.id}"><div class="n">Module ${m.id} · ${m.minutes} min</div><div class="t">${esc(m.title)}</div>${pill}</div>`;
-    }).join("")}
-      <div class="mod" data-m="13"><div class="n">Final check · 10 questions</div><div class="t">Final check and pledge</div>
-      ${finalDone ? '<span class="pill p-done">Passed</span>' : done === mods.length ? '<span class="pill p-half">Ready</span>' : '<span class="pill p-lock">Unlocks after all 12</span>'}</div>
-    </div>`;
-  document.querySelectorAll(".mod").forEach((el) => el.onclick = () => location.hash = "m" + el.dataset.m);
+    ${ring(p)}
+  </div>
+  <div class="cols">
+    <div class="card">
+      <div class="sec-h"><h2>Course content</h2><span class="muted small">Modules unlock one by one</span></div>
+      ${[...mods().map((m) => m.id), FINAL].map((id) => {
+        const st = status(id), m = id === FINAL ? S.course.final : mods().find((x) => x.id === id), cc = commentsFor(id).length;
+        return `<div class="lesson ${st === "lock" ? "locked" : ""}" onclick="go(${id})">
+          <div class="num ${st === "done" ? "done" : st === "lock" ? "lock" : id === cur ? "cur" : ""}">${st === "done" ? ic("check") : st === "lock" ? ic("lock") : id === FINAL ? "★" : id}</div>
+          ${thumbHtml(id)}
+          <div><div class="lt">${id === FINAL ? "Final check and pledge" : esc(m.title)}</div>
+            <div class="ls">${id === FINAL ? `<span>10 questions</span><span>Unlocks after all 12 modules</span>` : `<span>Module ${id}</span><span>${ic("quiz", "ico")} 5-question quiz</span>${cc ? `<span>${cc} comment${cc > 1 ? "s" : ""}</span>` : ""}`}</div></div>
+          <div>${chipFor(id)}</div></div>`;
+      }).join("")}
+    </div>
+    <div style="display:grid;gap:20px">
+      <div class="card side-card">
+        <h3>Your progress</h3>
+        <div class="bar" style="margin-bottom:14px"><i style="width:${p}%"></i></div>
+        <div class="stat"><span class="muted">Modules passed</span><b>${done} / 12</b></div>
+        <div class="stat"><span class="muted">Final check</span><b>${passed(FINAL) ? "Passed" : "Not yet"}</b></div>
+        <div class="stat"><span class="muted">Video time left</span><b>${left ? Math.ceil(left / 60) + " min" : "None"}</b></div>
+        <div class="stat"><span class="muted">Deadline</span><b style="color:${daysLeft < 7 && cur ? "var(--red)" : "inherit"}">${daysLeft > 0 ? daysLeft + " days left" : "Due"}</b></div>
+      </div>
+      <div class="card side-card">
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li>Watch the module video to the end.</li>
+          <li>Pass the quiz: 4 of 5 correct. Retakes are unlimited.</li>
+          <li>The next module unlocks. Leave a comment if something wasn't clear.</li>
+          <li>Pass the final check and pledge to get your certificate.</li>
+        </ol>
+      </div>
+      <div class="card side-card">
+        <h3>Need help?</h3>
+        <p class="small muted" style="margin:0">If a video won't play or something looks wrong, message ${esc(CONFIG.helpContact)} in Teams. To report a real security problem, use <b>Report a security problem</b> in Teams straight away.</p>
+        ${nComments ? `<p class="small" style="margin:12px 0 0">${ic("chat")} ${nComments} comment${nComments > 1 ? "s" : ""} from the team so far</p>` : ""}
+      </div>
+    </div>
+  </div>`;
 }
 
 /* ===== MODULE ===== */
+function outlineHtml(cur) {
+  return `<div class="card outline">
+    <div class="sec-h"><h2>Course content</h2><span class="small muted">${pct()}%</span></div>
+    <div class="olist">${[...mods().map((m) => m.id), FINAL].map((id) => {
+      const st = status(id);
+      return `<div class="oi ${id === cur ? "cur" : ""} ${st === "lock" ? "locked" : ""}" onclick="go(${id})">
+        <div class="num ${st === "done" ? "done" : st === "lock" ? "lock" : id === cur ? "cur" : ""}">${st === "done" ? ic("check") : st === "lock" ? ic("lock") : id === FINAL ? "★" : id}</div>
+        <div style="flex:1;min-width:0"><div class="ot">${esc(modTitle(id))}</div>
+        <div class="os">${id === FINAL ? "10 questions" : mmss(mods()[id - 1].seconds || 60) + " · quiz"}</div></div></div>`;
+    }).join("")}</div></div>`;
+}
 async function showModule(id) {
   const v = $("v-module");
-  const isFinal = id === 13;
-  const m = isFinal ? S.course.final : S.course.modules.find((x) => x.id === id);
+  const isFinal = id === FINAL;
+  const m = isFinal ? S.course.final : mods().find((x) => x.id === id);
   if (!m) { location.hash = ""; return; }
-  if (isFinal && S.course.modules.some((x) => !passed(x.id))) {
-    v.innerHTML = `<button class="back" onclick="location.hash=''">← All modules</button><div class="card">The final check unlocks when all 12 module quizzes are passed.</div>`; return;
+  if (!unlocked(id)) { location.hash = ""; setTimeout(() => go(id), 50); return; }
+  const file = `module-${pad2(id)}`;
+  const prevOk = id > 1, nextId = id === 12 ? FINAL : id + 1;
+  v.innerHTML = `
+  <div class="crumb"><a href="#">My learning</a>${ic("right")}<a href="#">${esc(CONFIG.courseName)}</a>${ic("right")}<span>${isFinal ? "Final check" : "Module " + id}</span></div>
+  <div class="player-col">
+    <div>
+      ${isFinal ? `<div class="hero" style="grid-template-columns:1fr;padding:36px 40px"><div><span class="eyebrow">${ic("award")} Final step</span><h1 style="font-size:32px">Final check and pledge</h1><p style="margin:0">10 questions across the whole course, then the Avaibe security pledge. Pass mark 8 of 10.</p></div></div>`
+        : `<div class="stage" id="stage">${S.thumbs[file + ".jpg"] ? `<img src="${esc(S.thumbs[file + ".jpg"])}" style="width:100%;height:100%;object-fit:cover;opacity:.5">` : ""}<div class="ph">Loading video…</div></div>`}
+      ${isFinal ? "" : `<div class="mhead"><div><div class="small muted" style="font-weight:600">MODULE ${id} OF 12</div><h1>${esc(m.title)}</h1>
+        <div class="watch" id="watchNote">${watched(id) ? `${ic("check")} Watched. You can rewatch any time.` : `${ic("clock")} Watch to the end to unlock the quiz. Skipping ahead is off the first time.`}</div></div>
+        <div>${chipFor(id)}</div></div>`}
+      ${isFinal ? "" : `<div class="tabs" id="tabs">
+        <button data-t="overview" class="on">Overview</button>
+        <button data-t="discussion">Discussion<span class="cnt" id="ccount">${commentsFor(id).length}</span></button>
+      </div>
+      <div class="tabpane" id="tp-overview">
+        <ul class="keys">${(m.summary || []).map((s) => `<li>${ic("check")}<span>${esc(s)}</span></li>`).join("")}</ul>
+        ${m.takeaway ? `<div class="takeaway"><small>Key takeaway</small><p>${esc(m.takeaway)}</p></div>` : ""}
+      </div>
+      <div class="tabpane" id="tp-discussion" hidden></div>`}
+      <div class="card quiz-card" id="quiz"></div>
+      <div class="pn no-print" style="margin-top:20px">
+        ${prevOk ? `<button class="btn" onclick="go(${isFinal ? 12 : id - 1})">${ic("left")} Previous</button>` : "<span></span>"}
+        ${isFinal ? "" : `<button class="btn ${passed(id) ? "primary" : ""}" id="nextBtn" onclick="go(${nextId})" ${passed(id) ? "" : "disabled title='Pass this quiz to continue'"}>${nextId === FINAL ? "Final check" : "Next module"} ${ic(passed(id) ? "right" : "lock")}</button>`}
+      </div>
+    </div>
+    ${outlineHtml(id)}
+  </div>`;
+  if (!isFinal) {
+    document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => {
+      document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+      $("tp-overview").hidden = b.dataset.t !== "overview"; $("tp-discussion").hidden = b.dataset.t !== "discussion";
+      if (b.dataset.t === "discussion") drawDiscussion(id);
+    });
   }
-  const file = `module-${String(id).padStart(2, "0")}`;
-  v.innerHTML = `<button class="back" onclick="location.hash=''">← All modules</button>
-    <div class="card"><div class="small muted">${isFinal ? "Final check" : `Module ${id} of 12`}</div><h2 style="margin:4px 0 12px">${esc(m.title)}</h2>
-    ${isFinal ? "" : `<div id="player"><div class="muted">Loading video…</div></div>`}
-    <ul class="summary small">${(m.summary || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
-    <div class="card" id="quiz"></div>`;
-  if (isFinal || watched(id)) drawQuiz(m, id); else $("quiz").innerHTML = `<div class="muted">The quiz opens when you've watched the video.</div>`;
+  if (!isFinal && passed(id)) passedQuiz(m, id); else if (isFinal || watched(id)) drawQuiz(m, id); else lockedQuiz();
   if (isFinal) return;
-  if (!S.videos[file + ".mp4"]) { $("player").innerHTML = `<div class="info">This video is being finalised. Please check back soon.</div>`; return; }
+  if (!S.videos[file + ".mp4"]) { $("stage").innerHTML = `<div class="ph">This video is being finalised. Please check back soon.</div>`; return; }
   try {
     const it = await api(`/drives/${S.driveId}/root:/videos/${file}.mp4`);
     let track = "";
@@ -237,8 +557,7 @@ async function showModule(id) {
       const vt = await api(`/drives/${S.driveId}/root:/videos/${file}.vtt:/content`, { raw: true });
       track = `<track kind="captions" srclang="en" label="English" src="${URL.createObjectURL(new Blob([await vt.text()], { type: "text/vtt" }))}">`;
     } catch {}
-    $("player").innerHTML = `<video id="vid" controls controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" src="${esc(it["@microsoft.graph.downloadUrl"])}">${track}</video>
-      <div class="small muted" id="watchNote">${watched(id) ? "Watched. You can rewatch any time." : "Watch to the end to unlock the quiz. Skipping ahead isn't available the first time."}</div>`;
+    $("stage").innerHTML = `<video id="vid" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" poster="${esc(S.thumbs[file + ".jpg"] || "")}" src="${esc(it["@microsoft.graph.downloadUrl"])}">${track}</video>`;
     const vid = $("vid"); let maxT = 0, logged = watched(id);
     vid.addEventListener("timeupdate", () => { if (!vid.seeking && vid.currentTime > maxT) maxT = vid.currentTime; checkDone(); });
     vid.addEventListener("seeking", () => { if (!logged && vid.currentTime > maxT + 1.5) vid.currentTime = maxT; });
@@ -247,83 +566,213 @@ async function showModule(id) {
       if (logged) return;
       if (vid.ended || (vid.duration && maxT / vid.duration >= CONFIG.watchedShare)) {
         logged = true;
-        try { await save({ Module: id, Kind: "video" }); $("watchNote").textContent = "Watched. The quiz is open below."; drawQuiz(m, id); }
+        try { await save({ Module: id, Kind: "video" }); $("watchNote").innerHTML = `${ic("check")} Watched. Your quiz is open below.`; drawQuiz(m, id); toast(`${ic("check")} Video complete. Quiz unlocked.`); $("quiz").scrollIntoView({ behavior: "smooth", block: "start" }); }
         catch (e) { logged = false; msg("Couldn't save your progress: " + esc(e.message)); }
       }
     }
-  } catch (e) { $("player").innerHTML = `<div class="err">Couldn't load the video: ${esc(e.message)}</div>`; }
+  } catch (e) { $("stage").innerHTML = `<div class="ph">Couldn't load the video: ${esc(e.message)}</div>`; }
+}
+function passedQuiz(m, id) {
+  $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--green-bg);color:var(--green)">${ic("check")}</div><div style="flex:1"><b>Quiz passed · best ${best(id)}/${S.course.questionsPerQuiz}</b><div class="small muted">You can retake it any time for practice. Your best score is kept.</div></div><button class="btn" id="retake">Retake quiz</button></div>`;
+  $("retake").onclick = () => drawQuiz(m, id);
+}
+function lockedQuiz() {
+  $("quiz").innerHTML = `<div class="locked-box"><div class="li">${ic("lock")}</div><div><b>Module quiz</b><div class="small muted">5 questions · pass mark 4 of 5. Opens when you've watched the video.</div></div></div>`;
 }
 
 function drawQuiz(m, id) {
-  const isFinal = id === 13;
+  const isFinal = id === FINAL;
   const n = isFinal ? m.questions.length : S.course.questionsPerQuiz;
   const need = Math.ceil(n * S.course.passMark);
-  const qs = shuffle(m.questions).slice(0, n).map((q) => {
-    const order = shuffle(q.options.map((t, i) => ({ t, i })));
-    return { ...q, order };
+  const qs = shuffle(m.questions).slice(0, n).map((q) => ({ ...q, order: shuffle(q.options.map((t, i) => ({ t, i }))) }));
+  const prev = passed(id) ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz (best ${best(id)}/${n}). You can retake it for practice.</div>`
+    : attempts(id) ? `<div class="alert a-info" style="margin:16px 0 0">Attempt ${attempts(id) + 1}. Questions and answers are reshuffled each time.</div>` : "";
+  $("quiz").innerHTML = `
+    <div class="qhead"><div><h3 style="font-size:18px">${isFinal ? "Final check" : "Module quiz"}</h3><div class="small muted">${n} questions · pass mark ${need} of ${n} · unlimited retakes</div></div>
+      <span class="chip c-go">${ic("quiz")} ${n} questions</span></div>
+    <form id="qform"><div class="qbody">${prev}
+      ${qs.map((q, k) => `<div class="q" data-k="${k}"><div class="qq"><em>${k + 1}.</em><span>${esc(q.q)}</span></div>
+        ${q.order.map((o) => `<label class="opt" data-i="${o.i}"><input type="radio" name="q${k}" value="${o.i}" required><span>${esc(o.t)}</span></label>`).join("")}
+        <div class="why" hidden></div></div>`).join("")}
+      ${isFinal ? `<div class="q"><label class="opt" style="align-items:flex-start"><input type="checkbox" id="pledge" required style="margin-top:3px"><span><b>My pledge.</b> ${esc(S.course.final.pledge)}</span></label></div>` : ""}
+    </div>
+    <div class="qfoot"><span class="small muted" id="qprog">0 of ${n} answered</span><button class="btn primary" type="submit">Submit answers</button></div></form>`;
+  const form = $("qform");
+  form.addEventListener("change", (e) => {
+    if (e.target.type === "radio") e.target.closest(".q").querySelectorAll(".opt").forEach((l) => l.classList.toggle("sel", l.querySelector("input").checked));
+    $("qprog").textContent = `${form.querySelectorAll("input[type=radio]:checked").length} of ${n} answered`;
   });
-  const prev = passed(id) ? `<div class="ok">You've already passed this quiz (best ${best(id)}/${n}). You can take it again for practice.</div>` : attempts(id) ? `<div class="info">Attempt ${attempts(id) + 1}. Questions are reshuffled each time.</div>` : "";
-  $("quiz").innerHTML = `<h3 style="margin:0 0 4px">${isFinal ? "Final check" : "Quiz"}</h3><div class="small muted">${n} questions · pass mark ${need} of ${n}</div>${prev}
-    <form id="qform">${qs.map((q, k) => `<div class="q" data-k="${k}"><div><b>${k + 1}. ${esc(q.q)}</b></div>
-      ${q.order.map((o) => `<label data-i="${o.i}"><input type="radio" name="q${k}" value="${o.i}" required> <span>${esc(o.t)}</span></label>`).join("")}
-      <div class="why" hidden></div></div>`).join("")}
-    ${isFinal ? `<div class="q"><label><input type="checkbox" id="pledge" required> <span>${esc(S.course.final.pledge)}</span></label></div>` : ""}
-    <div class="row" style="margin-top:12px"><span class="small muted" id="qres"></span><button class="primary" type="submit">Submit answers</button></div></form>`;
-  $("qform").onsubmit = async (ev) => {
+  form.onsubmit = async (ev) => {
     ev.preventDefault();
-    const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     let score = 0;
     qs.forEach((q, k) => {
-      const box = ev.target.querySelector(`.q[data-k="${k}"]`);
-      const pick = +ev.target.querySelector(`input[name="q${k}"]:checked`).value;
+      const box = form.querySelector(`.q[data-k="${k}"]`);
+      const pick = +form.querySelector(`input[name="q${k}"]:checked`).value;
       const right = pick === q.answer; if (right) score++;
-      box.classList.toggle("right", right);
-      box.querySelectorAll("label").forEach((l) => { const i = +l.dataset.i; if (i === q.answer) l.classList.add("ans"); if (i === pick && !right) l.classList.add("wrong"); l.querySelector("input").disabled = true; });
-      if (!right) box.querySelector(`label[data-i="${q.answer}"]`).style.background = "var(--green-bg)";
-      const w = box.querySelector(".why"); w.hidden = false; w.textContent = (right ? "Correct. " : "Not quite. ") + q.why;
+      box.querySelectorAll(".opt").forEach((l) => { const i = +l.dataset.i; l.classList.remove("sel"); if (i === q.answer) l.classList.add("ans"); if (i === pick && !right) l.classList.add("wrong"); l.querySelector("input").disabled = true; });
+      const w = box.querySelector(".why"); w.hidden = false; w.innerHTML = `<b style="color:${right ? "var(--green)" : "var(--red)"}">${right ? "Correct." : "Not quite."}</b> ${esc(q.why)}`;
     });
     const ok = score >= need;
     try {
       await save({ Module: id, Kind: isFinal ? "final" : "quiz", Score: score, Total: n, Passed: ok, Attempt: attempts(id) + 1 });
-      $("qres").innerHTML = ok ? `<b style="color:var(--green)">Passed: ${score}/${n}.</b> Well done.` : `<b style="color:var(--red)">${score}/${n}.</b> You need ${need}. Review the answers above and try again.`;
-      btn.textContent = ok ? (isFinal ? "Back to course" : "Next module") : "Try again"; btn.disabled = false;
-      btn.type = "button";
-      btn.onclick = () => { if (!ok) drawQuiz(m, id); else location.hash = isFinal || id === 12 ? "" : "m" + (id + 1); };
+      const nextId = id === 12 ? FINAL : id + 1;
+      form.querySelector(".qfoot").outerHTML = `<div class="result" style="background:${ok ? "var(--green-bg)" : "var(--red-bg)"};border-radius:0 0 var(--r) var(--r)">
+        <div class="big" style="color:${ok ? "var(--green)" : "var(--red)"}">${score}/${n}</div>
+        <div style="flex:1"><b>${ok ? (isFinal ? "You've completed the course." : "Passed. Next module unlocked.") : `Not this time. You need ${need} of ${n}.`}</b>
+          <div class="small muted">${ok ? (isFinal ? "Your certificate is ready." : "Have a question about this module? Leave it in Discussion.") : "Read the explanations above, then try again. Questions are reshuffled."}</div></div>
+        ${ok ? (isFinal ? `<a class="btn primary" href="#complete">${ic("award")} Get certificate</a>` : `<button class="btn primary" onclick="go(${nextId})">${nextId === FINAL ? "Go to final check" : "Start Module " + nextId} ${ic("right")}</button>`)
+             : `<button class="btn" id="retry">Try again</button>`}</div>`;
+      if (!ok) $("retry").onclick = () => { drawQuiz(m, id); $("quiz").scrollIntoView({ behavior: "smooth" }); };
+      if (ok && !isFinal) { const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); nb.innerHTML = `${nextId === FINAL ? "Final check" : "Next module"} ${ic("right")}`; } toast(`${ic("check")} Module ${id} passed`); }
     } catch (e) { btn.disabled = false; msg("Couldn't save your result: " + esc(e.message)); }
   };
 }
 
+/* ===== DISCUSSION ===== */
+function drawDiscussion(id) {
+  const box = $("tp-discussion");
+  if (!S.commentsId) { box.innerHTML = `<div class="alert a-info">Discussion isn't switched on yet.</div>`; return; }
+  const list = commentsFor(id);
+  box.innerHTML = `
+    <div class="composer"><div class="av">${esc(initials(S.me.name))}</div>
+      <div style="flex:1"><textarea id="cmText" maxlength="2000" placeholder="Ask a question or share something useful about this module. Everyone taking the course can see comments."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="small muted">Please don't post passwords, client data or details of a live incident.</span>
+      <button class="btn primary" id="cmPost">Post comment</button></div></div></div>
+    <div id="cmList">${list.length ? list.map(cmHtml).join("") : `<div class="muted small" style="padding:18px 0;border-top:1px solid var(--line)">No comments yet. Be the first to ask or share.</div>`}</div>`;
+  $("cmPost").onclick = async () => {
+    const t = $("cmText").value.trim(); if (!t) return;
+    const b = $("cmPost"); b.disabled = true;
+    try { S.comments.push(await addItem(S.commentsId, { Module: id, Comment: t })); drawDiscussion(id); $("ccount").textContent = commentsFor(id).length; toast(`${ic("check")} Comment posted`); }
+    catch (e) { b.disabled = false; msg("Couldn't post your comment: " + esc(e.message)); }
+  };
+  box.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+    if (!confirmDel(b)) return;
+    try { await api(`/sites/${S.siteId}/lists/${S.commentsId}/items/${b.dataset.del}`, { method: "DELETE" }); S.comments = S.comments.filter((c) => c._id !== b.dataset.del); drawDiscussion(id); $("ccount").textContent = commentsFor(id).length; }
+    catch (e) { msg("Couldn't delete the comment: " + esc(e.message)); }
+  });
+}
+function confirmDel(b) { if (b.dataset.armed) return true; b.dataset.armed = 1; b.textContent = "Click again to delete"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Delete"; }, 3000); return false; }
+function cmHtml(c) {
+  const isMe = (c.Email || "").toLowerCase() === S.me.mail, adm = CONFIG.admins.includes((c.Email || "").toLowerCase());
+  return `<div class="cm"><div class="av">${esc(initials(c.StaffName))}</div><div style="flex:1">
+    <div><span class="cn">${esc(c.StaffName || c.Email)}</span>${adm ? `<span class="admin-tag">Course admin</span>` : ""}<span class="ct">${ago(c.Created)}</span></div>
+    <div class="cb">${esc(c.Comment)}</div>${isMe ? `<button class="del" data-del="${esc(c._id)}">Delete</button>` : ""}</div></div>`;
+}
+
+/* ===== COMPLETE / CERTIFICATE ===== */
+function showComplete() {
+  const v = $("v-complete");
+  if (!passed(FINAL)) { location.hash = ""; return; }
+  const fin = mine().filter((i) => i.Kind === "final" && (i.Passed === true || i.Passed === "Yes")).map((i) => i.Created).sort()[0];
+  v.innerHTML = `
+  <div class="crumb no-print"><a href="#">My learning</a>${ic("right")}<span>Certificate</span></div>
+  <div class="cert">
+    <svg class="lg"><use href="#logo"/></svg>
+    <div class="small muted" style="letter-spacing:2px;font-weight:700;margin-top:14px">AVAIBE ACADEMY</div>
+    <h1>Certificate of completion</h1>
+    <div class="muted">This certifies that</div>
+    <div class="nm">${esc(S.me.name)}</div>
+    <div class="muted">has completed all 12 modules and the final check of</div>
+    <div style="font-size:20px;font-weight:700;margin:8px 0 24px">${esc(CONFIG.courseName)}</div>
+    <div class="small muted">Completed ${fin ? new Date(fin).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : ""}</div>
+  </div>
+  <div class="no-print" style="display:flex;gap:12px;justify-content:center;margin:20px 0 28px">
+    <button class="btn primary" onclick="window.print()">${ic("dl")} Download / print</button><a class="btn" href="#">Back to course</a></div>
+  <div class="card pad no-print" id="fbBox" style="max-width:720px;margin:0 auto"></div>`;
+  drawFeedbackForm();
+}
+function drawFeedbackForm() {
+  const box = $("fbBox");
+  if (!S.feedbackId) { box.hidden = true; return; }
+  const mineFb = S.feedback.find((f) => (f.Email || "").toLowerCase() === S.me.mail);
+  if (S._fbSent || mineFb) { box.innerHTML = `<h3>Thanks for your feedback</h3><p class="muted small" style="margin:6px 0 0">It goes straight to the course team and helps us improve the next version.</p>`; return; }
+  let rating = 0;
+  box.innerHTML = `<h3>How was the course?</h3><p class="small muted" style="margin:4px 0 0">Your rating and comments go only to the course team.</p>
+    <div class="stars" id="stars">${[1, 2, 3, 4, 5].map((i) => `<button data-r="${i}" aria-label="${i} stars">★</button>`).join("")}</div>
+    <div class="composer" style="margin:0"><textarea id="fbText" maxlength="2000" placeholder="What was most useful? What was unclear or missing?"></textarea></div>
+    <div style="text-align:right;margin-top:12px"><button class="btn primary" id="fbSend" disabled>Send feedback</button></div>`;
+  box.querySelectorAll("#stars button").forEach((b) => b.onclick = () => { rating = +b.dataset.r; box.querySelectorAll("#stars button").forEach((x) => x.classList.toggle("on", +x.dataset.r <= rating)); $("fbSend").disabled = false; });
+  $("fbSend").onclick = async () => {
+    $("fbSend").disabled = true;
+    try { await addItem(S.feedbackId, { Rating: rating, Comment: $("fbText").value.trim() }); S._fbSent = true; drawFeedbackForm(); }
+    catch (e) { $("fbSend").disabled = false; msg("Couldn't send feedback: " + esc(e.message)); }
+  };
+}
+
 /* ===== TEAM PROGRESS (admins) ===== */
+async function staffList() {
+  const users = await api(`/users?$select=displayName,mail,userPrincipalName,accountEnabled&$top=999`);
+  return users.value.filter((u) => u.accountEnabled !== false).map((u) => ({ name: u.displayName, mail: (u.mail || u.userPrincipalName || "").toLowerCase() }))
+    .filter((u) => u.mail.endsWith("@avaibe.com") && !CONFIG.notStaff.includes(u.mail)).sort((a, b) => a.name.localeCompare(b.name));
+}
 async function showProgress() {
   const v = $("v-progress");
-  v.innerHTML = `<div class="muted">Loading team progress…</div>`;
+  v.innerHTML = `<div class="card pad"><div class="skel" style="width:30%"></div><div class="skel" style="width:80%;margin-top:14px"></div></div>`;
   try {
     await loadItems();
-    const users = await api(`/users?$select=displayName,mail,userPrincipalName&$top=999`);
-    const staff = users.value.map((u) => ({ name: u.displayName, mail: (u.mail || u.userPrincipalName || "").toLowerCase() }))
-      .filter((u) => u.mail.endsWith("@avaibe.com") && !CONFIG.notStaff.includes(u.mail)).sort((a, b) => a.name.localeCompare(b.name));
-    const N = S.course.modules.length;
+    const staff = await staffList(), N = mods().length;
     const rows = staff.map((u) => {
       const it = S.items.filter((i) => (i.Email || "").toLowerCase() === u.mail);
-      const vids = S.course.modules.filter((m) => watched(m.id, it)).length;
-      const quiz = S.course.modules.filter((m) => passed(m.id, it)).length;
-      const fin = passed(13, it);
-      const last = it.map((i) => i.Created || i.Modified).filter(Boolean).sort().pop();
-      return { ...u, vids, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length };
+      const quiz = mods().filter((m) => passed(m.id, it)).length, fin = passed(FINAL, it);
+      const last = it.map((i) => i.Created).filter(Boolean).sort().pop();
+      const scores = mods().map((m) => best(m.id, it)).filter((x) => x != null);
+      return { ...u, it, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length, avg: scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : null,
+        state: fin ? "Complete" : it.length ? "In progress" : "Not started" };
     });
-    const complete = rows.filter((r) => r.fin).length;
-    v.innerHTML = `<div class="card row"><div><b>${complete} of ${rows.length} staff have completed the course</b>
-      <div class="small muted">Only Avaibe admins see this page. Scores are visible to admins only.</div></div>
-      <button id="csvBtn">Download CSV</button></div>
-      <div class="tablewrap"><table><thead><tr><th>Name</th><th>Videos watched</th><th>Quizzes passed</th><th>Final</th><th>Quiz attempts</th><th>Last activity</th><th>Status</th></tr></thead>
-      <tbody>${rows.map((r) => `<tr><td>${esc(r.name)}<div class="small muted">${esc(r.mail)}</div></td><td>${r.vids}/${N}</td><td>${r.quiz}/${N}</td>
-      <td>${r.fin ? "✓" : "—"}</td><td>${r.tries}</td><td>${r.last ? new Date(r.last).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "—"}</td>
-      <td>${r.fin ? '<span class="pill p-done">Complete</span>' : r.vids ? '<span class="pill p-half">In progress</span>' : '<span class="pill p-todo">Not started</span>'}</td></tr>`).join("")}</tbody></table></div>`;
+    const complete = rows.filter((r) => r.fin).length, started = rows.filter((r) => r.it.length).length;
+    const avgPct = rows.length ? Math.round(rows.reduce((a, r) => a + (r.quiz + (r.fin ? 1 : 0)) / (N + 1), 0) / rows.length * 100) : 0;
+    const daysLeft = Math.ceil((new Date(CONFIG.dueDate) - Date.now()) / 864e5);
+    v.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:26px">Team progress</h1><div class="muted small">${esc(CONFIG.courseName)} · visible to course admins only</div></div>
+        <button class="btn" id="csvBtn">${ic("dl")} Download CSV</button></div>
+      <div class="kpis">
+        <div class="card kpi"><span class="muted small">Completed</span><b>${complete}<span class="muted" style="font-size:16px"> / ${rows.length}</span></b></div>
+        <div class="card kpi"><span class="muted small">Started</span><b>${started}</b></div>
+        <div class="card kpi"><span class="muted small">Average progress</span><b>${avgPct}%</b></div>
+        <div class="card kpi"><span class="muted small">Days to deadline</span><b>${daysLeft > 0 ? daysLeft : 0}</b></div>
+      </div>
+      <div class="card" style="overflow-x:auto"><table><thead><tr><th>Staff member</th><th>Modules</th><th>Progress</th><th>Final</th><th>Avg score</th><th>Attempts</th><th>Last active</th><th>Status</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:32px;height:32px;font-size:12px">${esc(initials(r.name))}</div><div><b>${esc(r.name)}</b><div class="small muted">${esc(r.mail)}</div></div></div></td>
+        <td><div class="mini">${mods().map((m) => `<i class="${passed(m.id, r.it) ? "p" : watched(m.id, r.it) ? "w" : ""}" title="Module ${m.id}"></i>`).join("")}</div></td>
+        <td>${r.quiz}/${N}</td><td>${r.fin ? `<span style="color:var(--green)">${ic("check")}</span>` : "—"}</td><td>${r.avg ?? "—"}</td><td>${r.tries}</td>
+        <td>${r.last ? ago(r.last) : "—"}</td>
+        <td><span class="chip ${r.fin ? "c-done" : r.it.length ? "c-half" : "c-lock"}">${r.state}</span></td></tr>`).join("")}</tbody></table></div>
+      <p class="small muted">Squares: dark purple = quiz passed, light = video watched, grey = not started.</p>`;
     $("csvBtn").onclick = () => {
-      const csv = ["Name,Email,Videos,Quizzes,Final,Attempts,LastActivity", ...rows.map((r) => [r.name, r.mail, r.vids, r.quiz, r.fin ? "Yes" : "No", r.tries, r.last || ""].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
+      const csv = ["Name,Email,ModulesPassed,Final,AvgScore,Attempts,LastActivity,Status", ...rows.map((r) => [r.name, r.mail, r.quiz, r.fin ? "Yes" : "No", r.avg ?? "", r.tries, r.last || "", r.state].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","))].join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "avaibe-security-training-progress.csv"; a.click();
     };
-  } catch (e) { v.innerHTML = `<div class="err">Couldn't load progress: ${esc(e.message)}</div>`; }
+  } catch (e) { v.innerHTML = `<div class="alert a-err">Couldn't load progress: ${esc(e.message)}</div>`; }
+}
+
+/* ===== COMMENTS & FEEDBACK (admins) ===== */
+async function showFeedback() {
+  const v = $("v-feedback");
+  v.innerHTML = `<div class="card pad"><div class="skel" style="width:30%"></div></div>`;
+  try {
+    const [, fb] = await Promise.all([loadComments(), readList(S.feedbackId).catch(() => [])]);
+    S.feedback = fb;
+    const avg = fb.length ? (fb.reduce((a, f) => a + (+f.Rating || 0), 0) / fb.length).toFixed(1) : "—";
+    const byMod = [...mods().map((m) => m.id)].map((id) => ({ id, list: commentsFor(id) })).filter((x) => x.list.length);
+    v.innerHTML = `
+      <div style="margin-bottom:18px"><h1 style="font-size:26px">Comments &amp; feedback</h1><div class="muted small">Module discussion is visible to all staff. Course feedback is visible to course admins only.</div></div>
+      <div class="kpis">
+        <div class="card kpi"><span class="muted small">Module comments</span><b>${S.comments.length}</b></div>
+        <div class="card kpi"><span class="muted small">Course ratings</span><b>${fb.length}</b></div>
+        <div class="card kpi"><span class="muted small">Average rating</span><b>${avg}${fb.length ? `<span style="color:#f5a623;font-size:22px"> ★</span>` : ""}</b></div>
+        <div class="card kpi"><span class="muted small">Modules with comments</span><b>${byMod.length}</b></div>
+      </div>
+      <div class="cols" style="margin-top:0">
+        <div class="card"><div class="sec-h"><h2>Module discussion</h2></div><div style="padding:6px 24px 20px">
+          ${byMod.length ? byMod.map((x) => `<div style="margin-top:14px"><a href="#m${x.id}" style="font-weight:700">Module ${x.id} · ${esc(modTitle(x.id))}</a>${x.list.map(cmHtml).join("")}</div>`).join("") : `<p class="muted small">No comments yet.</p>`}
+        </div></div>
+        <div class="card"><div class="sec-h"><h2>Course feedback</h2></div><div style="padding:6px 22px 20px">
+          ${fb.length ? fb.sort((a, b) => new Date(b.Created) - new Date(a.Created)).map((f) => `<div class="cm"><div class="av">${esc(initials(f.StaffName))}</div><div style="flex:1"><div><span class="cn">${esc(f.StaffName)}</span><span class="ct">${ago(f.Created)}</span></div>
+            <div style="color:#f5a623">${"★".repeat(+f.Rating || 0)}<span style="color:#ddd">${"★".repeat(5 - (+f.Rating || 0))}</span></div>${f.Comment ? `<div class="cb">${esc(f.Comment)}</div>` : ""}</div></div>`).join("") : `<p class="muted small">No ratings yet. Staff are asked for feedback after the final check.</p>`}
+        </div></div>
+      </div>`;
+  } catch (e) { v.innerHTML = `<div class="alert a-err">Couldn't load comments: ${esc(e.message)}</div>`; }
 }
 
 $("signInBtn").onclick = () => signIn().catch((e) => msg(esc(e.message)));
@@ -333,8 +782,8 @@ $("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirec
     await pca.initialize();
     const r = await pca.handleRedirectPromise();
     if (r?.account) pca.setActiveAccount(r.account);
-    if (pca.getAllAccounts().length) start(); else { $("signin").hidden = false; }
-  } catch (e) { $("signin").hidden = false; $("app").hidden = false; msg(esc(e.message)); }
+    if (pca.getAllAccounts().length) start(); else $("signin").hidden = false;
+  } catch (e) { $("signin").hidden = false; msg(esc(e.message)); }
 })();
 </script>
 </body>
