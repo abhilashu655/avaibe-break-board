@@ -334,7 +334,8 @@ function mine() { return S.items.filter((i) => (i.Email || "").toLowerCase() ===
 function watched(id, items = mine()) { return items.some((i) => i.Kind === "video" && +i.Module === id); }
 function passed(id, items = mine()) { return items.some((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && (i.Passed === true || i.Passed === "Yes")); }
 function attempts(id, items = mine()) { return items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id).length; }
-function best(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id); return a.length ? Math.max(...a.map((i) => +i.Score || 0)) : null; }
+function best(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && +i.Total); if (!a.length) return null; const b = a.reduce((x, y) => (+y.Score / +y.Total > +x.Score / +x.Total ? y : x)); return `${+b.Score}/${+b.Total}`; }
+function bestPct(id, items = mine()) { const a = items.filter((i) => (i.Kind === "quiz" || i.Kind === "final") && +i.Module === id && +i.Total); return a.length ? Math.max(...a.map((i) => +i.Score / +i.Total)) : null; }
 function mods() { return S.course.modules; }
 function unlocked(id) { if (id === 1) return true; if (id === FINAL) return mods().every((m) => passed(m.id)); return passed(id - 1); }
 function currentId() { const m = mods().find((x) => !passed(x.id)); return m ? m.id : (passed(FINAL) ? null : FINAL); }
@@ -427,7 +428,7 @@ function thumbHtml(id, w) {
 }
 function chipFor(id) {
   const st = status(id);
-  if (st === "done") return `<span class="chip c-done">${ic("check")} Passed${id !== FINAL && best(id) != null ? " · " + best(id) + "/" + qCount(id) : ""}</span>`;
+  if (st === "done") return `<span class="chip c-done">${ic("check")} Passed${id !== FINAL && best(id) != null ? " · " + best(id) : ""}</span>`;
   if (st === "lock") return `<span class="chip c-lock">${ic("lock")} Locked</span>`;
   if (st === "quiz") return `<span class="chip c-half">Quiz to do</span>`;
   return id === currentId() ? `<span class="chip c-go">${ic("play")} Up next</span>` : `<span class="chip c-go">Start</span>`;
@@ -575,7 +576,7 @@ async function showModule(id) {
   } catch (e) { $("stage").innerHTML = `<div class="ph">Couldn't load the video: ${esc(e.message)}</div>`; }
 }
 function passedQuiz(m, id) {
-  $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--green-bg);color:var(--green)">${ic("check")}</div><div style="flex:1"><b>Quiz passed · best ${best(id)}/${qCount(id)}</b><div class="small muted">You can retake it any time for practice. Your best score is kept.</div></div><button class="btn" id="retake">Retake quiz</button></div>`;
+  $("quiz").innerHTML = `<div class="locked-box"><div class="li" style="background:var(--green-bg);color:var(--green)">${ic("check")}</div><div style="flex:1"><b>Quiz passed · best ${best(id)}</b><div class="small muted">You can retake it any time for practice. Your best score is kept.</div></div><button class="btn" id="retake">Retake quiz</button></div>`;
   $("retake").onclick = () => drawQuiz(m, id);
 }
 function lockedQuiz() {
@@ -587,7 +588,7 @@ function drawQuiz(m, id) {
   const n = m.questions.length;
   const need = Math.ceil(n * S.course.passMark);
   const qs = shuffle(m.questions).map((q) => ({ ...q, order: shuffle(q.options.map((t, i) => ({ t, i }))) }));
-  const prev = passed(id) ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz (best ${best(id)}/${n}). You can retake it for practice.</div>`
+  const prev = passed(id) ? `<div class="alert a-ok" style="margin:16px 0 0">You've passed this quiz (best ${best(id)}). You can retake it for practice.</div>`
     : attempts(id) ? `<div class="alert a-info" style="margin:16px 0 0">Attempt ${attempts(id) + 1}. Questions and answers are reshuffled each time.</div>` : "";
   $("quiz").innerHTML = `
     <div class="qhead"><div><h3 style="font-size:18px">${isFinal ? "Final check" : "Module quiz"}</h3><div class="small muted">${n} questions · pass mark ${need} of ${n} · unlimited retakes</div></div>
@@ -718,8 +719,8 @@ async function showProgress() {
       const it = S.items.filter((i) => (i.Email || "").toLowerCase() === u.mail);
       const quiz = mods().filter((m) => passed(m.id, it)).length, fin = passed(FINAL, it);
       const last = it.map((i) => i.Created).filter(Boolean).sort().pop();
-      const scores = mods().map((m) => best(m.id, it)).filter((x) => x != null);
-      return { ...u, it, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length, avg: scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : null,
+      const scores = mods().map((m) => bestPct(m.id, it)).filter((x) => x != null);
+      return { ...u, it, quiz, fin, last, tries: it.filter((i) => i.Kind !== "video").length, avg: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length * 100) + "%" : null,
         state: fin ? "Complete" : it.length ? "In progress" : "Not started" };
     });
     const complete = rows.filter((r) => r.fin).length, started = rows.filter((r) => r.it.length).length;
