@@ -344,7 +344,8 @@ const DEF_GLOBAL = {
 };
 const DEF_COURSE_SETTINGS = {
   passMark: 0.75, secsPerQuestion: 45, finalSecsPerQuestion: 60, maxFocusLoss: 2, cooldownSec: 45,
-  fastSecs: 6, watchedShare: 0.95, sequential: true, attentionCheck: true, discussion: true, fullscreen: true
+  fastSecs: 6, watchedShare: 0.95, sequential: true, attentionCheck: true, discussion: true, fullscreen: true,
+  reviewOnFail: true, revealOnFail: true
 };
 const SCOPES = ["Sites.ReadWrite.All", "User.Read", "User.ReadBasic.All"];
 const GRAPH = "https://graph.microsoft.com/v1.0";
@@ -702,7 +703,7 @@ function showCourse(C) {
         <h3>How it works</h3>
         <ol class="steps">
           <li>Watch the module video to the end.</li>
-          <li>Take the timed quiz on your own, without AI or help (${Math.round(C.settings.passMark * 100)}% to pass). Answers are shown once you pass.</li>
+          <li>Take the timed quiz on your own, without AI or help (${Math.round(C.settings.passMark * 100)}% to pass). ${C.settings.reviewOnFail ? "If you don't pass, you'll see what you got wrong and why." : "Answers are shown once you pass."}</li>
           <li>${C.settings.sequential ? "The next module unlocks." : "Move on to any other module."}${discussionOn(C) ? " Leave a comment if something wasn't clear." : ""}</li>
           ${finalOn(C) ? `<li>Pass the final check and pledge to get your certificate.</li>` : `<li>Pass every module to get your certificate.</li>`}
         </ol>
@@ -846,6 +847,7 @@ function drawQuiz(C, m, mid) {
         <li>${ic("lock")}<span>${st.fullscreen ? "The quiz opens fullscreen. " : ""}Copying, pasting and right-click are switched off.</span></li>
         <li>${ic("warn")}<span>Leaving the quiz (switching tab or app${st.fullscreen ? ", or exiting fullscreen" : ""}) ${st.maxFocusLoss > 1 ? `gives ${st.maxFocusLoss - 1} warning${st.maxFocusLoss > 2 ? "s" : ""}. After that, the attempt is void.` : "voids the attempt."}</span></li>
         <li>${ic("eye")}<span>Each attempt records its timing and any warnings. Course admins review them.</span></li>
+        ${st.reviewOnFail ? `<li>${ic("check")}<span>If you don't pass, you'll see which questions you got wrong and why.</span></li>` : ""}
       </ul>
       <label class="opt" style="align-items:flex-start;margin-top:14px"><input type="checkbox" id="honour" style="margin-top:3px"><span><b>I'll answer on my own,</b> without AI tools, search engines, notes or help from anyone else.</span></label>
       ${isFinal && C.final.pledge ? `<label class="opt" style="align-items:flex-start"><input type="checkbox" id="pledge" style="margin-top:3px"><span><b>My pledge.</b> ${esc(C.final.pledge)}</span></label>` : ""}
@@ -957,11 +959,22 @@ async function runQuiz(C, m, mid, n, need, per) {
       $("okv").onclick = again; return;
     }
     if (!ok) {
-      box.innerHTML = `<div class="result" style="border:0;background:var(--red-bg);border-radius:var(--r)">
+      const wrong = qs.map((q, k) => ({ q, k, pick: R.picks[k] })).filter((x) => x.pick !== x.q._c);
+      const review = st.reviewOnFail && wrong.length;
+      box.innerHTML = `<div class="result" style="border:0;background:var(--red-bg);border-radius:${review ? "var(--r) var(--r) 0 0" : "var(--r)"}">
         <div class="big" style="color:var(--red)">${score}/${n}</div>
-        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">Answers are only shown after you pass. Review the key points, then try again in ${st.cooldownSec} seconds.</div></div>
-        <button class="btn" id="retry">OK</button></div>`;
-      $("retry").onclick = again; return;
+        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">${review ? `You got ${wrong.length} wrong. Here's what went wrong. Read the explanations, then try again in ${st.cooldownSec} seconds.` : `Review the key points, then try again in ${st.cooldownSec} seconds.`}</div></div>
+        <button class="btn" id="retry">Try again</button></div>
+      ${review ? `<div class="qbody"><div class="small muted" style="font-weight:700;letter-spacing:.5px;padding-top:16px">QUESTIONS TO REVIEW</div>${wrong.map(({ q, pick }) => {
+        const pickTxt = pick === -1 ? null : q.options[pick];
+        return `<div class="q"><div class="qq"><span>${esc(q.q)}</span></div>
+          <div class="opt wrong" style="cursor:default">${ic("x")}<span><b>Your answer:</b> ${pickTxt ? esc(pickTxt) : "<i>No answer: time ran out</i>"}</span></div>
+          ${st.revealOnFail ? `<div class="opt ans" style="cursor:default">${ic("check")}<span><b>Correct answer:</b> ${esc(q.options[q._c])}</span></div>` : ""}
+          ${q.why ? `<div class="why"><b style="color:var(--red)">Why:</b> ${esc(q.why)}</div>` : ""}</div>`; }).join("")}
+        <div style="text-align:right;padding:16px 0 4px"><button class="btn primary" id="retry2">Try again</button></div></div>` : ""}`;
+      $("retry").onclick = again; if ($("retry2")) $("retry2").onclick = again;
+      if (review) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      return;
     }
     const doneCourse = courseDone(C);
     box.innerHTML = `
@@ -1258,6 +1271,8 @@ function adminCourse(C) {
           ${numIn("sLoss", "Tab switches allowed before void", st.maxFocusLoss - 1, 0, 10, 1, "warnings")}
           ${numIn("sFast", "Flag as 'very fast' under", st.fastSecs, 0, 60, 1, "seconds per question")}
           ${tog("sFs", "Fullscreen quizzes", st.fullscreen)}
+          ${tog("sRev", "After a fail, show wrong questions with explanations", st.reviewOnFail)}
+          ${tog("sRevA", "…and show the correct answer", st.revealOnFail, "Off: staff see the explanation but must work out the answer")}
         </div>
         <div class="card pad">
           <h2 style="font-size:19px;margin-bottom:10px">Learning rules</h2>
@@ -1289,7 +1304,7 @@ function adminCourse(C) {
     if ($("cDef") && $("cDef").checked) S.catalog.defaultCourse = C.id;
     Object.assign(C.settings, {
       passMark: Math.min(1, Math.max(0.5, n("sPass") / 100)), secsPerQuestion: n("sSecs"), finalSecsPerQuestion: n("sFSecs"), cooldownSec: n("sCool"),
-      maxFocusLoss: Math.max(1, n("sLoss") + 1), fastSecs: n("sFast"), fullscreen: $("sFs").checked, sequential: $("sSeq").checked,
+      maxFocusLoss: Math.max(1, n("sLoss") + 1), fastSecs: n("sFast"), fullscreen: $("sFs").checked, reviewOnFail: $("sRev").checked, revealOnFail: $("sRevA").checked, sequential: $("sSeq").checked,
       attentionCheck: $("sAtt").checked, watchedShare: Math.min(1, Math.max(0.5, n("sWatch") / 100)), discussion: $("sDisc").checked
     });
     $("cSave").disabled = true; await persist("Course saved");
