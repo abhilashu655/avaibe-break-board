@@ -857,7 +857,7 @@ async function showModule(C, mid) {
     let track = "";
     if (vttUrl) { try { const t = await (await fetch(vttUrl)).text(); track = `<track kind="captions" srclang="en" label="English" src="${URL.createObjectURL(new Blob([t], { type: "text/vtt" }))}">`; } catch {} }
     $("stage").innerHTML = `<video id="vid" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture preload="metadata" poster="${esc(poster)}" src="${esc(src)}">${track}</video>`;
-    const vid = $("vid"); let maxT = 0, lastT = 0, logged = watched(C, mid), cp = null, cpOpen = false;
+    const vid = $("vid"); let maxT = 0, lastT = 0, logged = watched(C, mid), cp = null, cpOpen = false, doneShown = false;
     vid.addEventListener("loadedmetadata", () => { if (!logged && vid.duration && C.settings.attentionCheck) cp = vid.duration * (0.3 + Math.random() * 0.45); });
     const onHide = () => { if (document.hidden && !vid.paused) { vid.pause(); if (!logged) toast(`${ic("clock")} Video paused: it only counts while this tab is open.`); } };
     document.addEventListener("visibilitychange", onHide);
@@ -878,10 +878,12 @@ async function showModule(C, mid) {
       checkDone();
     });
     vid.addEventListener("ended", checkDone);
+    vid.addEventListener("ended", () => { if (logged && !doneShown) { doneShown = true; videoComplete(C, m, mid); } });
+    vid.addEventListener("play", () => { if (vid.currentTime < 1) doneShown = false; });
     async function checkDone() {
       if (logged) return;
       if (vid.ended || (vid.duration && maxT / vid.duration >= C.settings.watchedShare)) {
-        logged = true;
+        logged = true; doneShown = true;
         try { await save(C, { Module: mid, Kind: "video" }); $("watchNote").innerHTML = `${ic("check")} Watched. Your quiz is open below.`; if (m.questions.length) drawQuiz(C, m, mid); else await autoPass(C, mid); videoComplete(C, m, mid); }
         catch (e) { logged = false; msg("Couldn't save your progress: " + esc(e.message)); }
       }
@@ -1114,17 +1116,21 @@ function renderResults(box, o) {
 function videoComplete(C, m, mid) {
   const stage = $("stage"); if (!stage) return;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  const hasQuiz = m.questions.length > 0;
+  const hasQuiz = m.questions.length > 0, already = passed(C, mid);
   const idx = mIndex(C, mid), nextId = C.modules[idx + 1]?.id ?? (finalOn(C) ? "final" : null);
+  const auto = hasQuiz && !already;
   const ov = document.createElement("div"); ov.className = "vdone";
   ov.innerHTML = `<div class="vd-burst">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * (360 / 14)}deg;--d:${60 + (i % 3) * 22}px"></i>`).join("")}</div>
     <div class="vd-card">
       <svg class="vd-check" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg>
       <h3>Video complete</h3>
-      <p>${hasQuiz ? `Your quiz is ready. Taking you there in <b id="vdN">4</b>…` : "Nice work. This module has no quiz."}</p>
-      ${hasQuiz ? `<div class="vd-bar"><i></i></div>` : ""}
+      <p>${auto ? `Your quiz is ready. Taking you there in <b id="vdN">4</b>…` : already ? "You've already passed this module's quiz." : "Nice work. This module has no quiz."}</p>
+      ${auto ? `<div class="vd-bar"><i></i></div>` : ""}
       <div class="vd-btns">
-        ${hasQuiz ? `<button class="btn primary" id="vdGo">${ic("quiz")} Start quiz now</button>` : nextId ? `<button class="btn primary" onclick="goStep('${C.id}','${nextId}')">Next module ${ic("right")}</button>` : ""}
+        ${auto ? `<button class="btn primary" id="vdGo">${ic("quiz")} Start quiz now</button>` : ""}
+        ${!auto && nextId ? `<button class="btn primary" onclick="goStep('${C.id}','${nextId}')">${nextId === "final" ? "Final check" : "Next module"} ${ic("right")}</button>` : ""}
+        ${!auto && !nextId && courseDone(C) ? `<a class="btn primary" href="#/c/${C.id}/certificate">${ic("award")} Certificate</a>` : ""}
+        ${already && hasQuiz ? `<button class="btn ghost" id="vdGo">${ic("quiz")} Retake quiz</button>` : ""}
         <button class="btn ghost" id="vdStay">${ic("refresh")} Rewatch</button>
       </div>
     </div>`;
@@ -1140,8 +1146,8 @@ function videoComplete(C, m, mid) {
     setTimeout(() => q.classList.remove("pulse"), 2600);
   };
   $("vdStay").onclick = () => { close(); const v = $("vid"); if (v) { v.currentTime = 0; } };
-  if (hasQuiz) {
-    $("vdGo").onclick = goQuiz;
+  if ($("vdGo")) $("vdGo").onclick = goQuiz;
+  if (auto) {
     timer = setInterval(() => { n--; const el = $("vdN"); if (el) el.textContent = n; if (n <= 0) goQuiz(); }, 1000);
   }
 }
