@@ -275,6 +275,79 @@ label.btn input[type=file]{display:none}
 .cmact button[data-del]:hover{color:var(--red)}
 .hiddencm{opacity:.6}
 .hiddencm .cb{text-decoration:line-through}
+/* ---- results / review ---- */
+.rv-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 26px;border-radius:var(--r) var(--r) 0 0;position:relative;overflow:hidden}
+.rv-head.ok{background:linear-gradient(135deg,#e9f8f0,#f4fbf7)}
+.rv-head.bad{background:linear-gradient(135deg,#fdeeed,#fff6f3)}
+.rv-head:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;opacity:.35}
+.rv-head.ok:after{background:radial-gradient(circle,#b9ecd0,transparent 70%)}
+.rv-head.bad:after{background:radial-gradient(circle,#ffd1cc,transparent 70%)}
+.rv-ring{position:relative;width:112px;height:112px;flex:none}
+.rv-ring svg{transform:rotate(-90deg)}
+.rv-ring circle{fill:none;stroke-width:10}
+.rv-ring .trk{stroke:rgba(0,0,0,.07)}
+.rv-ring .val{stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv-ring.ok .val{stroke:var(--green)} .rv-ring.bad .val{stroke:var(--red)}
+.rv-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.rv-num b{font-size:34px;font-weight:800}.rv-num span{font-size:13px;color:var(--muted);margin-top:4px}
+.rv-txt{position:relative;z-index:1;min-width:0}
+.rv-eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.rv-head.ok .rv-eyebrow{color:var(--green)} .rv-head.bad .rv-eyebrow{color:var(--red)}
+.rv-txt h3{font-size:21px;margin:4px 0 12px}
+.rv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.rc .ico{width:15px;height:15px}
+.rc.g{color:var(--green)}.rc.r{color:var(--red)}.rc.a{color:var(--amber)}.rc.n{color:var(--muted)}
+.rv-act{position:relative;z-index:1}
+.rv-body{padding:20px 24px 24px}
+.rv-tabs{display:inline-flex;background:#f3f1f7;border-radius:11px;padding:4px;gap:4px;margin-bottom:16px}
+.rv-tabs button{padding:8px 14px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.rv-tabs button span{background:rgba(0,0,0,.07);border-radius:99px;padding:1px 7px;margin-left:4px;font-size:12px}
+.rv-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,17,26,.1)}
+.rv-card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:14px;background:#fff;position:relative;animation:rvIn .45s cubic-bezier(.2,.8,.2,1) both}
+.rv-card.is-wrong{border-left:4px solid var(--red)} .rv-card.is-right{border-left:4px solid var(--green)}
+@keyframes rvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rv-card-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rv-qn{font-size:12px;font-weight:800;color:var(--muted);background:#f3f1f7;border-radius:7px;padding:3px 8px}
+.rv-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.rv-pill .ico{width:14px;height:14px}
+.rv-pill.g{background:var(--green-bg);color:var(--green)}.rv-pill.r{background:var(--red-bg);color:var(--red)}.rv-pill.a{background:var(--amber-bg);color:var(--amber)}
+.rv-q{font-weight:700;font-size:15.5px;line-height:1.45;margin-bottom:12px}
+.rv-ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv-ans{border-radius:11px;padding:11px 13px;border:1.5px solid}
+.rv-ans.r{background:#fff6f5;border-color:#f6c7c3}.rv-ans.g{background:#f2fbf6;border-color:#bfe6cf}.rv-ans.h{background:#f7f5fa;border-color:var(--line);border-style:dashed}
+.rv-lab{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}
+.rv-lab .ico{width:14px;height:14px}
+.rv-ans.r .rv-lab{color:var(--red)}.rv-ans.g .rv-lab{color:var(--green)}.rv-ans.h .rv-lab{color:var(--muted)}
+.rv-val{font-size:14.5px;color:var(--ink)}
+.rv-why{display:flex;gap:12px;margin-top:12px;padding:12px 14px;border-radius:11px;background:linear-gradient(135deg,#f6f0ff,#fbf8ff);border:1px solid var(--p-line)}
+.rv-bulb{font-size:20px;line-height:1}
+.rv-why b{font-size:13px;color:var(--p2)}.rv-why p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.rv-empty{display:flex;gap:10px;align-items:center;padding:18px;border-radius:12px;background:var(--green-bg);color:var(--green);font-weight:600}
+.rv-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+#quiz.pulse{animation:qPulse 1.2s ease-out 2}
+@keyframes qPulse{0%{box-shadow:0 0 0 0 rgba(128,0,255,.45)}100%{box-shadow:0 0 0 18px rgba(128,0,255,0)}}
+/* ---- video complete overlay ---- */
+.vdone{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(500px 300px at 50% 45%,rgba(128,0,255,.45),rgba(11,10,16,.92));opacity:0;transition:opacity .35s;backdrop-filter:blur(3px)}
+.vdone.in{opacity:1}.vdone.out{opacity:0}
+.vd-card{text-align:center;color:#fff;transform:scale(.92);transition:transform .45s cubic-bezier(.2,.9,.3,1.3);padding:20px;max-width:440px}
+.vdone.in .vd-card{transform:none}
+.vd-check{width:84px;height:84px;margin:0 auto 10px;display:block}
+.vd-check circle{fill:rgba(15,157,88,.15);stroke:#2bd47f;stroke-width:4;stroke-dasharray:214;stroke-dashoffset:214;animation:vdDraw .6s .15s ease-out forwards}
+.vd-check path{fill:none;stroke:#2bd47f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:vdDraw .4s .65s ease-out forwards}
+@keyframes vdDraw{to{stroke-dashoffset:0}}
+.vd-card h3{font-size:26px;margin:4px 0 6px}
+.vd-card p{color:#d9cff0;margin:0 0 16px}
+.vd-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 auto 18px;max-width:260px}
+.vd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8000ff,#c98bff);animation:vdFill 4s linear forwards}
+@keyframes vdFill{to{width:100%}}
+.vd-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.vd-burst{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}
+.vd-burst i{position:absolute;width:8px;height:8px;border-radius:50%;background:#c98bff;opacity:0;animation:vdBurst .9s .5s ease-out forwards;transform:rotate(var(--a)) translateX(0)}
+.vd-burst i:nth-child(3n){background:#2bd47f}.vd-burst i:nth-child(4n){background:#fff}
+@keyframes vdBurst{0%{opacity:1;transform:rotate(var(--a)) translateX(10px)}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d) + 60px))}}
+@media (max-width:700px){.rv-head{grid-template-columns:1fr;text-align:left}.rv-ans-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -295,6 +368,7 @@ label.btn input[type=file]{display:none}
   <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></g></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></g></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol>
@@ -808,7 +882,7 @@ async function showModule(C, mid) {
       if (logged) return;
       if (vid.ended || (vid.duration && maxT / vid.duration >= C.settings.watchedShare)) {
         logged = true;
-        try { await save(C, { Module: mid, Kind: "video" }); $("watchNote").innerHTML = `${ic("check")} Watched. Your quiz is open below.`; if (m.questions.length) drawQuiz(C, m, mid); toast(`${ic("check")} Video complete.${m.questions.length ? " Quiz unlocked." : ""}`); $("quiz").scrollIntoView({ behavior: "smooth", block: "start" }); if (!m.questions.length) await autoPass(C, mid); }
+        try { await save(C, { Module: mid, Kind: "video" }); $("watchNote").innerHTML = `${ic("check")} Watched. Your quiz is open below.`; if (m.questions.length) drawQuiz(C, m, mid); else await autoPass(C, mid); videoComplete(C, m, mid); }
         catch (e) { logged = false; msg("Couldn't save your progress: " + esc(e.message)); }
       }
     }
@@ -958,37 +1032,118 @@ async function runQuiz(C, m, mid, n, need, per) {
       box.innerHTML = `<div class="locked-box"><div class="li" style="background:var(--red-bg);color:var(--red)">${ic("x")}</div><div style="flex:1"><b>Attempt void</b><div class="small muted">${esc(why)} too many times, so this attempt doesn't count and has been recorded. You can try again in ${st.cooldownSec} seconds.</div></div><button class="btn" id="okv">OK</button></div>`;
       $("okv").onclick = again; return;
     }
-    if (!ok) {
-      const wrong = qs.map((q, k) => ({ q, k, pick: R.picks[k] })).filter((x) => x.pick !== x.q._c);
-      const review = st.reviewOnFail && wrong.length;
-      box.innerHTML = `<div class="result" style="border:0;background:var(--red-bg);border-radius:${review ? "var(--r) var(--r) 0 0" : "var(--r)"}">
-        <div class="big" style="color:var(--red)">${score}/${n}</div>
-        <div style="flex:1"><b>Not this time. You need ${need} of ${n}.</b><div class="small muted">${review ? `You got ${wrong.length} wrong. Here's what went wrong. Read the explanations, then try again in ${st.cooldownSec} seconds.` : `Review the key points, then try again in ${st.cooldownSec} seconds.`}</div></div>
-        <button class="btn" id="retry">Try again</button></div>
-      ${review ? `<div class="qbody"><div class="small muted" style="font-weight:700;letter-spacing:.5px;padding-top:16px">QUESTIONS TO REVIEW</div>${wrong.map(({ q, pick }) => {
-        const pickTxt = pick === -1 ? null : q.options[pick];
-        return `<div class="q"><div class="qq"><span>${esc(q.q)}</span></div>
-          <div class="opt wrong" style="cursor:default">${ic("x")}<span><b>Your answer:</b> ${pickTxt ? esc(pickTxt) : "<i>No answer: time ran out</i>"}</span></div>
-          ${st.revealOnFail ? `<div class="opt ans" style="cursor:default">${ic("check")}<span><b>Correct answer:</b> ${esc(q.options[q._c])}</span></div>` : ""}
-          ${q.why ? `<div class="why"><b style="color:var(--red)">Why:</b> ${esc(q.why)}</div>` : ""}</div>`; }).join("")}
-        <div style="text-align:right;padding:16px 0 4px"><button class="btn primary" id="retry2">Try again</button></div></div>` : ""}`;
-      $("retry").onclick = again; if ($("retry2")) $("retry2").onclick = again;
-      if (review) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-      return;
-    }
-    const doneCourse = courseDone(C);
-    box.innerHTML = `
-      <div class="result" style="border:0;background:var(--green-bg);border-radius:var(--r) var(--r) 0 0">
-        <div class="big" style="color:var(--green)">${score}/${n}</div>
-        <div style="flex:1"><b>${doneCourse ? "You've completed the course." : "Passed." + (nextId ? " Next step unlocked." : "")}</b><div class="small muted">Review the answers below.</div></div>
-        ${doneCourse ? `<a class="btn primary" href="#/c/${C.id}/certificate">${ic("award")} Get certificate</a>` : nextId ? `<button class="btn primary" onclick="goStep('${C.id}','${nextId}')">${nextId === "final" ? "Go to final check" : "Next module"} ${ic("right")}</button>` : ""}</div>
-      <div class="qbody">${qs.map((q, k) => { const right = R.picks[k] === q._c;
-        return `<div class="q"><div class="qq"><em>${k + 1}.</em><span>${esc(q.q)}</span></div>
-          ${q.order.map((o) => `<div class="opt ${o.i === q._c ? "ans" : o.i === R.picks[k] ? "wrong" : ""}" style="cursor:default">${o.i === q._c ? ic("check") : `<span style="width:18px"></span>`}<span>${esc(o.t)}</span></div>`).join("")}
-          ${q.why ? `<div class="why"><b style="color:${right ? "var(--green)" : "var(--red)"}">${right ? "Correct." : R.picks[k] === -1 ? "Time ran out." : "Not quite."}</b> ${esc(q.why)}</div>` : ""}</div>`; }).join("")}</div>`;
+    const doneCourse = ok && courseDone(C);
+    renderResults(box, { C, st, qs, picks: R.picks, score, n, need, ok, isFinal, nextId, doneCourse, again, dur });
+    if (!ok) return;
     if (!isFinal) { const nb = $("nextBtn"); if (nb) { nb.disabled = false; nb.classList.add("primary"); nb.innerHTML = `${nextId === "final" ? "Final check" : "Next module"} ${ic("right")}`; } toast(`${ic("check")} ${qLabel(C, mid)} passed`); }
   }
   show();
+}
+
+function scoreRing(score, n, ok) {
+  const r = 46, c = 2 * Math.PI * r, f = n ? score / n : 0;
+  return `<div class="rv-ring ${ok ? "ok" : "bad"}"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="${r}" class="trk"/><circle cx="56" cy="56" r="${r}" class="val" style="--c:${c};--to:${c * (1 - f)}" stroke-dasharray="${c}" stroke-dashoffset="${c}"/></svg>
+    <div class="rv-num"><b>${score}</b><span>/ ${n}</span></div></div>`;
+}
+function renderResults(box, o) {
+  const { C, st, qs, picks, score, n, need, ok, isFinal, nextId, doneCourse, again } = o;
+  const rows = qs.map((q, k) => ({ q, k, pick: picks[k], right: picks[k] === q._c, timeout: picks[k] === -1 }));
+  const wrong = rows.filter((r) => !r.right), timeouts = rows.filter((r) => r.timeout).length;
+  const showReview = ok || st.reviewOnFail;
+  const reveal = ok || st.revealOnFail;
+  let tab = ok ? (wrong.length ? "wrong" : "all") : "wrong";
+  const head = `
+    <div class="rv-head ${ok ? "ok" : "bad"}">
+      ${scoreRing(score, n, ok)}
+      <div class="rv-txt">
+        <div class="rv-eyebrow">${ok ? (isFinal ? "Final check passed" : "Quiz passed") : "Not passed yet"}</div>
+        <h3>${ok ? (doneCourse ? "You've completed the course 🎉" : "Nice work, you passed.") : `So close. You need ${need} of ${n} to pass.`}</h3>
+        <div class="rv-chips">
+          <span class="rc g">${ic("check")} ${score} correct</span>
+          ${wrong.length - timeouts ? `<span class="rc r">${ic("x")} ${wrong.length - timeouts} wrong</span>` : ""}
+          ${timeouts ? `<span class="rc a">${ic("clock")} ${timeouts} timed out</span>` : ""}
+          <span class="rc n">${ic("clock")} ${mmss(o.dur || 0)}</span>
+        </div>
+      </div>
+      <div class="rv-act">
+        ${ok ? (doneCourse ? `<a class="btn primary" href="#/c/${C.id}/certificate">${ic("award")} Get certificate</a>` : nextId ? `<button class="btn primary" onclick="goStep('${C.id}','${nextId}')">${nextId === "final" ? "Final check" : "Next module"} ${ic("right")}</button>` : "")
+             : `<button class="btn primary" id="retry" disabled>${ic("clock")} <span class="rt">Try again in ${mmss(st.cooldownSec)}</span></button>`}
+      </div>
+    </div>`;
+  const card = (r, i) => {
+    const q = r.q, pickTxt = r.timeout ? null : q.options[r.pick];
+    const status = r.right ? `<span class="rv-pill g">${ic("check")} Correct</span>` : r.timeout ? `<span class="rv-pill a">${ic("clock")} Time ran out</span>` : `<span class="rv-pill r">${ic("x")} Wrong</span>`;
+    return `<div class="rv-card ${r.right ? "is-right" : "is-wrong"}" style="animation-delay:${i * 70}ms">
+      <div class="rv-card-h"><span class="rv-qn">Q${r.k + 1}</span>${status}</div>
+      <div class="rv-q">${esc(q.q)}</div>
+      ${r.right ? `<div class="rv-ans one g"><div class="rv-lab">${ic("check")} Your answer</div><div class="rv-val">${esc(pickTxt)}</div></div>`
+        : `<div class="rv-ans-grid">
+            <div class="rv-ans r"><div class="rv-lab">${ic("x")} You answered</div><div class="rv-val">${pickTxt ? esc(pickTxt) : "<i>No answer before the timer ran out</i>"}</div></div>
+            ${reveal ? `<div class="rv-ans g"><div class="rv-lab">${ic("check")} Correct answer</div><div class="rv-val">${esc(q.options[q._c])}</div></div>`
+              : `<div class="rv-ans h"><div class="rv-lab">${ic("lock")} Correct answer hidden</div><div class="rv-val">Use the explanation below to work it out before you retry.</div></div>`}
+          </div>`}
+      ${q.why ? `<div class="rv-why"><div class="rv-bulb">💡</div><div><b>${r.right ? "Why this is right" : "Why it went wrong"}</b><p>${esc(q.why)}</p></div></div>` : ""}
+    </div>`;
+  };
+  const drawList = () => {
+    const list = tab === "wrong" ? wrong : rows;
+    $("rvList").innerHTML = list.length ? list.map(card).join("") : `<div class="rv-empty">${ic("check")} Nothing to review: every answer was correct.</div>`;
+    box.querySelectorAll(".rv-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
+  };
+  box.innerHTML = head + (showReview ? `
+    <div class="rv-body">
+      <div class="rv-tabs"><button data-t="wrong">${ok ? "Missed" : "Needs review"} <span>${wrong.length}</span></button><button data-t="all">All questions <span>${n}</span></button></div>
+      <div id="rvList"></div>
+      ${!ok ? `<div class="rv-foot"><span class="small muted">Questions and options are reshuffled on your next attempt.</span><button class="btn primary" id="retry2" disabled>${ic("clock")} <span class="rt">Try again in ${mmss(st.cooldownSec)}</span></button></div>` : ""}
+    </div>` : `<div class="rv-body"><p class="muted" style="margin:0">Review the key points above, then try again.</p></div>`);
+  if (showReview) { box.querySelectorAll(".rv-tabs button").forEach((b) => b.onclick = () => { tab = b.dataset.t; drawList(); }); drawList(); }
+  requestAnimationFrame(() => box.querySelectorAll(".rv-ring .val").forEach((el) => el.style.strokeDashoffset = el.style.getPropertyValue("--to")));
+  if (!ok) {
+    const until = Date.now() + st.cooldownSec * 1000;
+    const tick = () => {
+      const left = Math.ceil((until - Date.now()) / 1000), btns = [$("retry"), $("retry2")].filter(Boolean);
+      if (!btns.length) return;
+      if (left <= 0) { btns.forEach((b) => { b.disabled = false; b.innerHTML = `${ic("refresh")} Try again`; b.onclick = again; }); return; }
+      btns.forEach((b) => b.querySelector(".rt").textContent = `Try again in ${mmss(left)}`);
+      setTimeout(tick, 500);
+    };
+    tick();
+  }
+  setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+}
+function videoComplete(C, m, mid) {
+  const stage = $("stage"); if (!stage) return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  const hasQuiz = m.questions.length > 0;
+  const idx = mIndex(C, mid), nextId = C.modules[idx + 1]?.id ?? (finalOn(C) ? "final" : null);
+  const ov = document.createElement("div"); ov.className = "vdone";
+  ov.innerHTML = `<div class="vd-burst">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * (360 / 14)}deg;--d:${60 + (i % 3) * 22}px"></i>`).join("")}</div>
+    <div class="vd-card">
+      <svg class="vd-check" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg>
+      <h3>Video complete</h3>
+      <p>${hasQuiz ? `Your quiz is ready. Taking you there in <b id="vdN">4</b>…` : "Nice work. This module has no quiz."}</p>
+      ${hasQuiz ? `<div class="vd-bar"><i></i></div>` : ""}
+      <div class="vd-btns">
+        ${hasQuiz ? `<button class="btn primary" id="vdGo">${ic("quiz")} Start quiz now</button>` : nextId ? `<button class="btn primary" onclick="goStep('${C.id}','${nextId}')">Next module ${ic("right")}</button>` : ""}
+        <button class="btn ghost" id="vdStay">${ic("refresh")} Rewatch</button>
+      </div>
+    </div>`;
+  stage.appendChild(ov);
+  requestAnimationFrame(() => ov.classList.add("in"));
+  let n = 4, timer = null;
+  const close = () => { clearInterval(timer); ov.classList.remove("in"); ov.classList.add("out"); setTimeout(() => ov.remove(), 350); };
+  const goQuiz = () => {
+    close();
+    const q = $("quiz"); if (!q) return;
+    q.scrollIntoView({ behavior: "smooth", block: "start" });
+    q.classList.remove("pulse"); void q.offsetWidth; q.classList.add("pulse");
+    setTimeout(() => q.classList.remove("pulse"), 2600);
+  };
+  $("vdStay").onclick = () => { close(); const v = $("vid"); if (v) { v.currentTime = 0; } };
+  if (hasQuiz) {
+    $("vdGo").onclick = goQuiz;
+    timer = setInterval(() => { n--; const el = $("vdN"); if (el) el.textContent = n; if (n <= 0) goQuiz(); }, 1000);
+  }
 }
 
 /* ================= DISCUSSION ================= */
