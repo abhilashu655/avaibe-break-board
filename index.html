@@ -147,7 +147,8 @@
   .sc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s;overflow:hidden}
   .sc:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
   .sc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,#ddd)}
-  .sc.s-working{--sc:var(--green-2)} .sc.s-break{--sc:var(--amber-2)} .sc.s-over{--sc:var(--red-2)} .sc.s-late{--sc:var(--red-2)} .sc.s-notin{--sc:#cfc9d9} .sc.s-done{--sc:var(--blue-2)}
+  .s-working{--sc:var(--green-2)} .s-break{--sc:var(--amber-2)} .s-over{--sc:var(--red-2)} .s-late{--sc:var(--red-2)} .s-notin{--sc:#cfc9d9} .s-done{--sc:var(--blue-2)}
+  .tl-row .r b.bad{color:var(--red)}
   .sc.s-over,.sc.s-late{border-color:#f6cdc8;background:linear-gradient(180deg,#fff7f6,#fff 40%)}
   .sc-top{display:flex;align-items:center;gap:11px}
   .av{position:relative;width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:hsl(var(--h) 55% 32%);background:hsl(var(--h) 85% 93%)}
