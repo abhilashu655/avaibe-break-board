@@ -202,7 +202,7 @@ td.wrap{white-space:normal;max-width:340px;word-break:break-word}
         <div class="gsub" id="compare"></div>
       </div>
       <div class="tiles">
-        <div class="tile" style="--c:var(--p)"><div class="l">Points</div><div class="n" id="t-points">—</div><div class="d" id="t-points-d"></div></div>
+        <div class="tile" style="--c:var(--p)"><div class="l">Points</div><div class="n" id="t-points" style="font-size:24px;white-space:nowrap">—</div><div class="d" id="t-points-d"></div></div>
         <div class="tile warn" style="--c:var(--amber)"><div class="l">Open actions</div><div class="n" id="t-open">—</div><div class="d" id="t-open-d"></div></div>
         <div class="tile ok" style="--c:var(--green)"><div class="l">Controls done</div><div class="n" id="t-done">—</div><div class="d" id="t-done-d"></div></div>
         <div class="tile cy" style="--c:var(--cyan)"><div class="l">Active alerts</div><div class="n" id="alertCount">—</div><div class="d">last 30 days, not resolved</div></div>
@@ -215,7 +215,7 @@ td.wrap{white-space:normal;max-width:340px;word-break:break-word}
           <div class="big" id="tlevel">···</div>
           <div id="tbars"><i></i><i></i><i></i></div>
           <div class="small muted" id="tlevelNote">Analysing email activity…</div></div>
-        <div class="note" style="margin:12px 0 0">Based on phishing, malware, fake senders and dangerous clicks in the selected period.</div>
+        <div class="note" style="margin:12px 0 0">Shows how hard Avaibe is being targeted (incoming attack volume), not whether anything was breached. It turns red at once if a dangerous click gets through.</div>
       </div>
     </div>
   </section>
@@ -354,7 +354,7 @@ function setThreatLevel(phish, malware, clicks, fake) {
   const lv = clicks > 0 || pts >= 25 ? ["HIGH", "bad", 3] : pts >= 8 ? ["ELEVATED", "warn", 2] : ["LOW", "ok", 1];
   $("tlevel").textContent = lv[0]; $("tlevelBox").className = "panel tlevel " + lv[1];
   document.querySelectorAll("#tbars i").forEach((b, i) => b.classList.toggle("on", i < lv[2]));
-  $("tlevelNote").textContent = clicks > 0 ? `${clicks} dangerous link click${clicks > 1 ? "s" : ""} got through: check those users.` : `${phish + malware} phishing/malware and ${fake} fake-sender emails caught in ${RANGE} days.`;
+  $("tlevelNote").innerHTML = clicks > 0 ? `<b style="color:var(--red)">${clicks} dangerous link click${clicks > 1 ? "s" : ""} got through.</b> Check those users now.` : `${phish + malware} phishing/malware and ${fake} fake-sender emails aimed at Avaibe in ${RANGE} days. <b style="color:var(--green)">All stopped: no risky clicks got through.</b>`;
 }
 function drawFeed() {
   const ico = { Phishing: "🎣", Malware: "☣", "Fake sender": "🎭", Blocked: "⛔", Spam: "✉", Other: "•" };
