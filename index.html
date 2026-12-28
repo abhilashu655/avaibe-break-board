@@ -88,7 +88,7 @@
   .donut .mid b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
   .donut .mid span{font-size:11.5px;color:#b5adc6;margin-top:4px}
 
-  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
   .kpi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:transform .2s,background .2s,border-color .2s}
   .kpi:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
   .kpi.on{border-color:rgba(190,150,255,.65);background:rgba(128,0,255,.18)}
@@ -362,6 +362,49 @@
     header{padding:0 14px}.brand small{display:none}main{padding:18px 14px}}
   @media (max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.donut{margin:0 auto}.kpis{grid-template-columns:repeat(2,1fr)}.search{margin-left:0;width:100%}.search input,.search input:focus{width:100%}
     .updated{display:none}nav.tabs a{padding:8px 9px}}
+
+  /* ---------- leave ---------- */
+  .leave{color:#6b2fd6;background:#f1e9ff}
+  .pending{color:#9a5b00;background:#fff3dc}
+  .declined,.absent{color:var(--red);background:var(--red-bg)}
+  .emergency{color:#b3261e;background:#ffe8e3}
+  .s-leave{--sc:#a26bff} .s-pending{--sc:var(--amber-2)} .s-declined,.s-absent{--sc:var(--red-2)}
+  .sc.s-absent,.sc.s-declined{border-color:#f6cdc8;background:linear-gradient(180deg,#fff7f6,#fff 40%)}
+  .sc.s-leave{background:linear-gradient(180deg,#faf6ff,#fff 45%)}
+  .kpi.k-leave .ic{background:rgba(162,107,255,.22);color:#cdb2ff}
+  .lvbox{margin-top:14px;padding:12px 13px;border-radius:12px;background:#faf8fd;border:1px solid var(--line);display:flex;flex-direction:column;gap:7px;font-size:12.5px}
+  .lvbox.leave{background:#f7f1ff;border-color:#e6d8ff} .lvbox.pending{background:#fff9ec;border-color:#f5e2b8}
+  .lvbox.declined,.lvbox.absent{background:#fff5f4;border-color:#f6cdc8} .lvbox.emergency{background:#fff3f0;border-color:#f6cdc8}
+  .lvt b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:700}
+  .lvt b .pill{font-size:11px;padding:1px 8px}
+  .lvt span{display:block;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums}
+  .lvd{color:var(--muted)} .lvd b{color:var(--ink2)}
+  .lvn{color:var(--ink2);font-style:italic} .lvn i{font-style:normal;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:6px}
+  .lvbtn{align-self:flex-start;border:1px solid #d9c6ff;background:#fff;color:var(--p2);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:9px;cursor:pointer;transition:all .15s}
+  .lvbtn:hover{background:var(--p-soft)} .lvbtn.sm{padding:4px 10px;font-size:12px}
+  .lvwarn{margin-top:10px;font-size:12px;font-weight:600;color:#6b2fd6;background:#f4edff;border-radius:8px;padding:6px 9px}
+  .tiles.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lvpend{background:#fffaf0;border:1px solid #f5e2b8;border-radius:var(--r);padding:14px 16px;margin-bottom:18px}
+  .lvpend h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .lvp{display:grid;grid-template-columns:minmax(180px,240px) 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed #f0dcae;font-size:13px}
+  .lvp:first-of-type{border-top:none}
+  .lvtable td{white-space:nowrap;vertical-align:top;padding-top:11px;padding-bottom:11px}
+  .lvtable td .pill{margin-top:4px;font-size:11.5px}
+  .lvtable .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .lvtable td.dec{white-space:normal;min-width:200px;font-size:12.5px}
+  .lvtable td.notes{white-space:normal;min-width:200px;font-size:12.5px}
+  .lvtable td.notes span{display:block} .lvtable td.notes i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-right:4px}
+  .modal-bg{position:fixed;inset:0;background:rgba(24,16,40,.45);display:grid;place-items:center;z-index:100;animation:fade .15s}
+  .modal{background:#fff;border-radius:16px;padding:20px 22px;width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:12px}
+  .modal h3{margin:0;font-size:17px} .modal p{margin:0}
+  .modal label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+  .modal select,.modal input{font:inherit;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff}
+  .modal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modal .merr{background:var(--red-bg);color:var(--red);padding:9px 11px;border-radius:9px;font-size:12.5px}
+  .modal .mact{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+  .modal .ghost{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @media (max-width:900px){.tiles.five{grid-template-columns:repeat(2,minmax(0,1fr))}.lvp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -369,7 +412,7 @@
 <header>
   <div class="brandrow">
     <a class="brand" href="#live"><svg><use href="#logo"/></svg><h1>avaibe</h1><small>Attendance Board</small></a>
-    <nav class="tabs" id="tabs" hidden><a href="#live" id="tabLive">Live</a><a href="#analytics" id="tabAn">Analytics</a><a href="#hr" id="tabHr" hidden>HR corrections</a></nav>
+    <nav class="tabs" id="tabs" hidden><a href="#live" id="tabLive">Live</a><a href="#analytics" id="tabAn">Analytics</a><a href="#leave" id="tabLv">Leave</a><a href="#hr" id="tabHr" hidden>HR corrections</a></nav>
   </div>
   <div class="right">
     <span class="sub" id="sub" hidden></span>
@@ -383,6 +426,7 @@
 </main>
 <main id="an" hidden></main>
 <main id="hr" hidden></main>
+<main id="lv" hidden></main>
 
 <script>
 /* ===== CONFIG ===== */
@@ -523,7 +567,11 @@ async function loadData() {
   } catch (e) { console.warn("shifts", e); }
 
   // Team members via schedule owners/members: collect all user ids we know
-  const ids = new Set([...cards.map(c => c.userId), ...shifts.map(s => s.userId)].filter(Boolean));
+  try { await fetchLeave(token); LV.err = null; } catch (e) { LV.err = e.message; console.warn("leave", e); }
+  const lvItems = LV.reasons ? leaveItems() : [];
+  const todayK = dubaiDateKey(new Date());
+  const lvToday = lvItems.filter(it => leaveDays(it, addDays(todayK, -1), addDays(todayK, 1)).some(k => k === keyIn(new Date(), tzOf(it.uid))));
+  const ids = new Set([...cards.map(c => c.userId), ...shifts.map(s => s.userId), ...lvToday.map(it => it.uid)].filter(Boolean));
   const allIds = new Set([...ids, ...allCards.map(c => c.userId)].filter(Boolean));
   const missing = [...allIds].filter(id => !state.users[id]);
   for (let i = 0; i < missing.length; i += 15) {
@@ -569,8 +617,9 @@ async function loadData() {
       out: c.clockOutEvent?.dateTime ? new Date(c.clockOutEvent.dateTime) : null,
       breaks: (c.breaks || []).filter(b => b.start?.dateTime).map(b => ({ start: new Date(b.start.dateTime), end: b.end?.dateTime ? new Date(b.end.dateTime) : null }))
     }));
+    const leave = lvItems.length ? leaveOn(u.id, keyIn(new Date(), tzOf(u.id)), lvItems) : null;
     rows.push({
-      id: u.id, segs, name: info.displayName || info.mail || u.id.slice(0,8), tz: tzOf(u.id),
+      id: u.id, segs, leave, name: info.displayName || info.mail || u.id.slice(0,8), tz: tzOf(u.id),
       status, firstIn, clockOut, openBreak, closedBreakMs,
       breakCount: breaks.length, shiftStart, shiftEnd
     });
@@ -637,21 +686,29 @@ function auditCards(allCards, excluded) {
 const fmtDay = t => new Intl.DateTimeFormat("en-GB",{timeZone:CONFIG.timeZone,weekday:"short",day:"2-digit",month:"short"}).format(new Date(t));
 
 /* ===== RENDER (live board) ===== */
-const ORDER = { over:0, late:1, break:2, working:3, notin:4, done:5 };
+const ORDER = { over:0, late:1, absent:1.2, declined:1.4, break:2, working:3, pending:3.5, notin:4, leave:4.5, done:5 };
 function derive(r, now) {
   const breakTotal = r.closedBreakMs + (r.openBreak ? now - r.openBreak.start : 0);
   let status = r.status;
   if (status === "break" && breakTotal > CONFIG.breakLimitMin*60000) status = "over";
   if (status === "notin" && r.shiftStart && now - r.shiftStart > CONFIG.lateGraceMin*60000 && (!r.shiftEnd || now < r.shiftEnd)) status = "late";
+  if (status === "notin" || status === "late") {
+    const it = r.leave;
+    if (COVERS(it)) status = "leave";
+    else if (it && it.status === "pending") status = "pending";
+    else if (it && it.status === "declined" && (status === "late" || (r.shiftEnd && now > r.shiftEnd))) status = "declined";
+    else if (status === "notin" && r.shiftEnd && now > r.shiftEnd) status = "absent";
+  }
   const onClock = (r.segs || []).reduce((t, s) => t + (((s.out || (r.status === "done" ? s.in : now)) - s.in) || 0), 0);
   return { ...r, breakTotal, dstatus: status, current: r.openBreak ? now - r.openBreak.start : null, onClock,
            lateBy: status === "late" ? now - r.shiftStart : null };
 }
-const LABEL = { working:"Working", break:"On break", over:"Over break limit", late:"Late – not clocked in", notin:"Not clocked in", done:"Clocked out" };
-const SHORT = { working:"Working", break:"On break", over:"Over limit", late:"Late", notin:"Not in", done:"Clocked out" };
-const GROUPS = { all:null, working:["working"], break:["break","over"], attention:["over","late"], notin:["notin","late"], done:["done"] };
-const GROUP_LABEL = { all:"Everyone", working:"Working", break:"On break", attention:"Need attention", notin:"Not clocked in", done:"Clocked out" };
-const DOT = { working:"var(--green-2)", break:"var(--amber-2)", attention:"var(--red-2)", notin:"#cfc9d9", done:"var(--blue-2)" };
+const LABEL = { working:"Working", break:"On break", over:"Over break limit", late:"Late – not clocked in", notin:"Not clocked in", done:"Clocked out",
+  leave:"On leave", pending:"Leave pending – not in", declined:"Absent – leave declined", absent:"Absent – no leave applied" };
+const SHORT = { working:"Working", break:"On break", over:"Over limit", late:"Late", notin:"Not in", done:"Clocked out", leave:"On leave", pending:"Leave pending", declined:"Leave declined", absent:"Absent" };
+const GROUPS = { all:null, working:["working"], break:["break","over"], attention:["over","late","declined","absent"], notin:["notin","late"], leave:["leave","pending","declined","absent"], done:["done"] };
+const GROUP_LABEL = { all:"Everyone", working:"Working", break:"On break", attention:"Need attention", notin:"Not clocked in", leave:"Leave & absence", done:"Clocked out" };
+const DOT = { working:"var(--green-2)", break:"var(--amber-2)", attention:"var(--red-2)", notin:"#cfc9d9", leave:"#a26bff", done:"var(--blue-2)" };
 const live = { view: "cards", filter: "all", q: "", prev: null, counts: {}, donut: null, shell: false };
 try { live.view = localStorage.getItem("bb.view") || "cards"; } catch {}
 const initialsOf = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
@@ -666,7 +723,8 @@ const ICON = {
   break: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>',
   attention: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
   notin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  done: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>'
+  done: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>',
+  leave: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>'
 };
 
 /* time window for the timeline view: shared by all rows */
@@ -721,6 +779,14 @@ function bigOf(r) {
 }
 function cardHTML(r, i, now) {
   const b = bigOf(r), pctUsed = Math.min(100, r.breakTotal / LIM() * 100);
+  if (["leave", "pending", "declined", "absent"].includes(r.dstatus)) return `
+  <article class="sc s-${r.dstatus}" data-id="${r.id}" style="--i:${i}">
+    <div class="sc-top">${avatar(r)}
+      <div class="who"><b>${esc(r.name)}</b><span>${tzTag(r.tz).replace('class="tz"', 'class="tz" style="margin:0 4px 0 0"')}${r.shiftStart ? `Shift ${fmtTime(r.shiftStart, r.tz)}–${fmtTime(r.shiftEnd, r.tz)}` : "No shift today"}</span></div>
+      <span class="pill ${r.dstatus}">${SHORT[r.dstatus]}</span>
+    </div>
+    ${leaveCardBlock(r)}
+  </article>`;
   return `
   <article class="sc s-${r.dstatus}" data-id="${r.id}" style="--i:${i}">
     <div class="sc-top">${avatar(r)}
@@ -735,6 +801,7 @@ function cardHTML(r, i, now) {
       <div class="meter ${meterCls(r)}" data-tk="meter"><i style="width:${pctUsed}%"></i></div>
     </div>
     <div class="mtl" data-tk="track">${trackHTML(r, ownWindow(r, now), now)}</div>
+    ${COVERS(r.leave) ? `<div class="lvwarn">✈ Has approved ${esc(r.leave.type)} today but clocked in</div>` : ""}
     <div class="sc-foot"><span>In <b>${fmtTime(r.firstIn, r.tz)}</b></span><span>Breaks <b>${r.breakCount || 0}</b></span><span>Out <b>${r.dstatus === "done" ? fmtTime(r.clockOut, r.tz) : "—"}</b></span></div>
   </article>`;
 }
@@ -833,13 +900,13 @@ function render(enter = false) {
   document.getElementById("lvErr").innerHTML = state.error ? `<div class="err">${esc(state.error)}</div>` : "";
 
   /* hero */
-  const inNow = cnt.working + cnt.break, total = all.length;
+  const inNow = cnt.working + cnt.break, total = all.filter(r => r.dstatus !== "leave").length;
   const dayTxt = new Intl.DateTimeFormat("en-GB", { timeZone: CONFIG.timeZone, weekday: "long", day: "numeric", month: "long" }).format(now);
   const line = !total ? "No shifts or clock-ins yet today."
     : cnt.attention ? `${cnt.attention} ${cnt.attention > 1 ? "people need" : "person needs"} attention. ${cnt.working} working, ${cnt.break} on break.`
     : inNow ? `All good. ${cnt.working} working, ${cnt.break} on break, ${cnt.done} clocked out.`
     : `${cnt.done} clocked out, ${cnt.notin} not in yet.`;
-  const parts = [["working", cnt.working], ["break", cnt.break], ["notin", cnt.notin], ["done", cnt.done]];
+  const parts = [["working", cnt.working], ["break", cnt.break], ["notin", cnt.notin], ["leave", cnt.leave], ["done", cnt.done]];
   const C = 2 * Math.PI * 62;
   const hero = document.getElementById("lvHero");
   hero.innerHTML = `
@@ -855,7 +922,7 @@ function render(enter = false) {
       <div class="mid"><b>${inNow}<span style="font-size:18px;color:#8f88a0;font-weight:700">/${total}</span></b><span>on shift now</span></div>
     </div>
     <div>
-      <div class="kpis">${["working", "break", "attention", "notin", "done"].map(g => `
+      <div class="kpis">${["working", "break", "attention", "notin", "leave", "done"].map(g => `
         <button class="kpi k-${g} ${live.filter === g ? "on" : ""} ${g === "attention" && cnt.attention ? "hot" : ""}" data-f="${g}">
           <span class="ic">${ICON[g]}</span><span class="n" data-n="${g}">${firstBuild ? 0 : (live.counts[g] ?? cnt[g])}</span><span class="l">${GROUP_LABEL[g]}</span></button>`).join("")}</div>
       <div class="legend-dots">${parts.map(([g, n]) => `<span><i style="background:${DOT[g]}"></i>${GROUP_LABEL[g]} ${n}</span>`).join("")}</div>
@@ -863,7 +930,7 @@ function render(enter = false) {
   hero.querySelectorAll(".kpi").forEach(b => b.onclick = () => setFilter(b.dataset.f));
   /* donut: draw previous state, then animate to the new one */
   const arcs = vals => { let off = 0; const tot = Math.max(1, vals.reduce((a, b) => a + b, 0)); return vals.map(v => { const len = v / tot * C, gap = v ? 2.5 : 0; const r = [Math.max(0, len - gap), C - Math.max(0, len - gap), -off]; off += len; return r; }); };
-  const newVals = parts.map(p => p[1]), oldVals = live.donut || [0, 0, 0, 0];
+  const newVals = parts.map(p => p[1]), oldVals = live.donut || [0, 0, 0, 0, 0];
   const circles = [...hero.querySelectorAll("circle[data-g]")];
   const setArcs = vals => arcs(vals).forEach(([a, b, o], i) => { circles[i].style.strokeDasharray = `${a} ${b}`; circles[i].style.strokeDashoffset = o; });
   circles.forEach(c => c.style.transition = "none"); setArcs(oldVals);
@@ -874,10 +941,10 @@ function render(enter = false) {
   live.counts = { ...cnt };
 
   /* attention strip */
-  const att = all.filter(r => r.dstatus === "over" || r.dstatus === "late");
+  const att = all.filter(r => ["over", "late", "absent", "declined"].includes(r.dstatus));
   document.getElementById("lvAttn").innerHTML = att.length ? `
     <div class="attn"><span class="t"><span class="bell">!</span>Needs attention</span>
-      ${att.map(r => `<button class="achip s-${r.dstatus}" data-q="${esc(r.name)}">${avatar(r, "width:24px;height:24px;font-size:10px")}<b>${esc(r.name)}</b><em data-att="${r.id}">${r.dstatus === "over" ? "over by " + mins(r.breakTotal - LIM()) + " min" : "late " + mins(r.lateBy) + " min"}</em></button>`).join("")}
+      ${att.map(r => `<button class="achip s-${r.dstatus}" data-q="${esc(r.name)}">${avatar(r, "width:24px;height:24px;font-size:10px")}<b>${esc(r.name)}</b><em data-att="${r.id}">${r.dstatus === "over" ? "over by " + mins(r.breakTotal - LIM()) + " min" : r.dstatus === "late" ? "late " + mins(r.lateBy) + " min" : r.dstatus === "absent" ? "absent, no leave" : "absent, leave declined"}</em></button>`).join("")}
     </div>` : "";
   document.querySelectorAll("#lvAttn .achip").forEach(b => b.onclick = () => { live.filter = "attention"; render(true); });
 
@@ -921,7 +988,7 @@ function tick() {
     const el = document.querySelector(`#lvBoard [data-id="${r.id}"]`);
     const active = ["working", "break", "over", "late"].includes(r.dstatus);
     const att = document.querySelector(`[data-att="${r.id}"]`);
-    if (att) att.textContent = r.dstatus === "over" ? "over by " + mins(r.breakTotal - LIM()) + " min" : "late " + mins(r.lateBy) + " min";
+    if (att && (r.dstatus === "over" || r.dstatus === "late")) att.textContent = r.dstatus === "over" ? "over by " + mins(r.breakTotal - LIM()) + " min" : "late " + mins(r.lateBy) + " min";
     if (!el || !active) continue;
     const set = (k, v) => { const x = el.querySelector(`[data-tk="${k}"]`); if (x && x.textContent !== v) x.textContent = v; };
     set("big", bigOf(r).v);
@@ -1010,7 +1077,7 @@ async function loadAnalytics() {
   try {
     const token = await getToken();
     const from = keyToDate(an.from), to = keyToDate(addDays(an.to, 1));
-    const [cards, shifts] = await Promise.all([fetchCards(token, from, to), fetchShifts(token, from, to)]);
+    const [cards, shifts] = await Promise.all([fetchCards(token, from, to), fetchShifts(token, from, to), fetchLeave(token).catch(e => console.warn("leave", e))]);
     await ensureUsers(token, [...cards.map(c => c.userId), ...shifts.map(s => s.userId)]);
     an.data = computeAnalytics(cards, shifts, an.from, an.to);
   } catch (e) {
@@ -1034,10 +1101,11 @@ function computeAnalytics(cards, shifts, fromKey, toKey, nowMs = Date.now()) {
   }
   for (const c of cards) slot(c.userId, dubaiDateKey(new Date(ms(c.clockInEvent.dateTime)))).cards.push(c);
 
+  const lvAll = LV.reasons ? leaveItems() : [];
   const employees = [], dailyMap = Object.fromEntries(days.map(k => [k, { k, sched: 0, onTime: 0, late: 0, absent: 0, brk: [], extra: 0 }]));
   for (const uid of Object.keys(per)) {
     if (isExcluded(uid)) continue;
-    const e = { id: uid, name: nameOf(uid), tz: tzOf(uid), sched: 0, present: 0, extra: 0, absent: 0, late: 0, early: 0, noOut: 0, overBreak: 0,
+    const e = { id: uid, name: nameOf(uid), tz: tzOf(uid), sched: 0, present: 0, extra: 0, absent: 0, leave: 0, late: 0, early: 0, noOut: 0, overBreak: 0,
                 workedMs: 0, workedDays: 0, hoursDays: 0, brkMs: 0, inMins: [], irregular: 0, days: [] };
     for (const k of Object.keys(per[uid]).sort()) {
       if (!daySet.has(k)) continue;
@@ -1063,10 +1131,12 @@ function computeAnalytics(cards, shifts, fromKey, toKey, nowMs = Date.now()) {
       const late = !!(s && firstIn && firstIn > s.start + grace);
       const early = !!(s && lastOut && !open && lastOut < s.end - grace);
       const noOut = open && k < todayKey;
-      const absent = !!(s && !cs.length && (k < todayKey || nowMs > s.end));
+      const onLeave = !cs.length && LV.reasons ? COVERS(leaveOn(uid, k, lvAll)) : false;
+      const absent = !!(s && !cs.length && !onLeave && (k < todayKey || nowMs > s.end));
+      if (onLeave && s) e.leave++;
       const over = brk > limit;
       const irr = cs.length ? auditCards(cs, excludedSet).reduce((t, a) => t + a.issues.filter(i => i.by === "self").length, 0) : 0;
-      if (elapsed) e.sched++;
+      if (elapsed && !onLeave) e.sched++;
       if (s && cs.length) e.present++;
       if (!s && cs.length) e.extra++;
       if (absent) e.absent++;
@@ -1077,9 +1147,9 @@ function computeAnalytics(cards, shifts, fromKey, toKey, nowMs = Date.now()) {
       if (cs.length) { e.workedDays++; e.brkMs += brk; e.inMins.push(minOfDay(firstIn, e.tz)); }
       if (cs.length && complete) { e.hoursDays++; e.workedMs += worked; }
       e.irregular += irr;
-      e.days.push({ k, shift: s, firstIn, lastOut, open, worked: cs.length && complete ? worked : null, brk: cs.length ? brk : null, brkCount, late, early, noOut, absent, over, irr, isToday });
+      e.days.push({ k, shift: s, firstIn, lastOut, open, worked: cs.length && complete ? worked : null, brk: cs.length ? brk : null, brkCount, late, early, noOut, absent, over, irr, isToday, onLeave });
       const d = dailyMap[k];
-      if (elapsed) d.sched++;
+      if (elapsed && !onLeave) d.sched++;
       if (s && cs.length) (late ? d.late++ : d.onTime++);
       if (!s && cs.length) d.extra++;
       if (absent) d.absent++;
@@ -1118,7 +1188,7 @@ function renderAnalytics() {
   const d = an.data, t = d?.team;
   const rangeTxt = an.from && an.to ? `${fmtKey(an.from,{weekday:"short",day:"2-digit",month:"short"})} – ${fmtKey(an.to,{weekday:"short",day:"2-digit",month:"short"})} ${an.to.slice(0,4)}` : "";
   const cols = [
-    ["name","Staff"],["attendance","Attendance"],["punctuality","On time"],["late","Late"],["absent","Absent"],["avgIn","Avg clock-in (local)"],
+    ["name","Staff"],["attendance","Attendance"],["punctuality","On time"],["late","Late"],["absent","Absent"],["leave","On leave"],["avgIn","Avg clock-in (local)"],
     ["avgWorked","Avg on clock/day"],["avgBrk","Avg break/day"],["overBreak","Over-break days"],["early","Left early"],["noOut","No clock-out"],["irregular","Self-edits"]];
   let emps = d ? [...d.employees] : [];
   const sk = an.sort;
@@ -1145,7 +1215,7 @@ function renderAnalytics() {
       ${tileA("⌛", null, "Avg on clock / day", "", "", false, hrs(t.avgWorked))}
       ${tileA("☕", t.avgBrk==null?null:Math.min(100,Math.round(t.avgBrk/60000/CONFIG.breakLimitMin*100)), "Avg break / day", `limit ${CONFIG.breakLimitMin} min`, tone(t.avgBrk==null?null:t.avgBrk/60000, CONFIG.breakLimitMin*0.8, CONFIG.breakLimitMin, false), true, mn(t.avgBrk))}
       ${tileA("↘", null, "Late arrivals", "", t.late?"bad":"good", false, t.late)}
-      ${tileA("✕", null, "Absences", "scheduled, no clock-in", t.absent?"bad":"good", false, t.absent)}
+      ${tileA("✕", null, "Absences", "no clock-in, no leave", t.absent?"bad":"good", false, t.absent)}
       ${tileA("⚠", null, "Days over break limit", "", t.overBreak?"bad":"good", false, t.overBreak)}
       ${tileA("✎", null, "Self-edits by staff", "not via HR", t.irregular?"bad":"good", false, t.irregular)}
     </div>
@@ -1163,6 +1233,7 @@ function renderAnalytics() {
           <td class="num ${tone(e.punctuality,90,75)}">${pctTxt(e.punctuality)}</td>
           <td class="num ${e.late?"bad":""}">${e.late}</td>
           <td class="num ${e.absent?"bad":""}">${e.absent}</td>
+          <td class="num">${e.leave || '<span class="muted">—</span>'}</td>
           <td class="num">${hhmm(e.avgIn)}</td>
           <td class="num">${hrs(e.avgWorked)}</td>
           <td class="num ${tone(e.avgBrk==null?null:e.avgBrk/60000, CONFIG.breakLimitMin*0.8, CONFIG.breakLimitMin, false)}">${mn(e.avgBrk)}</td>
@@ -1170,7 +1241,7 @@ function renderAnalytics() {
           <td class="num ${e.early?"warnc":""}">${e.early}</td>
           <td class="num ${e.noOut?"warnc":""}">${e.noOut}</td>
           <td class="num ${e.irregular?"bad":""}">${e.irregular}</td>
-        </tr>`).join("") : `<tr><td colspan="12" class="muted">No shifts or clock-ins in this range.</td></tr>`}</tbody>
+        </tr>`).join("") : `<tr><td colspan="13" class="muted">No shifts or clock-ins in this range.</td></tr>`}</tbody>
     </table></div>
     ${sel ? `
     <div class="detail"><h2 class="sec">${avatar(sel)} ${esc(sel.name)} · day by day <span class="muted small" style="font-weight:500">times in ${TZ_LABEL[sel.tz]}</span> <button id="closeSel">Close</button></h2>
@@ -1186,11 +1257,11 @@ function renderAnalytics() {
           <td class="num">${x.brkCount || "—"}</td>
           <td class="num ${x.over?"bad":""}">${mn(x.brk)}</td>
           <td class="flags">${[
-            x.absent && '<span class="pill over">Absent</span>', x.late && '<span class="pill late">Late</span>',
+            x.absent && '<span class="pill over">Absent</span>', x.onLeave && '<span class="pill leave">On leave</span>', x.late && '<span class="pill late">Late</span>',
             x.early && '<span class="pill break">Left early</span>', x.over && '<span class="pill over">Over break</span>',
             x.noOut && '<span class="pill break">No clock-out</span>', x.irr && `<span class="pill over">${x.irr} self-edit${x.irr>1?"s":""}</span>`,
             !x.shift && x.firstIn && '<span class="pill done">Unscheduled day</span>',
-            x.isToday && x.shift && !x.firstIn && !x.absent && '<span class="pill notin">Not in yet</span>'
+            x.isToday && x.shift && !x.firstIn && !x.absent && !x.onLeave && '<span class="pill notin">Not in yet</span>'
           ].filter(Boolean).join("") || '<span class="muted">—</span>'}</td>
         </tr>`).join("")}</tbody>
     </table></div></div>` : ""}
@@ -1241,8 +1312,8 @@ function drawCharts(d) {
 
 function exportCsv() {
   const d = an.data; if (!d) return;
-  const head = ["Staff","Time zone","Scheduled days","Present","Attendance %","On time %","Late","Absent","Avg clock-in","Avg hours on clock/day","Avg break min/day","Over-break days","Left early","No clock-out","Self-edits"];
-  const rows = d.employees.map(e => [e.name, TZ_LABEL[e.tz] || e.tz, e.sched, e.present, e.attendance ?? "", e.punctuality ?? "", e.late, e.absent, hhmm(e.avgIn),
+  const head = ["Staff","Time zone","Scheduled days","Present","Attendance %","On time %","Late","Absent","On leave","Avg clock-in","Avg hours on clock/day","Avg break min/day","Over-break days","Left early","No clock-out","Self-edits"];
+  const rows = d.employees.map(e => [e.name, TZ_LABEL[e.tz] || e.tz, e.sched, e.present, e.attendance ?? "", e.punctuality ?? "", e.late, e.absent, e.leave || 0, hhmm(e.avgIn),
     e.avgWorked == null ? "" : (e.avgWorked/3600e3).toFixed(2), e.avgBrk == null ? "" : Math.round(e.avgBrk/60000), e.overBreak, e.early, e.noOut, e.irregular]);
   const csv = [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
@@ -1446,18 +1517,311 @@ function renderHR() {
 
 /* ===== VIEWS ===== */
 function showView() {
-  const v = location.hash === "#analytics" ? "analytics" : location.hash === "#hr" ? "hr" : "live";
+  const v = location.hash === "#analytics" ? "analytics" : location.hash === "#hr" ? "hr" : location.hash === "#leave" ? "leave" : "live";
   document.getElementById("app").hidden = v !== "live";
   document.getElementById("an").hidden = v !== "analytics";
   document.getElementById("hr").hidden = v !== "hr";
+  document.getElementById("lv").hidden = v !== "leave";
+  document.getElementById("tabLv").className = v === "leave" ? "on" : "";
   document.getElementById("tabLive").className = v === "live" ? "on" : "";
   document.getElementById("tabAn").className = v === "analytics" ? "on" : "";
   document.getElementById("tabHr").className = v === "hr" ? "on" : "";
   document.getElementById("tabHr").hidden = !isHR();
   if (v === "analytics" && !an.data && !an.loading) loadAnalytics();
   if (v === "hr") renderHR();
+  if (v === "leave" && !lvTab.data && !lvTab.loading) loadLeaveTab();
 }
 window.addEventListener("hashchange", () => started && showView());
+
+/* ===== LEAVE: Shifts time-off requests + time off, merged ===== */
+const LV = { reasons: null, req: [], off: [], at: 0, err: null };
+const LEAVE_EMERGENCY = "Emergency leave";
+const keyIn = (d, tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const dayStartIn = (k, tz) => ms(`${k}T00:00:00${TZ_OFFSET[tz] || "+04:00"}`);
+const reasonName = id => (LV.reasons || []).find(r => r.id === id)?.displayName || "Leave";
+const isEmergencyReason = id => /emergency/i.test(reasonName(id));
+
+async function fetchLeave(token, force = false) {
+  if (!force && LV.at && Date.now() - LV.at < 5 * 60e3) return;
+  const b = `/teams/${CONFIG.teamId}/schedule`;
+  const [reasons, req, off] = await Promise.all([
+    graphAll(`${b}/timeOffReasons`, token),
+    graphAll(`${b}/timeOffRequests`, token, 100).catch(e => { console.warn("timeOffRequests", e); return []; }),
+    graphAll(`${b}/timesOff`, token, 100).catch(e => { console.warn("timesOff", e); return []; })
+  ]);
+  LV.reasons = reasons; LV.req = req; LV.off = off; LV.at = Date.now();
+  await ensureUsers(token, [...req.flatMap(r => [r.senderUserId, r.managerUserId]), ...off.map(o => o.userId)]);
+}
+
+/* One list of leave items. Status: approved | pending | declined | emergency | recorded */
+function leaveItems() {
+  const items = [], used = new Set();
+  const near = (a, b) => Math.abs(ms(a) - ms(b)) < 60e3;
+  for (const r of LV.req) {
+    const uid = r.senderUserId; if (!uid || isExcluded(uid)) continue;
+    const st = r.state === "approved" ? (isEmergencyReason(r.timeOffReasonId) ? "emergency" : "approved") : r.state === "declined" ? "declined" : "pending";
+    const match = r.state === "approved" ? LV.off.find(o => o.userId === uid && o.sharedTimeOff && near(o.sharedTimeOff.startDateTime, r.startDateTime) && near(o.sharedTimeOff.endDateTime, r.endDateTime)) : null;
+    if (match) used.add(match.id);
+    items.push({
+      id: r.id, uid, start: ms(r.startDateTime), end: ms(r.endDateTime), reasonId: r.timeOffReasonId, type: reasonName(r.timeOffReasonId),
+      status: st, source: "request", appliedAt: ms(r.senderDateTime || r.createdDateTime), staffNote: r.senderMessage || "",
+      by: r.managerUserId || null, at: ms(r.managerActionDateTime), mgrNote: r.managerActionMessage || ""
+    });
+  }
+  for (const o of LV.off) {
+    if (used.has(o.id) || !o.userId || isExcluded(o.userId) || !o.sharedTimeOff) continue;
+    const s = o.sharedTimeOff;
+    items.push({
+      id: o.id, uid: o.userId, start: ms(s.startDateTime), end: ms(s.endDateTime), reasonId: s.timeOffReasonId, type: reasonName(s.timeOffReasonId),
+      status: isEmergencyReason(s.timeOffReasonId) ? "emergency" : "recorded", source: "shifts",
+      appliedAt: null, staffNote: "", by: null, at: ms(o.createdDateTime), mgrNote: ""
+    });
+  }
+  return items;
+}
+/* calendar days (in the person's time zone) an item covers, optionally clipped to [fromKey, toKey] */
+function leaveDays(it, fromKey, toKey) {
+  const tz = tzOf(it.uid), out = [];
+  let k = keyIn(new Date(it.start), tz);
+  for (let n = 0; n < 400; n++) {
+    const s = dayStartIn(k, tz), e = s + DAY;
+    if (s >= it.end) break;
+    if (Math.min(e, it.end) - Math.max(s, it.start) >= 2 * 3600e3 && (!fromKey || k >= fromKey) && (!toKey || k <= toKey)) out.push(k);
+    k = addDays(k, 1);
+  }
+  return out;
+}
+const RANK = { approved: 0, emergency: 0, recorded: 0, pending: 1, declined: 2 };
+function leaveOn(uid, k, items = leaveItems()) {
+  const hits = items.filter(it => it.uid === uid && leaveDays(it, k, k).length);
+  return hits.sort((a, b) => RANK[a.status] - RANK[b.status])[0] || null;
+}
+const COVERS = it => it && ["approved", "emergency", "recorded"].includes(it.status);
+const LV_LABEL = { approved: "Approved", pending: "Pending", declined: "Declined", emergency: "Emergency", recorded: "Recorded by manager", absent: "Absent – no leave" };
+const LV_PILL = { approved: "leave", pending: "pending", declined: "declined", emergency: "emergency", recorded: "leave", absent: "absent" };
+function rangeTxt(it) {
+  const tz = tzOf(it.uid), dur = it.end - it.start;
+  if (dur < 20 * 3600e3) return `${fmtKey(keyIn(new Date(it.start), tz), { weekday: "short", day: "2-digit", month: "short" })} · ${fmtTime(new Date(it.start), tz)}–${fmtTime(new Date(it.end), tz)}`;
+  const dd = leaveDays(it), a = dd[0] || keyIn(new Date(it.start), tz), b = dd[dd.length - 1] || keyIn(new Date(it.end - 1), tz);
+  const f = k => fmtKey(k, { weekday: "short", day: "2-digit", month: "short" });
+  return a === b ? f(a) : `${f(a)} – ${f(b)}`;
+}
+const daysTxt = it => { const dur = it.end - it.start; if (dur < 20 * 3600e3) return (dur / 3600e3).toFixed(1).replace(".0", "") + " h"; const n = leaveDays(it).length; return n + (n === 1 ? " day" : " days"); };
+const whenTxt = t => t ? `${fmtKey(dubaiDateKey(new Date(t)), { day: "2-digit", month: "short" })} ${fmtTime(new Date(t))}` : "";
+function decisionTxt(it) {
+  if (it.status === "pending") return `<span class="muted">Waiting for a manager</span>`;
+  if (it.source === "shifts") return `<span class="muted">${it.status === "emergency" ? "Recorded as emergency" : "Added in Shifts"}${it.at ? " · " + whenTxt(it.at) : ""}</span>`;
+  return `${it.status === "declined" ? "Declined" : "Approved"} by <b>${esc(it.by ? nameOf(it.by) : "a manager")}</b>${it.at ? ` <span class="muted">· ${whenTxt(it.at)}</span>` : ""}`;
+}
+
+/* compact block shown inside a live card */
+function leaveCardBlock(r) {
+  const it = r.leave;
+  if (r.dstatus === "absent") return `
+    <div class="lvbox absent"><div class="lvt"><b>No leave applied</b><span>Shift ended without a clock-in or a leave request.</span></div>
+      ${isHR() ? `<button class="lvbtn" data-rec="${r.id}">Record leave</button>` : ""}</div>`;
+  if (!it) return "";
+  const notes = [it.staffNote && `<div class="lvn"><i>Staff</i>“${esc(it.staffNote)}”</div>`, it.mgrNote && `<div class="lvn"><i>Manager</i>“${esc(it.mgrNote)}”</div>`].filter(Boolean).join("");
+  return `
+    <div class="lvbox ${LV_PILL[it.status]}">
+      <div class="lvt"><b>${esc(it.type)} <span class="pill ${LV_PILL[it.status]}">${LV_LABEL[it.status]}</span></b><span>${rangeTxt(it)} · ${daysTxt(it)}</span></div>
+      <div class="lvd">${it.appliedAt ? `Applied ${whenTxt(it.appliedAt)} · ` : ""}${decisionTxt(it)}</div>
+      ${notes}
+      ${it.status === "declined" && r.dstatus === "declined" && isHR() ? `<button class="lvbtn" data-rec="${r.id}">Record leave</button>` : ""}
+    </div>`;
+}
+
+/* ===== Record leave (manager) ===== */
+async function ensureEmergencyReason(token) {
+  let r = (LV.reasons || []).find(x => /emergency/i.test(x.displayName) && x.isActive !== false);
+  if (r) return r;
+  r = await graphSend("POST", `/teams/${CONFIG.teamId}/schedule/timeOffReasons`, { displayName: LEAVE_EMERGENCY, iconType: "firstAid", isActive: true }, token);
+  LV.reasons = [...(LV.reasons || []), r];
+  return r;
+}
+function openRecord(uid, day) {
+  const tz = tzOf(uid), k = day || keyIn(new Date(), tz);
+  const reasons = (LV.reasons || []).filter(x => x.isActive !== false && !/emergency/i.test(x.displayName));
+  const hasEm = (LV.reasons || []).some(x => /emergency/i.test(x.displayName));
+  const dlg = document.createElement("div");
+  dlg.className = "modal-bg";
+  dlg.innerHTML = `
+    <form class="modal" autocomplete="off">
+      <h3>Record leave for ${esc(nameOf(uid))}</h3>
+      <p class="muted small">Adds an approved time-off entry in Teams Shifts, as if a manager had entered it there. ${TZ_LABEL[tz] || ""} dates.</p>
+      <label>Leave type<select name="rid">
+        <option value="__em">${LEAVE_EMERGENCY}${hasEm ? "" : " (new type, created on save)"}</option>
+        ${reasons.map(x => `<option value="${x.id}">${esc(x.displayName)}</option>`).join("")}</select></label>
+      <div class="two"><label>From<input type="date" name="from" value="${k}" required></label><label>To<input type="date" name="to" value="${k}" required></label></div>
+      <div class="merr" hidden></div>
+      <div class="mact"><button type="button" class="ghost" data-x>Cancel</button><button class="primary" type="submit">Save to Shifts</button></div>
+    </form>`;
+  document.body.appendChild(dlg);
+  const f = dlg.querySelector("form"), err = dlg.querySelector(".merr"), close = () => dlg.remove();
+  dlg.querySelector("[data-x]").onclick = close;
+  dlg.onclick = e => { if (e.target === dlg) close(); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const from = f.from.value, to = f.to.value;
+    if (!from || !to || to < from) { err.hidden = false; err.textContent = "Pick a valid date range."; return; }
+    if (addDays(from, 31) < to) { err.hidden = false; err.textContent = "Record at most 31 days at a time."; return; }
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const token = await getToken(WRITE_SCOPES);
+      const rid = f.rid.value === "__em" ? (await ensureEmergencyReason(token)).id : f.rid.value;
+      await graphSend("POST", `/teams/${CONFIG.teamId}/schedule/timesOff`, {
+        userId: uid,
+        sharedTimeOff: { timeOffReasonId: rid, startDateTime: new Date(dayStartIn(from, tz)).toISOString(), endDateTime: new Date(dayStartIn(addDays(to, 1), tz)).toISOString(), theme: "pink" }
+      }, token);
+      close(); LV.at = 0; refresh(); if (lvTab.data) loadLeaveTab(); an.data = null;
+    } catch (x) {
+      err.hidden = false; err.textContent = "Couldn't save: " + x.message + (x.status === 403 ? " – you need to be an owner of 'Avaibe – Attendance'." : "");
+      btn.disabled = false; btn.textContent = "Save to Shifts";
+    }
+  };
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-rec]"); if (b) openRecord(b.dataset.rec, b.dataset.day); });
+
+/* ===== LEAVE TAB ===== */
+const lvTab = { preset: "this-month", from: null, to: null, data: null, loading: false, error: null, filter: "all", q: "" };
+function lvRange(p) {
+  const t = dubaiDateKey(new Date());
+  if (p === "next-30") return [t, addDays(t, 29)];
+  if (p === "this-year") return [t.slice(0, 4) + "-01-01", t.slice(0, 4) + "-12-31"];
+  return presetRange(p);
+}
+async function loadLeaveTab() {
+  if (lvTab.preset !== "custom") [lvTab.from, lvTab.to] = lvRange(lvTab.preset);
+  if (!lvTab.from || !lvTab.to || lvTab.from > lvTab.to) { lvTab.error = "Pick a valid date range."; return renderLeaveTab(); }
+  lvTab.loading = true; lvTab.error = null; renderLeaveTab();
+  try {
+    const token = await getToken();
+    const today = dubaiDateKey(new Date());
+    const pastTo = lvTab.to < today ? lvTab.to : today;
+    const from = keyToDate(lvTab.from), to = keyToDate(addDays(pastTo, 1));
+    const [cards, shifts] = await Promise.all([
+      lvTab.from <= today ? fetchCards(token, from, to) : [], lvTab.from <= today ? fetchShifts(token, from, to) : [], fetchLeave(token, true)]);
+    await ensureUsers(token, shifts.map(s => s.userId));
+    lvTab.data = computeLeave(cards, shifts, lvTab.from, lvTab.to);
+  } catch (e) {
+    if (e.message === "not-signed-in") return showSignIn();
+    lvTab.error = "Couldn't load leave: " + e.message;
+  }
+  lvTab.loading = false; renderLeaveTab();
+}
+function computeLeave(cards, shifts, fromKey, toKey, nowMs = Date.now()) {
+  const items = leaveItems();
+  const inRange = items.filter(it => leaveDays(it, fromKey, toKey).length || (it.status === "pending"));
+  // absences: rostered shift, shift over, no clock-in, no approved/emergency leave
+  const present = new Set(cards.map(c => c.userId + "|" + keyIn(new Date(ms(c.clockInEvent.dateTime)), tzOf(c.userId))));
+  const absences = [];
+  for (const s of shifts) {
+    const uid = s.userId; if (!uid || isExcluded(uid) || !s.sharedShift?.startDateTime) continue;
+    const st = ms(s.sharedShift.startDateTime), en = ms(s.sharedShift.endDateTime), k = keyIn(new Date(st), tzOf(uid));
+    if (k < fromKey || k > toKey || en > nowMs || present.has(uid + "|" + k)) continue;
+    const it = leaveOn(uid, k, items);
+    if (COVERS(it)) continue;
+    absences.push({ id: "abs-" + uid + k, uid, k, start: st, end: en, status: "absent", declined: it && it.status === "declined" ? it : null });
+  }
+  // per person summary
+  const per = {};
+  const P = uid => (per[uid] ??= { id: uid, name: nameOf(uid), tz: tzOf(uid), types: {}, emergency: 0, pending: 0, declined: 0, absent: 0, total: 0 });
+  for (const it of inRange) {
+    const n = leaveDays(it, fromKey, toKey).length || (it.end - it.start < 20 * 3600e3 ? 0 : 0);
+    const p = P(it.uid);
+    if (COVERS(it)) { const t = it.status === "emergency" ? LEAVE_EMERGENCY : it.type; p.types[t] = (p.types[t] || 0) + n; p.total += n; if (it.status === "emergency") p.emergency += n; }
+    else if (it.status === "pending") p.pending++;
+    else if (it.status === "declined") p.declined++;
+  }
+  absences.forEach(a => P(a.uid).absent++);
+  const types = [...new Set(Object.values(per).flatMap(p => Object.keys(p.types)))].sort((a, b) => (a === LEAVE_EMERGENCY) - (b === LEAVE_EMERGENCY) || a.localeCompare(b));
+  const sum = f => Object.values(per).reduce((t, p) => t + p[f], 0);
+  return {
+    items: inRange.sort((a, b) => b.start - a.start), absences: absences.sort((a, b) => b.start - a.start),
+    people: Object.values(per).sort((a, b) => a.name.localeCompare(b.name)), types,
+    team: { days: sum("total"), emergency: sum("emergency"), pending: items.filter(i => i.status === "pending").length, declined: sum("declined"), absent: absences.length,
+            onLeaveToday: items.filter(it => COVERS(it) && leaveDays(it, dubaiDateKey(new Date()), dubaiDateKey(new Date())).length).length }
+  };
+}
+function renderLeaveTab() {
+  const el = document.getElementById("lv");
+  const P = [["this-month", "This month"], ["last-month", "Last month"], ["next-30", "Next 30 days"], ["this-year", "This year"], ["custom", "Custom"]];
+  const d = lvTab.data, t = d?.team;
+  const rows = d ? [...d.items, ...d.absences] : [];
+  const F = { all: () => true, approved: r => ["approved", "recorded"].includes(r.status), pending: r => r.status === "pending", declined: r => r.status === "declined", emergency: r => r.status === "emergency", absent: r => r.status === "absent" };
+  const cnt = Object.fromEntries(Object.keys(F).map(k => [k, rows.filter(F[k]).length]));
+  const q = lvTab.q.trim().toLowerCase();
+  const shown = rows.filter(r => F[lvTab.filter](r) && (!q || nameOf(r.uid).toLowerCase().includes(q))).sort((a, b) => b.start - a.start);
+  const pend = d ? d.items.filter(i => i.status === "pending") : [];
+  const rangeT = lvTab.from && lvTab.to ? `${fmtKey(lvTab.from, { day: "2-digit", month: "short" })} – ${fmtKey(lvTab.to, { day: "2-digit", month: "short" })} ${lvTab.to.slice(0, 4)}` : "";
+  const nm = uid => { const r = { name: nameOf(uid) }; return `<div class="who-c">${avatar(r)}<span><b>${esc(r.name)}</b> ${tzTag(tzOf(uid))}</span></div>`; };
+  const rowHTML = r => r.status === "absent" ? `
+      <tr><td>${nm(r.uid)}</td><td><span class="pill absent">${r.declined ? "Absent – leave declined" : "Absent – no leave"}</span></td>
+        <td class="num">${fmtKey(r.k, { weekday: "short", day: "2-digit", month: "short" })}<div class="sub">1 day</div></td>
+        <td class="dec">${r.declined ? `<div class="sub">Applied ${whenTxt(r.declined.appliedAt)}</div>` + decisionTxt(r.declined) : '<span class="muted">Shift ended, no clock-in, nothing applied</span>'}</td>
+        <td>${isHR() ? `<button class="lvbtn sm" data-rec="${r.uid}" data-day="${r.k}">Record leave</button>` : ""}</td></tr>`
+    : `
+      <tr><td>${nm(r.uid)}</td><td><b>${esc(r.status === "emergency" ? LEAVE_EMERGENCY : r.type)}</b><div><span class="pill ${LV_PILL[r.status]}">${LV_LABEL[r.status]}</span></div></td>
+        <td class="num">${rangeTxt(r)}<div class="sub">${daysTxt(r)}</div></td>
+        <td class="dec"><div class="sub">${r.appliedAt ? "Applied " + whenTxt(r.appliedAt) : (r.source === "shifts" ? "No request from staff" : "")}</div>${decisionTxt(r)}</td>
+        <td class="notes">${[r.staffNote && `<span><i>Staff</i> ${esc(r.staffNote)}</span>`, r.mgrNote && `<span><i>Mgr</i> ${esc(r.mgrNote)}</span>`].filter(Boolean).join("") || '<span class="muted">—</span>'}</td></tr>`;
+
+  el.innerHTML = `
+    <div class="bar">
+      <span class="seg">${P.map(([k, l]) => `<button data-lp="${k}" class="${lvTab.preset === k ? "on" : ""}">${l}</button>`).join(" ")}</span>
+      <span id="lvCustom" ${lvTab.preset === "custom" ? "" : "hidden"}><input type="date" id="lvFrom" value="${lvTab.from || ""}"> → <input type="date" id="lvTo" value="${lvTab.to || ""}"> <button class="primary" id="lvApply">Apply</button></span>
+      <span style="flex:1"></span><button id="lvCsv" ${d ? "" : "disabled"}>Export CSV</button>
+    </div>
+    ${lvTab.error ? `<div class="err">${esc(lvTab.error)}</div>` : ""}
+    <div class="rangeline"><b>${rangeT}</b>${d ? ` · ${d.people.length} people with leave or absences` : ""}${lvTab.loading ? ' · <span class="warnc">loading…</span>' : ""}</div>
+    ${d ? `
+    <div class="tiles five">
+      ${tileA("✈", null, "Leave days taken", "approved + recorded", "", false, t.days)}
+      ${tileA("⏳", null, "Pending requests", "waiting for a decision", t.pending ? "warnc" : "good", false, t.pending)}
+      ${tileA("✕", null, "Declined requests", "in this range", t.declined ? "warnc" : "", false, t.declined)}
+      ${tileA("✚", null, "Emergency leave days", "", t.emergency ? "warnc" : "", false, t.emergency)}
+      ${tileA("!", null, "Absent, no leave", "shift missed, nothing applied", t.absent ? "bad" : "good", false, t.absent)}
+    </div>
+    ${pend.length ? `<div class="lvpend"><h3>Waiting for a decision <span class="cnt">${pend.length}</span></h3>
+      ${pend.map(i => `<div class="lvp">${nm(i.uid)}<div><b>${esc(i.type)}</b> · ${rangeTxt(i)} · ${daysTxt(i)}${i.staffNote ? `<div class="muted small">“${esc(i.staffNote)}”</div>` : ""}</div><span class="muted small">Applied ${whenTxt(i.appliedAt)}</span></div>`).join("")}
+      <p class="muted small" style="margin:8px 0 0">Approve or decline in Teams → Shifts → Requests. The board updates within 5 minutes.</p></div>` : ""}
+    <h2 class="sec">Leave register</h2>
+    <div class="toolbar" style="margin-bottom:10px">
+      <div class="chips">${[["all", "All"], ["approved", "Approved"], ["pending", "Pending"], ["declined", "Declined"], ["emergency", "Emergency"], ["absent", "Absent – no leave"]].map(([k, l]) =>
+        `<button class="chip ${lvTab.filter === k ? "on" : ""}" data-lf="${k}">${l}<span class="c">${cnt[k]}</span></button>`).join("")}</div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="lvQ2" placeholder="Search staff" value="${esc(lvTab.q)}" autocomplete="off"></label>
+    </div>
+    <div class="tablewrap"><table class="lvtable">
+      <thead><tr><th>Staff</th><th>Leave</th><th>Dates</th><th>Applied &amp; decision</th><th>Notes / action</th></tr></thead>
+      <tbody>${shown.length ? shown.map(rowHTML).join("") : `<tr><td colspan="5" class="muted">Nothing here for this range.</td></tr>`}</tbody>
+    </table></div>
+    <h2 class="sec">Per person <span class="muted small" style="font-weight:500">days in range</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Staff</th>${d.types.map(x => `<th>${esc(x)}</th>`).join("")}<th>Total off</th><th>Pending</th><th>Declined</th><th>Absent, no leave</th></tr></thead>
+      <tbody>${d.people.length ? d.people.map(p => `<tr><td><div class="who-c">${avatar(p)}<span><b>${esc(p.name)}</b> ${tzTag(p.tz)}</span></div></td>
+        ${d.types.map(x => `<td class="num">${p.types[x] || '<span class="muted">—</span>'}</td>`).join("")}<td class="num"><b>${p.total}</b></td>
+        <td class="num ${p.pending ? "warnc" : ""}">${p.pending || "—"}</td><td class="num">${p.declined || "—"}</td><td class="num ${p.absent ? "bad" : ""}">${p.absent || "—"}</td></tr>`).join("")
+        : `<tr><td colspan="${5 + d.types.length}" class="muted">No leave or absences in this range.</td></tr>`}</tbody>
+    </table></div>
+    <div class="note"><span>ℹ</span><span>Leave comes from Teams Shifts. Staff apply with <b>Request time off</b>; managers approve or decline in Shifts. “Recorded by manager” means time off was added straight into Shifts with no request. “Absent, no leave” means a rostered shift ended with no clock-in and no approved leave, and you can turn it into emergency or other leave with <b>Record leave</b>.</span></div>
+    ` : (lvTab.loading ? '<div class="center"><p class="muted">Loading leave…</p></div>' : "")}`;
+
+  el.querySelectorAll("button[data-lp]").forEach(b => b.onclick = () => {
+    lvTab.preset = b.dataset.lp;
+    if (lvTab.preset === "custom") { if (!lvTab.from) [lvTab.from, lvTab.to] = lvRange("this-month"); renderLeaveTab(); } else loadLeaveTab();
+  });
+  const ap = el.querySelector("#lvApply"); if (ap) ap.onclick = () => { lvTab.from = el.querySelector("#lvFrom").value; lvTab.to = el.querySelector("#lvTo").value; loadLeaveTab(); };
+  el.querySelectorAll("button[data-lf]").forEach(b => b.onclick = () => { lvTab.filter = b.dataset.lf; renderLeaveTab(); });
+  const qi = el.querySelector("#lvQ2"); if (qi) qi.oninput = () => { lvTab.q = qi.value; const pos = qi.selectionStart; renderLeaveTab(); const n = document.getElementById("lvQ2"); n.focus(); n.setSelectionRange(pos, pos); };
+  const cb = el.querySelector("#lvCsv"); if (cb) cb.onclick = () => {
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [["Staff", "Type", "Start", "End", "Length", "Status", "Applied", "Decided by", "Decided at", "Staff note", "Manager note"].map(cell).join(",")];
+    for (const r of rows) lines.push((r.status === "absent"
+      ? [nameOf(r.uid), "", r.k, r.k, "1 day", r.declined ? "Absent – leave declined" : "Absent – no leave", "", "", "", "", ""]
+      : [nameOf(r.uid), r.type, new Date(r.start).toISOString(), new Date(r.end).toISOString(), daysTxt(r), LV_LABEL[r.status], r.appliedAt ? new Date(r.appliedAt).toISOString() : "", r.by ? nameOf(r.by) : "", r.at ? new Date(r.at).toISOString() : "", r.staffNote, r.mgrNote]).map(cell).join(","));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = `avaibe-leave-${lvTab.from}-to-${lvTab.to}.csv`; a.click();
+  };
+}
 
 /* ===== LOOP ===== */
 let started = false;
@@ -1493,7 +1857,7 @@ function showSignIn() {
 }
 function alertBox(e){ const a=document.getElementById("app"); a.insertAdjacentHTML("afterbegin", `<div class="err">${esc(e.message||e)}</div>`); }
 
-document.getElementById("refreshBtn").onclick = () => location.hash === "#analytics" ? loadAnalytics() : refresh();
+document.getElementById("refreshBtn").onclick = () => location.hash === "#analytics" ? loadAnalytics() : location.hash === "#leave" ? loadLeaveTab() : (LV.at = 0, refresh());
 document.getElementById("signOutBtn").onclick = () => inIframe ? pca.logoutPopup() : pca.logoutRedirect();
 
 (async () => {
